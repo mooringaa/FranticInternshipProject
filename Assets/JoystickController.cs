@@ -16,9 +16,9 @@ public class JoystickController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         Vector3 input = new Vector3(joystick.Horizontal, 0, joystick.Vertical);
-        rb.MovePosition((Vector3)transform.position + 30 * Time.deltaTime * input);
+        rb.MovePosition((Vector3)transform.position + 10 * Time.deltaTime * input);
     }
 }
