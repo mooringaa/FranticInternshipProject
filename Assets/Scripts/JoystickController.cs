@@ -8,7 +8,7 @@ public class JoystickController : MonoBehaviour
     public Joystick joystick;
 
     public Rigidbody rb;
-    
+
     // Start is called before the first frame update
     void Start()
     {
@@ -20,5 +20,10 @@ public class JoystickController : MonoBehaviour
     {
         Vector3 input = new Vector3(joystick.Horizontal, 0, joystick.Vertical);
         rb.MovePosition((Vector3)transform.position + 10 * Time.deltaTime * input);
+
+        if (input != Vector3.zero)
+        {
+            transform.forward = input;
+        }
     }
 }
