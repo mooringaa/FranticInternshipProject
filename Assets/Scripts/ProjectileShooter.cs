@@ -7,11 +7,12 @@ public class ProjectileShooter : MonoBehaviour {
     [SerializeField] private Projectile projectilePrefab;
 
     private void Update() {
-        if (Input.GetMouseButtonDown(0)) {
+        if (Input.GetMouseButtonDown(1)) {
             var position = transform.position + transform.forward;
             var rotation = transform.rotation;
             var projectile = Instantiate(projectilePrefab, position, rotation);
-            projectile.Fire(projectileSpeed, transform.forward);
+            projectile.Fire(projectileSpeed, position);
+            
         }
     }
 }
