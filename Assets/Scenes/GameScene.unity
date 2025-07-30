@@ -1706,6 +1706,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bullet
       objectReference: {fileID: 0}
+    - target: {fileID: 1662336637517464660, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6308989992945631336, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

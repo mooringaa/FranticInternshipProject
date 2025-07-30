@@ -9,6 +9,7 @@ public class Projectile : MonoBehaviour {
 
     private void Awake() {
         _rb = GetComponent<Rigidbody>();
+        
     }
 
     public void Fire(float speed, Vector3 direction) {
