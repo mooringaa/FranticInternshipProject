@@ -11,8 +11,7 @@ public class ProjectileShooter : MonoBehaviour {
             var position = transform.position + transform.forward;
             var rotation = transform.rotation;
             var projectile = Instantiate(projectilePrefab, position, rotation);
-            projectile.Fire(projectileSpeed, position);
-            
+            projectile.Fire(projectileSpeed, transform.forward);
         }
     }
 }
