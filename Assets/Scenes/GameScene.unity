@@ -1172,10 +1172,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9af2bcda3dd34b57a4aa9c96147f2f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectileSpeed: 20
+  projectileSpeed: 50
   projectilePrefab: {fileID: 0}
   projectilePrefabClone: {fileID: 2069696749}
-  spawnTime: 3
+  spawnTime: 0.5
+  tempCounter: 0
 --- !u!1001 &1657144537
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1697,15 +1698,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -4388816550798864692, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
       propertyPath: m_UseGravity
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4388816550798864692, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
       propertyPath: m_AngularDrag
-      value: 0
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 1662336637517464660, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
       propertyPath: m_Name
       value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 2603438268068733887, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6308989992945631336, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
       propertyPath: m_LocalPosition.x

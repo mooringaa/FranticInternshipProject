@@ -22,6 +22,7 @@ public class ProjectileShooter : MonoBehaviour {
         var rotation = transform.rotation; 
         var projectile = Instantiate(projectilePrefabClone, position, rotation); 
         projectile.Fire(projectileSpeed, transform.forward);
+        
     }
     private void Update()
     {
@@ -30,6 +31,7 @@ public class ProjectileShooter : MonoBehaviour {
             
             SpawnBullet();  //spawn the object
             tempCounter = spawnTime;  //reset the timer or cd
+
         }
         else
         {
