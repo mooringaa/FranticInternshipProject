@@ -7,7 +7,7 @@ public class Projectile : MonoBehaviour {
 
     private Rigidbody _rb;
     
-    void Start()
+    void Update()
     {
         InvokeRepeating("Fire", 2.0f, 0.3f);
     }

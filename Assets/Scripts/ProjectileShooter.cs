@@ -7,26 +7,34 @@ using UnityEngine;
 public class ProjectileShooter : MonoBehaviour {
     [SerializeField] private float projectileSpeed;
     [SerializeField] private Projectile projectilePrefab;
+    [SerializeField] private Projectile projectilePrefabClone;
 
+    [SerializeField] float spawnTime = 5f; //timeframe variable
+    [SerializeField] private float tempCounter = 0f; //timeframe temp variable
     private void Start()
     {
-        InvokeRepeating("Fire", 2.0f, 0.3f);
+        
     }
 
+    private void SpawnBullet()  //Spawn object (Enemy) function
+    {
+        var position = transform.position + transform.forward; 
+        var rotation = transform.rotation; 
+        var projectile = Instantiate(projectilePrefabClone, position, rotation); 
+        projectile.Fire(projectileSpeed, transform.forward);
+    }
     private void Update()
     {
-        if (Input.GetMouseButton(0))
+        if (tempCounter <= 0f)  //check if the counter equals 0
         {
-            var position = transform.position + transform.forward; 
-            var rotation = transform.rotation; 
-            var projectile = Instantiate(projectilePrefab, position, rotation); 
-            Delay();
-            projectile.Fire(projectileSpeed, transform.forward);
+            
+            SpawnBullet();  //spawn the object
+            tempCounter = spawnTime;  //reset the timer or cd
         }
-    }
-
-    private void Delay()
-    {
-        InvokeRepeating("Fire", 2.0f, 1f);
+        else
+        {
+            tempCounter -= (Time.deltaTime);
+            //take down time 
+        }
     }
 }
