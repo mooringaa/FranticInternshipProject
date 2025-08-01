@@ -11,6 +11,13 @@ public class ProjectileShooter : MonoBehaviour {
 
     [SerializeField] float spawnTime = 5f; //timeframe variable
     [SerializeField] private float tempCounter = 0f; //timeframe temp variable
+    
+    //private bool _canFire => _spawnedProjectiles.Count < 5;
+    private bool _canFire = true;
+
+ 
+    
+    private List<Projectile> _spawnedProjectiles = new();
     private void Start()
     {
         
@@ -23,20 +30,26 @@ public class ProjectileShooter : MonoBehaviour {
         var projectile = Instantiate(projectilePrefabClone, position, rotation); 
         projectile.Fire(projectileSpeed, transform.forward);
         
+        _spawnedProjectiles.Add(projectile);
     }
     private void Update()
     {
-        if (tempCounter <= 0f)  //check if the counter equals 0
-        {
-            
-            SpawnBullet();  //spawn the object
-            tempCounter = spawnTime;  //reset the timer or cd
 
-        }
-        else
+        // Fire related logic
+        if (_canFire)
         {
-            tempCounter -= (Time.deltaTime);
-            //take down time 
+            if (tempCounter <= 0f)  //check if the counter equals 0
+            {
+                SpawnBullet();  //spawn the object
+                Debug.Log(_spawnedProjectiles.Count+"Total shots");
+                tempCounter = spawnTime;  //reset the timer or cd
+            }
+            else
+            {
+                tempCounter -= (Time.deltaTime);
+                //take down time 
+            }
         }
+      
     }
 }
