@@ -15,7 +15,7 @@ public class Projectile : MonoBehaviour
     private bool _isActive;
     private static int order = 0;
 
-    private static int killCounter = 0;
+    public static int killCounter = 0;
   
     public void Fire(float speed, Vector3 direction)
     {
@@ -55,7 +55,7 @@ public class Projectile : MonoBehaviour
             Destroy(other.gameObject);
             Destroy(gameObject);
             killCounter++;
-            
+            KillCounter.scoreManager.Score += 1 ;;
         }
     }	
 
