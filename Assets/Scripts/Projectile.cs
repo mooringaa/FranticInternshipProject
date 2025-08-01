@@ -11,10 +11,11 @@ public class Projectile : MonoBehaviour
     private Rigidbody _rb;
 
     private float _currentLifetime;
-    private float _totalLifetime = 5;
+    private float _totalLifetime = 1;
     private bool _isActive;
     private static int order = 0;
 
+    private static int killCounter = 0;
   
     public void Fire(float speed, Vector3 direction)
     {
@@ -23,7 +24,7 @@ public class Projectile : MonoBehaviour
 
         _currentLifetime = 0;
         _isActive = true;
-
+        
         gameObject.name = $"Projectile_{order}";
         order++;
     }
@@ -47,10 +48,16 @@ public class Projectile : MonoBehaviour
     }
 
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        
-    }
+    void OnCollisionEnter(Collision other) {
+
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+            killCounter++;
+            
+        }
+    }	
 
 
 

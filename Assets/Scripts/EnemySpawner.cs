@@ -15,7 +15,7 @@ public class EnemySpawner : MonoBehaviour
     
     void Start()
     {
-        StartCoroutine(spawnEnemy(Enemy1Interval, Enemy1Prefab));
+        StartCoroutine(spawnEnemy(Enemy1Interval, gameObject));
     }
     
     private IEnumerator spawnEnemy(float interval, GameObject enemy)
@@ -24,8 +24,5 @@ public class EnemySpawner : MonoBehaviour
         GameObject newEnemy = Instantiate(enemy, new Vector3(Random.Range(-100, 100), 0, Random.Range(-100, 100)), Quaternion.identity);
         newEnemy.name = $"Enemy_{order}";
         order++;
-        
     }
-    
-    
 }
