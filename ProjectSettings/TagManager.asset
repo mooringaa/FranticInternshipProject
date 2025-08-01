@@ -6,6 +6,8 @@ TagManager:
   tags:
   - Bullet
   - Enemy1_Golem
+  - CubeObstacle
+  - Enemy
   layers:
   - Default
   - TransparentFX
