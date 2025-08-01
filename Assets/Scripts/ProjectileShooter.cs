@@ -41,7 +41,7 @@ public class ProjectileShooter : MonoBehaviour {
             if (tempCounter <= 0f)  //check if the counter equals 0
             {
                 SpawnBullet();  //spawn the object
-                Debug.Log(_spawnedProjectiles.Count+"Total shots");
+                Debug.Log("Total shots: "+ _spawnedProjectiles.Count);
                 tempCounter = spawnTime;  //reset the timer or cd
             }
             else
