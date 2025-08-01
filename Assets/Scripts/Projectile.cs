@@ -53,7 +53,6 @@ public class Projectile : MonoBehaviour
         if (other.gameObject.CompareTag("Enemy"))
         {
             Destroy(other.gameObject);
-            Destroy(gameObject);
             killCounter++;
             KillCounter.scoreManager.Score += 1 ;;
         }

@@ -451,6 +451,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cube
       objectReference: {fileID: 0}
+    - target: {fileID: 5379092157670671132, guid: ec2ed366b71f44bf29450ad129a9ba63, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -512,6 +516,11 @@ Transform:
   - {fileID: 1330544321}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &671156439 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 30688837300805734, guid: ac356606bc6814872ac458ad445e46df, type: 3}
+  m_PrefabInstance: {fileID: 1982447914}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &693927222
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1066,7 +1075,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 1590.9, y: 1099.1}
+  m_AnchoredPosition: {x: 1478.49, y: 1099.1}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &963815319
@@ -1450,7 +1459,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1402264501
 Transform:
   m_ObjectHideFlags: 0
@@ -2121,7 +2130,7 @@ PrefabInstance:
     - target: {fileID: 699223646959450116, guid: ac356606bc6814872ac458ad445e46df, type: 3}
       propertyPath: Enemy1Prefab
       value: 
-      objectReference: {fileID: 2031606818}
+      objectReference: {fileID: 671156439}
     - target: {fileID: 824028857198864631, guid: ac356606bc6814872ac458ad445e46df, type: 3}
       propertyPath: m_LocalPosition.x
       value: -102.61
@@ -2183,11 +2192,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac356606bc6814872ac458ad445e46df, type: 3}
---- !u!1 &2031606818 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4050967230322120732, guid: ac356606bc6814872ac458ad445e46df, type: 3}
-  m_PrefabInstance: {fileID: 1982447914}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2069696746
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2203,6 +2207,10 @@ PrefabInstance:
     - target: {fileID: 1662336637517464660, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
       propertyPath: m_Name
       value: Bullet
+      objectReference: {fileID: 0}
+    - target: {fileID: 1662336637517464660, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6308989992945631336, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
       propertyPath: m_LocalScale.x
