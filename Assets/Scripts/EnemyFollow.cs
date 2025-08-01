@@ -18,7 +18,7 @@ public class EnemyFollow : MonoBehaviour
         if (target != null)
         {
             float step = speed * Time.deltaTime;
-            transform.position = Vector2.MoveTowards(transform.position, target.position, step);
+            transform.position = Vector3.MoveTowards(transform.position, target.position, step);
             transform.LookAt(target);
         }
     }
