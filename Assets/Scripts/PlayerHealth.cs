@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public static PlayerHealthManager _playerHealthManager;
     //private static PlayerLevel _playerLevel;
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
@@ -22,6 +23,7 @@ public class PlayerHealth : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth;
+        _playerHealthManager = FindObjectOfType<PlayerHealthManager>();
     }
 
     public void TakeDamage(int amount)
@@ -55,14 +57,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            ChangeHealth(testHealAmount);        
-        }
-        if(Input.GetKeyDown(KeyCode.E))
-        {
-            ChangeHealth(testDamageAmount);
-        }
+        _playerHealthManager.Health = currentHealth;
     }
 
     private void OnCollisionEnter(Collision collision)

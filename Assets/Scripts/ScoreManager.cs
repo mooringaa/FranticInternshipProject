@@ -22,9 +22,4 @@ public class ScoreManager : MonoBehaviour
             PlayerPrefs.GetInt("Score", Score);
         }
     }
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

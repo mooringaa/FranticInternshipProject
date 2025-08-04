@@ -19,7 +19,7 @@ public class KillCounter : MonoBehaviour
             Destroy(other.gameObject);
             Destroy(gameObject);
             killCounter++;
-            KillCounter.scoreManager.Score += 1 ;;
+            scoreManager.Score += 1 ;;
         }
     }	
 }
