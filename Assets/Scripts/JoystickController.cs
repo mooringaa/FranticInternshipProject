@@ -19,7 +19,7 @@ public class JoystickController : MonoBehaviour
     void FixedUpdate()
     {
         Vector3 input = new Vector3(joystick.Horizontal, 0, joystick.Vertical);
-        rb.MovePosition((Vector3)transform.position + 10 * Time.deltaTime * input);
+        rb.MovePosition((Vector3)transform.position + 15 * Time.deltaTime * input);
 
         if (input != Vector3.zero)
         {
