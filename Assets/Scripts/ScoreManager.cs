@@ -18,7 +18,7 @@ public class ScoreManager : MonoBehaviour
         set
         {
             _scr = value; 
-            TextScoreUI.text = Score.ToString();
+            TextScoreUI.text = "Score: "+ Score.ToString();
             PlayerPrefs.GetInt("Score", Score);
         }
     }
