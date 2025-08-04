@@ -9,15 +9,17 @@ public class ProjectileShooter : MonoBehaviour {
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Projectile projectilePrefabClone;
 
+    // public PlayerLevel _playerLevel;
     public AudioSource gunShot;
     [SerializeField] public float spawnTime = 1f; //timeframe variable
     [SerializeField] private float tempCounter = 0f; //timeframe temp variable
-    //private bool _canFire => _spawnedProjectiles.Count < 5;
+
     private bool _canFire = true;
     private List<Projectile> _spawnedProjectiles = new();
     private void Start()
     {
-        gunShot = GetComponent<AudioSource>();        
+        gunShot = GetComponent<AudioSource>();
+        //_playerLevel = GetComponent<PlayerLevel>();
     }
 
     public void SpawnBullet()  //Spawn object (Enemy) function
@@ -26,8 +28,14 @@ public class ProjectileShooter : MonoBehaviour {
         var rotation = transform.rotation; 
         var projectile = Instantiate(projectilePrefabClone, position, rotation); 
         projectile.Fire(projectileSpeed, transform.forward);
+        // if (_playerLevel.currentLevel >= 1)
+        // {
+        //     projectile.Fire(projectileSpeed, transform.forward);
+        //     projectile.Fire(projectileSpeed, transform.right);
+        //
+        // }
         _spawnedProjectiles.Add(projectile);
-
+        
     }
     private void Update()
     {
