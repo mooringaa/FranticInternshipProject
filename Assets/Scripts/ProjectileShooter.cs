@@ -9,36 +9,34 @@ public class ProjectileShooter : MonoBehaviour {
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Projectile projectilePrefabClone;
 
+    public AudioSource gunShot;
     [SerializeField] public float spawnTime = 1f; //timeframe variable
     [SerializeField] private float tempCounter = 0f; //timeframe temp variable
-    
-    
     //private bool _canFire => _spawnedProjectiles.Count < 5;
     private bool _canFire = true;
-    
     private List<Projectile> _spawnedProjectiles = new();
     private void Start()
     {
-        
+        gunShot = GetComponent<AudioSource>();        
     }
 
-    private void SpawnBullet()  //Spawn object (Enemy) function
+    public void SpawnBullet()  //Spawn object (Enemy) function
     {
         var position = transform.position + transform.forward; 
         var rotation = transform.rotation; 
         var projectile = Instantiate(projectilePrefabClone, position, rotation); 
         projectile.Fire(projectileSpeed, transform.forward);
-        
         _spawnedProjectiles.Add(projectile);
+
     }
     private void Update()
     {
-
         // Fire related logic
         if (_canFire)
         {
             if (tempCounter <= 0f)  //check if the counter equals 0
             {
+                gunShot.Play();
                 SpawnBullet();  //spawn the object
                 Debug.Log("Total shots: "+ _spawnedProjectiles.Count);
                 tempCounter = spawnTime;  //reset the timer or cd
