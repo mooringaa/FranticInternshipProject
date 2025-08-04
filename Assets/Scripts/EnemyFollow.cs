@@ -21,6 +21,10 @@ public class EnemyFollow : MonoBehaviour
             transform.position = Vector3.MoveTowards(transform.position, target.position, step);
             transform.LookAt(target);
         }
+        else
+        {
+            Application.Quit();
+        }
     }
 
     public void OnCollisionStay2D(Collision2D other)

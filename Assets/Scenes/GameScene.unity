@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77355ed29f014f6e850dd3118c218b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 0
+  maxHealth: 100
   currentHealth: 0
   damage: 0
   healing: 0
@@ -356,7 +356,6 @@ MonoBehaviour:
   levelUpThreshold: 100
   currentLevelUpThreshold: 0
   currentXP: 0
-  _playerLevelManager: {fileID: 0}
   gemXP: 5
 --- !u!82 &141656616
 AudioSource:
@@ -1825,7 +1824,6 @@ MonoBehaviour:
   levelUpThreshold: 0
   currentLevelUpThreshold: 0
   currentXP: 0
-  _playerLevelManager: {fileID: 1671879075}
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -2713,7 +2711,7 @@ GameObject:
   - component: {fileID: 1575763885}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2769,11 +2767,12 @@ Animation:
   m_GameObject: {fileID: 1597689461}
   m_Enabled: 1
   serializedVersion: 3
-  m_Animation: {fileID: 0}
-  m_Animations: []
+  m_Animation: {fileID: 7400016, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+  m_Animations:
+  - {fileID: 7400016, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
   m_WrapMode: 0
   m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
+  m_AnimatePhysics: 1
   m_CullingType: 0
 --- !u!1001 &1657144537
 PrefabInstance:
@@ -2906,7 +2905,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9b89108f6f4f4817a485fd3269c4f9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  TextLevelUI: {fileID: 1774956063}
 --- !u!224 &1671879076
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3167,14 +3165,14 @@ RectTransform:
   m_GameObject: {fileID: 1774956061}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.63, y: 4.63, z: 4.63}
+  m_LocalScale: {x: 5.92, y: 5.92, z: 5.92}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 889910450}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 105.18, y: 1083.57}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1774956063

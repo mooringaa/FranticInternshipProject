@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
+    //private static PlayerLevel _playerLevel;
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
 
@@ -30,6 +31,7 @@ public class PlayerHealth : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        
     }
     
         
@@ -43,8 +45,13 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Clamp(CurrentHealth, 0, maxHealth);
         
         OnHealthChanged?.Invoke(this, oldHealth, currentHealth);
+        
     }
 
+    public void RenewHealth()
+    {
+        currentHealth = maxHealth;
+    }
 
     private void Update()
     {
@@ -60,9 +67,9 @@ public class PlayerHealth : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Player" && collision.gameObject.tag == "Enemy")
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-            TakeDamage(5);
+            TakeDamage(2);
         }
     }
 }
