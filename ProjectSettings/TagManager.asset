@@ -8,6 +8,7 @@ TagManager:
   - Enemy1_Golem
   - CubeObstacle
   - Enemy
+  - Gem
   layers:
   - Default
   - TransparentFX
