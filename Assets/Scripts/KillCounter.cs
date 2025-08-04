@@ -5,15 +5,21 @@ using UnityEngine;
 public class KillCounter : MonoBehaviour
 {
     public static ScoreManager scoreManager;
+    public static int killCounter = 0;
+
     void Start()
     {
         scoreManager = FindObjectOfType<ScoreManager>();
-        scoreManager.Score = PlayerPrefs.GetInt("Score", 0);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-       
-    }
+    void OnCollisionEnter(Collision other) {
+
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            Destroy(other.gameObject);
+            Destroy(gameObject);
+            killCounter++;
+            KillCounter.scoreManager.Score += 1 ;;
+        }
+    }	
 }
