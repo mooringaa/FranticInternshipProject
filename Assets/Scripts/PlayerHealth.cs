@@ -6,11 +6,13 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
+    public static PlayerHealthManager _playerHealthManager;
+    //private static PlayerLevel _playerLevel;
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
 
-    public float maxHealth = 100f;
-    [SerializeField] float currentHealth;
+    public static float maxHealth = 100f;
+    [SerializeField] public static float currentHealth;
 
     public float damage;
     public float healing;
@@ -21,6 +23,7 @@ public class PlayerHealth : MonoBehaviour
     void Start()
     {
         currentHealth = maxHealth;
+        _playerHealthManager = FindObjectOfType<PlayerHealthManager>();
     }
 
     public void TakeDamage(int amount)
@@ -30,6 +33,7 @@ public class PlayerHealth : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        
     }
     
         
@@ -43,26 +47,24 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Clamp(CurrentHealth, 0, maxHealth);
         
         OnHealthChanged?.Invoke(this, oldHealth, currentHealth);
+        
     }
 
+    public void RenewHealth()
+    {
+        currentHealth = maxHealth;
+    }
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Q))
-        {
-            ChangeHealth(testHealAmount);        
-        }
-        if(Input.GetKeyDown(KeyCode.E))
-        {
-            ChangeHealth(testDamageAmount);
-        }
+        _playerHealthManager.Health = currentHealth;
     }
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Player" && collision.gameObject.tag == "Enemy")
+        if (collision.gameObject.CompareTag("Enemy"))
         {
-            TakeDamage(5);
+            TakeDamage(2);
         }
     }
 }
