@@ -9,7 +9,7 @@ public class ProjectileShooter : MonoBehaviour {
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Projectile projectilePrefabClone;
 
-    [SerializeField] float spawnTime = 5f; //timeframe variable
+    [SerializeField] public float spawnTime = 5f; //timeframe variable
     [SerializeField] private float tempCounter = 0f; //timeframe temp variable
     
     //private bool _canFire => _spawnedProjectiles.Count < 5;
