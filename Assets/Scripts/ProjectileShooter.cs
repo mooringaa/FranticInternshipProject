@@ -5,17 +5,16 @@ using System.Threading;
 using UnityEngine;
 
 public class ProjectileShooter : MonoBehaviour {
-    [SerializeField] private float projectileSpeed;
+    [SerializeField] public float projectileSpeed;
     [SerializeField] private Projectile projectilePrefab;
     [SerializeField] private Projectile projectilePrefabClone;
 
-    [SerializeField] public float spawnTime = 5f; //timeframe variable
+    [SerializeField] public float spawnTime = 1f; //timeframe variable
     [SerializeField] private float tempCounter = 0f; //timeframe temp variable
+    
     
     //private bool _canFire => _spawnedProjectiles.Count < 5;
     private bool _canFire = true;
-
- 
     
     private List<Projectile> _spawnedProjectiles = new();
     private void Start()
@@ -50,6 +49,8 @@ public class ProjectileShooter : MonoBehaviour {
                 //take down time 
             }
         }
-      
+
+        
+
     }
 }

@@ -688,7 +688,7 @@ MonoBehaviour:
   projectileSpeed: 50
   projectilePrefab: {fileID: 2069696749}
   projectilePrefabClone: {fileID: 2069696749}
-  spawnTime: 0.5
+  spawnTime: 1
   tempCounter: 0
 --- !u!114 &395525055
 MonoBehaviour:

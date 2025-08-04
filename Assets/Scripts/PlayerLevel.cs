@@ -11,6 +11,7 @@ public class PlayerLevel : MonoBehaviour
     [SerializeField] public float currentLevelUpThreshold;
     [SerializeField] public float currentXP;
 
+
     // Start is called before the first frame update
     void Start()
     {
@@ -26,7 +27,7 @@ public class PlayerLevel : MonoBehaviour
     {
         currentLevelUpThreshold = levelUpThreshold;
         currentLevel++;
-        levelUpThreshold += currentLevelUpThreshold+(currentLevelUpThreshold*0.17f); 
+        levelUpThreshold += currentLevelUpThreshold+(currentLevelUpThreshold*0.17f);
     }
     
 }

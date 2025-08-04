@@ -14,7 +14,7 @@ public class Collect : PlayerLevel
             currentXP += gemXP;
             if (currentXP >= currentLevelUpThreshold)
             {
-                gemXP += gemXP * 0.3f;
+                gemXP += gemXP * 0.24f;
                 LevelUp();
             }
             Destroy(collision.gameObject);
