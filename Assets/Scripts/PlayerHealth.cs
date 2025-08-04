@@ -11,8 +11,8 @@ public class PlayerHealth : MonoBehaviour
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
 
-    public float maxHealth = 100f;
-    [SerializeField] float currentHealth;
+    public static float maxHealth = 100f;
+    [SerializeField] public static float currentHealth;
 
     public float damage;
     public float healing;

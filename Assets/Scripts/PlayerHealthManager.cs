@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class PlayerHealthManager : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI textHealthUI; 
+    [SerializeField] TextMeshProUGUI TextHealthUI; 
     private float _health;
 
     public float Health
@@ -14,20 +14,20 @@ public class PlayerHealthManager : MonoBehaviour
         set
         {
             _health = value;
-            textHealthUI.text = "Health: "+_health.ToString();
-            if (_health >= 70)
+            TextHealthUI.text = "Health: "+ Health.ToString();
+            if (Health >= 70)
             {
-                textHealthUI.color = Color.green;
+                TextHealthUI.color = Color.green;
             }
-            else if (_health < 70 && _health >= 40)
+            else if (Health < 70 && Health >= 40)
             {
-                textHealthUI.color = Color.yellow;
+                TextHealthUI.color = Color.yellow;
             }
             else
             {
-                textHealthUI.color = Color.red;
+                TextHealthUI.color = Color.red;
             }
-            PlayerPrefs.GetFloat("Health", value);
+            PlayerPrefs.GetFloat("Health", Health);
         }
     }
 }
