@@ -15,7 +15,6 @@ public class EnemySpawner : MonoBehaviour
     
     void Start()
     {
-
         StartCoroutine(spawnEnemy(Enemy1Interval, gameObject));
     }
     
