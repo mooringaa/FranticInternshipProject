@@ -12,14 +12,14 @@ public class JoystickController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         Vector3 input = new Vector3(joystick.Horizontal, 0, joystick.Vertical);
-        rb.MovePosition((Vector3)transform.position + 10 * Time.deltaTime * input);
+        rb.MovePosition((Vector3)transform.position + 15 * Time.deltaTime * input);
 
         if (input != Vector3.zero)
         {

@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
 
-    public float maxHealth;
+    public float maxHealth = 100f;
     [SerializeField] float currentHealth;
 
     public float damage;
@@ -58,11 +58,11 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.tag == "Player" && collision.gameObject.tag == "Enemy1")
+        if (collision.gameObject.tag == "Player" && collision.gameObject.tag == "Enemy")
         {
-            currentHealth -= damage;
+            TakeDamage(5);
         }
     }
 }
