@@ -14,6 +14,7 @@ public class GemManager : MonoBehaviour
         {
             var newGem = Instantiate(gemPrefab, collision.contacts[0].point, Quaternion.identity);
             _spawnedGems.Add(newGem.GetComponent<GemManager>());
+            
         }
         
     }
