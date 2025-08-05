@@ -919,6 +919,32 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7024722225675501756, guid: b7bf17fa59f1847dd8ed519d932b4def, type: 3}
   m_PrefabInstance: {fileID: 8885258658719173448}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &488267164 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7022285427674745904, guid: b7bf17fa59f1847dd8ed519d932b4def, type: 3}
+  m_PrefabInstance: {fileID: 8885258658719173448}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &488267172
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 488267164}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a1b6fbf2145264a6796747a59d3fb3e9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &527052064
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3393,7 +3419,7 @@ Animator:
   m_GameObject: {fileID: 1575763884}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 9f0376548525d7f46a10087a2cb9ff17, type: 3}
-  m_Controller: {fileID: 9100000, guid: f466c89ae206f384a8ee8b9108a67f0b, type: 2}
+  m_Controller: {fileID: 9100000, guid: a1b6fbf2145264a6796747a59d3fb3e9, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -5065,7 +5091,10 @@ PrefabInstance:
     - {fileID: 8756456026815851253, guid: b7bf17fa59f1847dd8ed519d932b4def, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7022285427674745904, guid: b7bf17fa59f1847dd8ed519d932b4def, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 488267172}
   m_SourcePrefab: {fileID: 100100000, guid: b7bf17fa59f1847dd8ed519d932b4def, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

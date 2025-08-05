@@ -41,7 +41,7 @@ public class PlayerLevel : MonoBehaviour
         currentLevel++;
         playerLevelManager.CurrentLevel = currentLevel;
         levelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
-        _projectileShooter.spawnTime -= _projectileShooter.spawnTime*0.1f;
+        _projectileShooter.spawnTime -= _projectileShooter.spawnTime*0.2f;
         _playerHealth.RenewHealth();
         // if (currentLevel >= 5)
         // {
