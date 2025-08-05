@@ -26,7 +26,7 @@ public class ProjectileShooter : MonoBehaviour {
     {
         var position = transform.position + transform.forward; 
         var rotation = transform.rotation; 
-        var projectile = Instantiate(projectilePrefabClone, position, rotation); 
+        var projectile = Instantiate(projectilePrefabClone, position + new Vector3(0,1.23f,0), rotation); 
         projectile.Fire(projectileSpeed, transform.forward);
         // if (_playerLevel.currentLevel >= 1)
         // {
