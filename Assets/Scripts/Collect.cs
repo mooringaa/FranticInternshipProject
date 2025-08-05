@@ -7,7 +7,7 @@ public class Collect : PlayerLevel
 {
 
     [SerializeField] private float gemXP = 5f;    
-    private void OnCollisionEnter(Collision collision) //COLLISION WITH PLAYER
+    private void OnCollisionEnter(Collision collision)//COLLISION WITH PLAYER
     {
         if (collision.gameObject.CompareTag("Gem"))
         {
