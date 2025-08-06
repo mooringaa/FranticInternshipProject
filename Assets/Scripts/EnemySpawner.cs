@@ -15,14 +15,20 @@ public class EnemySpawner : MonoBehaviour
     
     void Start()
     {
-        StartCoroutine(spawnEnemy(Enemy1Interval, gameObject));
+        StartCoroutine(spawnEnemy(Enemy1Interval, Enemy1Prefab));
     }
     
     private IEnumerator spawnEnemy(float interval, GameObject enemy)
     {
-        yield return new WaitForSeconds(interval);
-        GameObject newEnemy = Instantiate(enemy, new Vector3(Random.Range(-50, 50), 0, Random.Range(-50, 50)), Quaternion.identity);
-        newEnemy.name = $"Enemy_{order}";
-        order++;
+        while (true)
+        {
+            yield return new WaitForSeconds(interval);
+            Vector3 spawnPosition = new Vector3(Random.Range(-50, 50), 0, Random.Range(-50, 50));
+            GameObject newEnemy = Instantiate(enemy, spawnPosition, Quaternion.identity);
+            newEnemy.name = $"Enemy_{order}";
+            order++;
+            _spawnedEnemies.Add(newEnemy);
+        }
+        
     }
 }
