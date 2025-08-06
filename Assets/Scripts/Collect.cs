@@ -7,9 +7,10 @@ public class Collect : PlayerLevel
 {
 
     [SerializeField] private float gemXP = 5f;    
-    private void OnCollisionEnter(Collision collision)//COLLISION WITH PLAYER
+    private void OnTriggerEnter(Collider other)//COLLISION WITH PLAYER
     {
-        if (collision.gameObject.CompareTag("Gem"))
+        Debug.Log("Triggered with: " + other.name);
+        if (other.gameObject.CompareTag("Gem"))
         {
             currentXP += gemXP;
             if (currentXP >= currentLevelUpThreshold)
@@ -17,7 +18,7 @@ public class Collect : PlayerLevel
                 gemXP += gemXP * 0.24f;
                 LevelUp();
             }
-            Destroy(collision.gameObject);
+            Destroy(other.gameObject);
         }
     }
 }

@@ -12,7 +12,7 @@ public class PlayerHealth : MonoBehaviour
     public event HealthChangedHandler OnHealthChanged;
 
     public static float maxHealth = 100f;
-    [SerializeField] public static float currentHealth;
+    [SerializeField] public float currentHealth;
 
     public float damage;
     public float healing;
@@ -26,7 +26,7 @@ public class PlayerHealth : MonoBehaviour
         _playerHealthManager = FindObjectOfType<PlayerHealthManager>();
     }
 
-    public void TakeDamage(int amount)
+    public void TakeDamage(float amount)
     {
         currentHealth -= amount;
         if (currentHealth <= 0)
@@ -38,8 +38,6 @@ public class PlayerHealth : MonoBehaviour
     
         
     
-    
-
     public void ChangeHealth(float amount)
     {
         float oldHealth = currentHealth;
@@ -64,7 +62,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            TakeDamage(2);
+            TakeDamage(2f);
         }
     }
 }

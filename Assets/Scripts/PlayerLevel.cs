@@ -15,7 +15,7 @@ public class PlayerLevel : MonoBehaviour
     private ProjectileShooter _projectileShooter;
     
     public static PlayerLevelManager playerLevelManager;
-    [SerializeField] public static int currentLevel = 0;
+    [SerializeField] public int currentLevel = 0;
 
     public static int oldLevel;
     // Start is called before the first frame update

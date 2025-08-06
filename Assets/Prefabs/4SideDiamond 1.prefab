@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1070487323055721771}
   - component: {fileID: 4389452325393104378}
   - component: {fileID: 7100477346360335657}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: 4SideDiamond 1
   m_TagString: Gem
   m_Icon: {fileID: 0}

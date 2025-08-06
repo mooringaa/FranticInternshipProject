@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1780494945192171570}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: ProjectileShooter
-  m_TagString: Untagged
+  m_TagString: Bullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40,9 +40,37 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1780494945192171570}
     m_Modifications:
+    - target: {fileID: 119412, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 121924, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 123118, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 174022, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 176630, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
       propertyPath: m_Name
       value: Bullet-7.62 (DarkZinc+v2) LP
+      objectReference: {fileID: 0}
+    - target: {fileID: 176630, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 183226, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 183350, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 430890, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
       propertyPath: m_LocalRotation.w
@@ -107,6 +135,22 @@ PrefabInstance:
     - target: {fileID: 495994, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 2502933063130772984, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2502933063130772988, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2502933063130772990, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3597262929900970866, guid: 3c6265c3391baee4c93fd1c381f3d962, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
