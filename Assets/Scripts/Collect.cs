@@ -1,23 +1,25 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Collect : PlayerLevel
 {
+    [SerializeField] private float gemXP = 5f;
 
-    [SerializeField] private float gemXP = 5f;    
-    private void OnCollisionEnter(Collision collision)//COLLISION WITH PLAYER
+    private void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Gem"))
+        Debug.Log("Triggered with: " + other.name); 
+        if (other.CompareTag("Gem"))
         {
+            Debug.Log("Collected gem!"); 
+
             currentXP += gemXP;
+
             if (currentXP >= currentLevelUpThreshold)
             {
                 gemXP += gemXP * 0.24f;
                 LevelUp();
             }
-            Destroy(collision.gameObject);
+
+            Destroy(other.gameObject);
         }
     }
 }

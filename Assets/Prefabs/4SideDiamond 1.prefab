@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1070487323055721771}
   - component: {fileID: 4389452325393104378}
   - component: {fileID: 7100477346360335657}
-  m_Layer: 7
+  m_Layer: 10
   m_Name: 4SideDiamond 1
   m_TagString: Gem
   m_Icon: {fileID: 0}
@@ -126,7 +126,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
