@@ -36,7 +36,7 @@ public class PlayerLevel : MonoBehaviour
     // Update is called once per frame
     public void LevelUp()
     {
-        currentLevelUpThreshold = levelUpThreshold;
+        currentLevelUpThreshold = (currentLevelUpThreshold*2);
         oldLevel = currentLevel;
         currentLevel++;
         playerLevelManager.CurrentLevel = currentLevel;
