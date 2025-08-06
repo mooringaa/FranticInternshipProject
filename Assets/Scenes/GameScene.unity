@@ -703,7 +703,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Enemy1Prefab: {fileID: 8753619234690991416, guid: e812c04705f47d645beb13e90ec0ff93, type: 3}
-  Enemy1Interval: 2
+  Enemy1Interval: 1
 --- !u!114 &378115126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -863,7 +863,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Enemy1Prefab: {fileID: 7047464929666956578, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
-  Enemy1Interval: 1
+  Enemy1Interval: 0.6
 --- !u!136 &466679751
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1768,10 +1768,10 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: d680ab3e8002f7d488a86d72d5880466, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -2905,7 +2905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Enemy1Prefab: {fileID: 693927224}
-  Enemy1Interval: 10
+  Enemy1Interval: 7
 --- !u!136 &1402264506
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -4533,10 +4533,10 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 348f348f09d8232458ab90cba007ac47, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
