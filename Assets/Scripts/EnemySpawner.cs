@@ -22,6 +22,11 @@ public class EnemySpawner : MonoBehaviour
     {
         while (true)
         {
+            if (enemy == null)
+            {
+                Debug.LogError("Destroyed enemy can't be instantiated");
+                continue;
+            }
             yield return new WaitForSeconds(interval);
             Vector3 spawnPosition = new Vector3(Random.Range(-50, 50), 0, Random.Range(-50, 50));
             GameObject newEnemy = Instantiate(enemy, spawnPosition, Quaternion.identity);
