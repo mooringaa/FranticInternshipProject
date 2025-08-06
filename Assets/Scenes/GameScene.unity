@@ -140,7 +140,6 @@ GameObject:
   - component: {fileID: 146259586}
   - component: {fileID: 146259585}
   - component: {fileID: 146259584}
-  - component: {fileID: 146259587}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -235,20 +234,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 146259582}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &146259587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 146259582}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 0}
-  Enemy1Interval: 3
 --- !u!1001 &264935601
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -627,8 +612,8 @@ GameObject:
   m_Component:
   - component: {fileID: 378115122}
   - component: {fileID: 378115123}
-  - component: {fileID: 378115126}
   - component: {fileID: 378115125}
+  - component: {fileID: 378115126}
   - component: {fileID: 378115127}
   - component: {fileID: 378115128}
   m_Layer: 8
@@ -687,8 +672,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 8753619234690991416, guid: e812c04705f47d645beb13e90ec0ff93, type: 3}
-  Enemy1Interval: 1.6
+  enemy1Prefab: {fileID: 378115121}
+  enemy1Interval: 3
+  player: {fileID: 1575763885}
+  spawnRadiusMin: 35
+  spawnRadiusMax: 70
 --- !u!114 &378115126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,7 +691,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 2
   attackDamage: 10
-  attackSpeed: 0.5
+  attackCooldown: 0.5
   target: {fileID: 1575763885}
   animator: {fileID: 378115123}
 --- !u!54 &378115127
@@ -768,8 +756,8 @@ GameObject:
   m_Component:
   - component: {fileID: 466679746}
   - component: {fileID: 466679748}
-  - component: {fileID: 466679749}
   - component: {fileID: 466679750}
+  - component: {fileID: 466679749}
   - component: {fileID: 466679751}
   - component: {fileID: 466679752}
   - component: {fileID: 466679753}
@@ -831,9 +819,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 3
   attackDamage: 10
-  attackSpeed: 0.5
+  attackCooldown: 0.5
   target: {fileID: 1575763885}
-  animator: {fileID: 466679748}
+  animator: {fileID: 488267172}
 --- !u!114 &466679750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -846,8 +834,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 7047464929666956578, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
-  Enemy1Interval: 0.6
+  enemy1Prefab: {fileID: 466679745}
+  enemy1Interval: 2
+  player: {fileID: 1575763885}
+  spawnRadiusMin: 30
+  spawnRadiusMax: 60
 --- !u!136 &466679751
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1412,11 +1403,6 @@ PrefabInstance:
 --- !u!4 &693927223 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400004, guid: 3de438e70702ebf428d028c739828f43, type: 3}
-  m_PrefabInstance: {fileID: 693927222}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &693927224 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 100066, guid: 3de438e70702ebf428d028c739828f43, type: 3}
   m_PrefabInstance: {fileID: 693927222}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &705507993
@@ -3105,8 +3091,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 1
   attackDamage: 20
-  attackSpeed: 0.5
-  target: {fileID: 488267163}
+  attackCooldown: 0.5
+  target: {fileID: 1575763885}
   animator: {fileID: 1402264503}
 --- !u!114 &1402264505
 MonoBehaviour:
@@ -3120,8 +3106,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 693927224}
-  Enemy1Interval: 5
+  enemy1Prefab: {fileID: 1402264500}
+  enemy1Interval: 7
+  player: {fileID: 1575763885}
+  spawnRadiusMin: 50
+  spawnRadiusMax: 90
 --- !u!136 &1402264506
 CapsuleCollider:
   m_ObjectHideFlags: 0

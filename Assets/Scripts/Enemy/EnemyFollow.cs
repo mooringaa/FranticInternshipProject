@@ -8,43 +8,49 @@ public class EnemyFollow : MonoBehaviour
 {
     public float speed = 3f;
     [SerializeField] private float attackDamage = 10f;
-    [SerializeField] private float attackSpeed = 0.5f;
-    private float canAttack;
+    [SerializeField] private float attackCooldown = 0.5f;
+    private float attackTimer;
+    
     public Transform target;
     public Animator animator;
 
+    public void SetTarget(Transform t)
+    {
+        target = t;
+    }
     private void Update()
     {
-        if (target != null)
+        if (target == null)
         {
-            float step = speed * Time.deltaTime;
-            transform.position = Vector3.MoveTowards(transform.position, target.position, step);
-            transform.LookAt(target);
+            Debug.Log($"{name}: No target assigned.");
+            return;
         }
         else
         {
-            Application.Quit();
+            float step = speed * Time.deltaTime;
+            transform.position = Vector3.MoveTowards(transform.position, target.position, step);
+            transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
+        
+            attackTimer += Time.deltaTime;
         }
+        
     }
 
-    public void OnCollisionStay2D(Collision2D other)
+    public void OnCollisionStay(Collision other)
     {
         if (other.gameObject.tag == "Player")
         {
-            if (attackSpeed <= canAttack)
+            if (attackTimer >= attackCooldown)
             {
-                // other.gameObject.GetComponent<Health>().TakeDamage((int)attackDamage);
-                canAttack = 0f;
-                animator.SetTrigger("attacking");
-            }
-            else
-            {
-                canAttack += Time.deltaTime;
+                attackTimer = 0f;
+                //animator?.SetTrigger("attacking");
+                
+                //damage logic with health script
             }
         }
     }
 
-    public void OnTriggerEnter2D(Collider2D other)
+    public void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "Player")
         {
@@ -52,7 +58,7 @@ public class EnemyFollow : MonoBehaviour
         }
     }
 
-    public void OnTriggerExit2D(Collider2D other)
+    public void OnTriggerExit(Collider other)
     {
         if (other.gameObject.tag == "Player")
         {
