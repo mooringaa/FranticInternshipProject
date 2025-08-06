@@ -10,12 +10,10 @@ public class Collect : PlayerLevel
         if (other.CompareTag("Gem"))
         {
             Debug.Log("Collected gem!"); 
-
             currentXP += gemXP;
 
             if (currentXP >= currentLevelUpThreshold)
             {
-                gemXP += gemXP * 0.24f;
                 LevelUp();
             }
 

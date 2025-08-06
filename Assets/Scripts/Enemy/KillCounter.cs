@@ -16,7 +16,14 @@ public class KillCounter : MonoBehaviour
 
         if (other.gameObject.CompareTag("Enemy"))
         {
-            Destroy(other.gameObject);
+            Enemy enemy = other.gameObject.GetComponent<Enemy>();
+
+            if (enemy != null)
+            {
+                enemy.Die(); //Handle gem drop and Destroy the collided object (enemy) in class Enemy
+            }
+            
+            // Destroy(other.gameObject); //Enemy used to be destroyed in this class which then the project did not have the class "Enemy"
             Destroy(gameObject);
             killCounter++;
             scoreManager.Score += 1 ;;
