@@ -1,0 +1,47 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Enemy : MonoBehaviour
+{
+    public enum EnemyType {Type1, Type2, Type3}
+
+    public EnemyType enemyType;
+
+    [SerializeField] private GameObject gemPrefab;
+
+    public void Die()
+    {
+        DropGem();
+        Destroy(gameObject); //Enemy will destroy
+    }
+
+    private void DropGem()
+    {
+        Color gemColor = Color.yellow;
+        float scale = 1f;
+        float xp = 5f;
+
+        switch (enemyType)
+        {
+            case EnemyType.Type1:
+                gemColor = Color.yellow;
+                scale = 0.34f;
+                xp = 5f;
+                break;
+            case EnemyType.Type2:
+                gemColor = Color.green;
+                scale = 0.7f;
+                xp = 20f;
+                break;
+            case EnemyType.Type3:
+                gemColor = Color.red;
+                scale = 1f;
+                xp = 50f;
+                break;
+        }
+        
+        GameObject gem = Instantiate(gemPrefab, transform.position + Vector3.up * 1f, Quaternion.identity);
+        gem.GetComponent<Gem>().Setup(gemColor, scale, xp);
+    }
+}
