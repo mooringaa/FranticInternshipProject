@@ -677,6 +677,7 @@ MonoBehaviour:
   player: {fileID: 1575763885}
   spawnRadiusMin: 35
   spawnRadiusMax: 70
+  spawnedEnemies: []
 --- !u!114 &378115126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -689,7 +690,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c7be506b3224a24844b6d809dd7656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2
+  speed: 4
   attackDamage: 10
   attackCooldown: 0.5
   target: {fileID: 1575763885}
@@ -817,7 +818,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c7be506b3224a24844b6d809dd7656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 3
+  speed: 4
   attackDamage: 10
   attackCooldown: 0.5
   target: {fileID: 1575763885}
@@ -839,6 +840,7 @@ MonoBehaviour:
   player: {fileID: 1575763885}
   spawnRadiusMin: 30
   spawnRadiusMax: 60
+  spawnedEnemies: []
 --- !u!136 &466679751
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3089,7 +3091,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c7be506b3224a24844b6d809dd7656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 1
+  speed: 4
   attackDamage: 20
   attackCooldown: 0.5
   target: {fileID: 1575763885}
@@ -3111,6 +3113,7 @@ MonoBehaviour:
   player: {fileID: 1575763885}
   spawnRadiusMin: 50
   spawnRadiusMax: 90
+  spawnedEnemies: []
 --- !u!136 &1402264506
 CapsuleCollider:
   m_ObjectHideFlags: 0
