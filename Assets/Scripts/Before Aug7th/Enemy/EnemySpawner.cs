@@ -21,6 +21,8 @@ public class EnemySpawner : MonoBehaviour
     private int currentWave = 0;       
     private int currentWaveMaxEnemies = 0; //Max Enemy Count that will be spawned this wave 
     private int enemiesSpawnedThisWave = 0; //Enemy Count spawned this wave
+
+    
         
     // Start is called before the first frame update
     void Start()

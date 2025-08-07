@@ -11,13 +11,13 @@ public class PlayerSO : ScriptableObject
     public string playerName;
     public PlayerType playerType;
     public GameObject playerPrefab;
-
+    
     public float playerColor;
 
     public float playerSpeed;
 
     public float playerHealth;
     public float playerMaxHealth;
-    
-    
+
+    public int numberOfEnemyPrefabsToCreate;
 }
