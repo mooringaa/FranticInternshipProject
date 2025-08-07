@@ -7,6 +7,8 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     public static PlayerHealthManager _playerHealthManager;
+
+    public static EnemyFollow enemyFollow;
     //private static PlayerLevel _playerLevel;
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
@@ -24,6 +26,7 @@ public class PlayerHealth : MonoBehaviour
     {
         currentHealth = maxHealth;
         _playerHealthManager = FindObjectOfType<PlayerHealthManager>();
+        enemyFollow = FindObjectOfType<EnemyFollow>();
     }
 
     public void TakeDamage(float amount)
@@ -31,12 +34,12 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
-            Destroy(gameObject);
+            Destroy(enemyFollow.target);
+            Application.Quit();
+            
         }
         
     }
-    
-        
     
     public void ChangeHealth(float amount)
     {
@@ -62,7 +65,7 @@ public class PlayerHealth : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            TakeDamage(2f);
+            TakeDamage(enemyFollow.attackDamage);
         }
     }
 }

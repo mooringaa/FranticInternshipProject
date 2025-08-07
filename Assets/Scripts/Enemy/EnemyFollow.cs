@@ -7,12 +7,19 @@ using UnityEngine.AI;
 public class EnemyFollow : MonoBehaviour
 {
     public float speed = 3f;
-    [SerializeField] private float attackDamage = 10f;
+    [SerializeField] public float attackDamage = 10f;
     [SerializeField] private float attackCooldown = 0.5f;
     private float attackTimer;
     
     public Transform target;
     public Animator animator;
+    
+    PlayerHealth playerHealth;
+
+    private void Start()
+    {
+        playerHealth = FindObjectOfType<PlayerHealth>();
+    }
 
     public void SetTarget(Transform t)
     {
@@ -40,12 +47,15 @@ public class EnemyFollow : MonoBehaviour
     {
         if (other.gameObject.tag == "Player")
         {
+            playerHealth.TakeDamage(attackDamage);
+
             if (attackTimer >= attackCooldown)
             {
                 attackTimer = 0f;
                 //animator?.SetTrigger("attacking");
                 
                 //damage logic with health script
+                playerHealth.TakeDamage(attackDamage);
             }
         }
     }
