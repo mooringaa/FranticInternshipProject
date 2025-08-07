@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,10 +11,19 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private GameObject gemPrefab;
 
+    public EnemySpawner enemySpawner;
+
+    private void Start()
+    {
+        enemySpawner = GetComponent<EnemySpawner>();
+    }
+
     public void Die()
     {
         DropGem();
-        Destroy(gameObject); //Enemy will destroy
+        enemySpawner.spawnedEnemies.Remove(gameObject);
+        Destroy(gameObject); //Enemy will be destroyed
+
     }
 
     private void DropGem()

@@ -140,7 +140,6 @@ GameObject:
   - component: {fileID: 146259586}
   - component: {fileID: 146259585}
   - component: {fileID: 146259584}
-  - component: {fileID: 146259587}
   m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
@@ -235,20 +234,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 146259582}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &146259587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 146259582}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 0}
-  Enemy1Interval: 3
 --- !u!1001 &264935601
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -627,9 +612,8 @@ GameObject:
   m_Component:
   - component: {fileID: 378115122}
   - component: {fileID: 378115123}
-  - component: {fileID: 378115124}
-  - component: {fileID: 378115126}
   - component: {fileID: 378115125}
+  - component: {fileID: 378115126}
   - component: {fileID: 378115127}
   - component: {fileID: 378115128}
   m_Layer: 8
@@ -676,21 +660,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!111 &378115124
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 378115121}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 1827226128182048838, guid: e2836bce2d2718f45b1fb2e22d842f77, type: 3}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!114 &378115125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,8 +672,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 8753619234690991416, guid: e812c04705f47d645beb13e90ec0ff93, type: 3}
-  Enemy1Interval: 1.6
+  enemy1Prefab: {fileID: 378115121}
+  enemy1Interval: 3
+  player: {fileID: 1575763885}
+  spawnRadiusMin: 35
+  spawnRadiusMax: 70
+  spawnedEnemies: []
 --- !u!114 &378115126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -717,9 +690,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c7be506b3224a24844b6d809dd7656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 2
+  speed: 4
   attackDamage: 10
-  attackSpeed: 0.5
+  attackCooldown: 0.5
   target: {fileID: 1575763885}
   animator: {fileID: 378115123}
 --- !u!54 &378115127
@@ -784,9 +757,8 @@ GameObject:
   m_Component:
   - component: {fileID: 466679746}
   - component: {fileID: 466679748}
-  - component: {fileID: 466679747}
-  - component: {fileID: 466679749}
   - component: {fileID: 466679750}
+  - component: {fileID: 466679749}
   - component: {fileID: 466679751}
   - component: {fileID: 466679752}
   - component: {fileID: 466679753}
@@ -813,21 +785,6 @@ Transform:
   - {fileID: 1390234124}
   m_Father: {fileID: 1053507949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!111 &466679747
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 466679745}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 1827226128182048838, guid: e2836bce2d2718f45b1fb2e22d842f77, type: 3}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!95 &466679748
 Animator:
   serializedVersion: 5
@@ -861,11 +818,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c7be506b3224a24844b6d809dd7656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 3
+  speed: 4
   attackDamage: 10
-  attackSpeed: 0.5
+  attackCooldown: 0.5
   target: {fileID: 1575763885}
-  animator: {fileID: 466679748}
+  animator: {fileID: 488267172}
 --- !u!114 &466679750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -878,8 +835,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 7047464929666956578, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
-  Enemy1Interval: 0.6
+  enemy1Prefab: {fileID: 466679745}
+  enemy1Interval: 2
+  player: {fileID: 1575763885}
+  spawnRadiusMin: 30
+  spawnRadiusMax: 60
+  spawnedEnemies: []
 --- !u!136 &466679751
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -1449,53 +1410,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 400004, guid: 3de438e70702ebf428d028c739828f43, type: 3}
   m_PrefabInstance: {fileID: 693927222}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &693927224 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 100066, guid: 3de438e70702ebf428d028c739828f43, type: 3}
-  m_PrefabInstance: {fileID: 693927222}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &693927225
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 693927224}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: f55f28826740443b99d00e9cb659a128, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -3122,7 +3036,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1402264501}
   - component: {fileID: 1402264503}
-  - component: {fileID: 1402264502}
   - component: {fileID: 1402264505}
   - component: {fileID: 1402264504}
   - component: {fileID: 1402264506}
@@ -3151,21 +3064,6 @@ Transform:
   - {fileID: 693927223}
   m_Father: {fileID: 1053507949}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!111 &1402264502
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1402264500}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 233d4e0f3fe21cc44bdee5556298d03b, type: 3}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!95 &1402264503
 Animator:
   serializedVersion: 5
@@ -3199,10 +3097,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04c7be506b3224a24844b6d809dd7656, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 1
+  speed: 4
   attackDamage: 20
-  attackSpeed: 0.5
-  target: {fileID: 488267163}
+  attackCooldown: 0.5
+  target: {fileID: 1575763885}
   animator: {fileID: 1402264503}
 --- !u!114 &1402264505
 MonoBehaviour:
@@ -3216,8 +3114,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Enemy1Prefab: {fileID: 693927224}
-  Enemy1Interval: 5
+  enemy1Prefab: {fileID: 1402264500}
+  enemy1Interval: 7
+  player: {fileID: 1575763885}
+  spawnRadiusMin: 50
+  spawnRadiusMax: 90
+  spawnedEnemies: []
 --- !u!136 &1402264506
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3534,7 +3436,6 @@ GameObject:
   - component: {fileID: 1575763890}
   - component: {fileID: 1575763893}
   - component: {fileID: 1575763895}
-  - component: {fileID: 1575763894}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -3812,21 +3713,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!111 &1575763894
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1575763884}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: 9f0376548525d7f46a10087a2cb9ff17, type: 3}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!95 &1575763895
 Animator:
   serializedVersion: 5
@@ -4444,63 +4330,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!111 &1761014112
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 671156439}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400016, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
---- !u!23 &1761014113
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 671156439}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 54fa9d339cfb28a44be2c2dcbe16797b, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1918251048
 GameObject:
   m_ObjectHideFlags: 0
@@ -4813,12 +4642,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 30688837300805734, guid: ac356606bc6814872ac458ad445e46df, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1761014111}
-    - targetCorrespondingSourceObject: {fileID: 30688837300805734, guid: ac356606bc6814872ac458ad445e46df, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1761014112}
-    - targetCorrespondingSourceObject: {fileID: 30688837300805734, guid: ac356606bc6814872ac458ad445e46df, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1761014113}
   m_SourcePrefab: {fileID: 100100000, guid: ac356606bc6814872ac458ad445e46df, type: 3}
 --- !u!1 &2063995791
 GameObject:
