@@ -6,7 +6,7 @@ public enum PlayerType {RobotSoldier1, RobotSoldier2, RobotSoldier3}
 
 [CreateAssetMenu(fileName = "Player", menuName = "ScriptableObjects/Player")]
 
-public class PlayerSO : MonoBehaviour
+public class PlayerSO : ScriptableObject
 {
     public string playerName;
     public PlayerType playerType;

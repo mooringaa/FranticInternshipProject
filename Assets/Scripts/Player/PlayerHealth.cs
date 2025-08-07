@@ -20,8 +20,6 @@ public class PlayerHealth : MonoBehaviour
     public float healing;
     public float CurrentHealth => currentHealth;
     
-    [SerializeField] float testHealAmount = 5f;
-    [SerializeField] float testDamageAmount = -5f;
     void Start()
     {
         currentHealth = maxHealth;
@@ -34,8 +32,8 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
-            Destroy(enemyFollow.target);
-            Application.Quit();
+            Destroy(gameObject);
+            //Application.Quit(); GAME OVER SCREEN
             
         }
         

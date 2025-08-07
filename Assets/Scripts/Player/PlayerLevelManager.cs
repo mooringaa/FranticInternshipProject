@@ -20,10 +20,4 @@ public class PlayerLevelManager : MonoBehaviour
             PlayerPrefs.GetInt("CurrentLevel", CurrentLevel);
         }
     }
-    
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
