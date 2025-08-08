@@ -13,6 +13,8 @@ public class PlayerHealth : MonoBehaviour
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
 
+    public ChangeHearts _changeHearts;
+    
     public float maxHealth = 100f;
     [SerializeField] public float currentHealth;
 
@@ -45,6 +47,10 @@ public class PlayerHealth : MonoBehaviour
         //Debug.Log("Player should die.");
         //_playerMr.enabled = false; ******
         //Application.Quit(); GAME OVER SCREEN
+        
+        
+        // _changeHearts.ChangeImages(1);
+        
         SceneManager.LoadScene("GameOverScene");
     }
 
