@@ -3961,6 +3961,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 1575763885}
+    - target: {fileID: 4634117966262981464, guid: b89c26daf083b4e03a9bdd534571a5bc, type: 3}
+      propertyPath: attackDamage
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7418324803650414095, guid: b89c26daf083b4e03a9bdd534571a5bc, type: 3}
       propertyPath: gemPrefab
       value: 
@@ -4361,6 +4365,10 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 488267172}
+    - target: {fileID: 7865758329855216372, guid: 2065fc2e10645432f872b2a760ec5068, type: 3}
+      propertyPath: attackDamage
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4382,6 +4390,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 1575763885}
+    - target: {fileID: 4536387086239368599, guid: 81b4b5d411fc345f9bd8db1948e9404c, type: 3}
+      propertyPath: attackDamage
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5985505104300876053, guid: 81b4b5d411fc345f9bd8db1948e9404c, type: 3}
       propertyPath: m_Name
       value: Monster_X

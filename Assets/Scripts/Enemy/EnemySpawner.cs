@@ -35,11 +35,11 @@ public class EnemySpawner : MonoBehaviour
 
     private IEnumerator SpawnEnemyLoop(float interval)
     {
-        if (enemiesSpawnedThisWave >= currentWaveMaxEnemies && spawnedEnemies.Count == 0)
+        if (enemiesSpawnedThisWave >= currentWaveMaxEnemies)
         {
             //PROBLEM HERE: WAVE DOESNT END SINCE THERES NO REMOVAL (?) ON ENEMY CLASS WHEN DIE() METHOD WORKS
             Debug.Log($"Wave {currentWave} cleared. Entering next phase...");
-            yield return new WaitForSeconds(7f);
+            yield return new WaitForSeconds(1f);
 
             currentWave++;
             enemiesSpawnedThisWave = 0;
@@ -47,23 +47,17 @@ public class EnemySpawner : MonoBehaviour
 
             Debug.Log($"Wave {currentWave} starting. Incoming enemies: {currentWaveMaxEnemies}");
         }
-        //  else if (enemiesSpawnedThisWave >= currentWaveMaxEnemies)
-        //  { 
-        //      Debug.Log($"Spawned enemies:{spawnedEnemies.Count} ");
-        //      yield return new WaitForSeconds(interval); 
-        //      yield return null;
-        //      Application.Quit();
-        //  }
-        else if(enemiesSpawnedThisWave < currentWaveMaxEnemies && spawnedEnemies.Count < currentWaveMaxEnemies) 
+        else if(enemiesSpawnedThisWave < currentWaveMaxEnemies) 
         { 
             yield return new WaitForSeconds(interval); 
 
             SpawnEnemy(); 
             enemiesSpawnedThisWave++;
-            //Debug.Log($"Spawning: {spawnedEnemies.Count}");
+            Debug.Log($"TotalENEMIES: {spawnedEnemies.Count}");
 
             currentWaveMaxEnemies = baseWaveEnemyCount + (increasePerWave * (currentWave - 1));
         }
+       
         else 
         {
             //Application.Quit();
