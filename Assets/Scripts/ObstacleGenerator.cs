@@ -16,9 +16,9 @@ public class ObstacleGenerator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (order < 300)
+        if (order < 200)
         {
-            GameObject newObstacle = Instantiate(obstacle, new Vector3(Random.Range(-1000, 1000), 3.62f, Random.Range(-1000, 1000)), Quaternion.identity);
+            GameObject newObstacle = Instantiate(obstacle, new Vector3(Random.Range(-500, 500), 3.62f, Random.Range(-500, 500)), Quaternion.identity);
             
             newObstacle.name = $"Obtacle_{order}";
             order++;
