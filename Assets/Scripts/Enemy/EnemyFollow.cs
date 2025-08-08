@@ -10,11 +10,12 @@ public class EnemyFollow : MonoBehaviour
     [SerializeField] public float attackDamage = 10f;
     [SerializeField] private float attackCooldown = 0.5f;
     private float attackTimer;
-    
+
+    public Rigidbody Rigidbody;
     public Transform target;
     public Animator animator;
     
-    PlayerHealth playerHealth;
+    public PlayerHealth playerHealth;
 
     private void Start()
     {
@@ -34,18 +35,31 @@ public class EnemyFollow : MonoBehaviour
         }
         else
         {
-            float step = speed * Time.deltaTime;
+            /*float step = speed * Time.deltaTime;
             transform.position = Vector3.MoveTowards(transform.position, target.position, step);
-            transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
+            transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));*/
         
             attackTimer += Time.deltaTime;
         }
         
     }
 
-    public void OnCollisionStay(Collision other)
+    private void FixedUpdate()
     {
-        if (other.gameObject.tag == "Player")
+        if (target == null)
+            return;
+        
+        var direction = (target.position - transform.position).normalized;
+        var targetPosition = Rigidbody.position + direction * (speed * Time.deltaTime);
+        
+        Rigidbody.MovePosition(targetPosition);
+        transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
+        //Rigidbody.position = Vector3.MoveTowards(Rigidbody.transform.position, target.position, speed * Time.deltaTime);
+    }
+
+    public void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.CompareTag("Player"))
         {
             playerHealth.TakeDamage(attackDamage);
 

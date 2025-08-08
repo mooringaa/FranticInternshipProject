@@ -60,7 +60,7 @@ public class EnemySpawner : MonoBehaviour
 
             SpawnEnemy(); 
             enemiesSpawnedThisWave++;
-            Debug.Log($"Spawning: {spawnedEnemies.Count}");
+            //Debug.Log($"Spawning: {spawnedEnemies.Count}");
 
             currentWaveMaxEnemies = baseWaveEnemyCount + (increasePerWave * (currentWave - 1));
         }
@@ -80,13 +80,15 @@ public class EnemySpawner : MonoBehaviour
         float distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
          
         Vector3 spawnPosition = player.position + new Vector3(dir2D.x, 0f, dir2D.y) * distance;
-        Debug.Log($"Before spawn total enemies: {spawnedEnemies.Count}");
+        //Debug.Log($"Before spawn total enemies: {spawnedEnemies.Count}");
         GameObject newEnemy = Instantiate(enemy1Prefab, spawnPosition, Quaternion.identity);
         newEnemy.name = $"Enemy_{order++}";
         
         //THERES A PROBLEM HERE METHOD UNDER THIS LINE CANT SEEM TO WORK. I CANT ADD OR REMOVE INSTANTIATED GAMEOBJECT TO THE LIST 
         spawnedEnemies.Add(newEnemy);
-        Debug.Log($"After spawn total enemies: {spawnedEnemies.Count}");
+        //Debug.Log($"After spawn total enemies: {spawnedEnemies.Count}");
+        
+        Debug.Log($"Added Enemy : {newEnemy.name}");
 
 
         Enemy enemyScript = newEnemy.GetComponent<Enemy>();

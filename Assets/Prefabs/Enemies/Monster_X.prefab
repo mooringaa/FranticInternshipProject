@@ -92,6 +92,7 @@ MonoBehaviour:
   speed: 4
   attackDamage: 20
   attackCooldown: 0.5
+  Rigidbody: {fileID: 3029206345523401972}
   target: {fileID: 0}
   animator: {fileID: 827564308777315753}
 --- !u!136 &3097725865883115966

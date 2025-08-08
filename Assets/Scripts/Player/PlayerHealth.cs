@@ -1,30 +1,30 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public static PlayerHealthManager _playerHealthManager;
-
-    public static EnemyFollow enemyFollow;
+    //public MeshRenderer _playerMr; ******
     //private static PlayerLevel _playerLevel;
     public delegate void HealthChangedHandler(object source, float oldHealth, float newHealth);
     public event HealthChangedHandler OnHealthChanged;
 
-    public static float maxHealth = 100f;
+    public float maxHealth = 100f;
     [SerializeField] public float currentHealth;
 
     public float damage;
     public float healing;
     public float CurrentHealth => currentHealth;
     
+    [SerializeField] TextMeshProUGUI textHealthUI;
+    
     void Start()
     {
-        currentHealth = maxHealth;
-        _playerHealthManager = FindObjectOfType<PlayerHealthManager>();
-        enemyFollow = FindObjectOfType<EnemyFollow>();
+        RenewHealth();
     }
 
     public void TakeDamage(float amount)
@@ -32,39 +32,61 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
-            Debug.Log("Player should die.");
-            //Destroy(gameObject);
-            //Application.Quit(); GAME OVER SCREEN
-
+            Die();
+            UpdateHealth(0);
+           return;
         }
         
+        UpdateHealth(currentHealth);
     }
-    
-    public void ChangeHealth(float amount)
+
+    private void Die()
     {
-        float oldHealth = currentHealth;
-        currentHealth += amount;
-        currentHealth = Mathf.Clamp(CurrentHealth, 0, maxHealth);
-        
-        OnHealthChanged?.Invoke(this, oldHealth, currentHealth);
-        
+        //Debug.Log("Player should die.");
+        //_playerMr.enabled = false; ******
+        //Application.Quit(); GAME OVER SCREEN
+        SceneManager.LoadScene("GameOverScene");
     }
 
     public void RenewHealth()
     {
-        currentHealth = maxHealth;
+        UpdateHealth(maxHealth);
     }
 
-    private void Update()
+    private void UpdateHealth(float newHealth)
     {
-        _playerHealthManager.Health = currentHealth;
+        var oldHealth = currentHealth;
+        currentHealth = newHealth;
+        UpdateHealthUI();
+        OnHealthChanged?.Invoke(this, oldHealth, currentHealth);
     }
 
+    private void UpdateHealthUI()
+    {
+        textHealthUI.text = $"Health: {currentHealth}";
+        if (currentHealth >= 70)
+        {
+            textHealthUI.color = Color.green;
+        }
+        else if (currentHealth < 70 && currentHealth >= 40)
+        {
+            textHealthUI.color = Color.yellow;
+        }
+        else
+        {
+            textHealthUI.color = Color.red;
+        }
+    }
+    
     private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            TakeDamage(enemyFollow.attackDamage);
+            if (collision.gameObject.TryGetComponent<EnemyFollow>(out var collidedEnemyFollow))
+            {
+                TakeDamage(collidedEnemyFollow.attackDamage);
+            }
+           
         }
     }
 }
