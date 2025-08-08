@@ -35,7 +35,7 @@ public class PlayerHealth : MonoBehaviour
         {
             //Debug.Log("Player should die.");
             //Application.Quit(); GAME OVER SCREEN
-            SceneManager.LoadScene("MainMenuScene");
+            SceneManager.LoadScene("GameOverScene");
         }
         
     }

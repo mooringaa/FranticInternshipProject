@@ -9,9 +9,9 @@ public class DeathScreenManager : MonoBehaviour
         SceneManager.LoadScene("GameScene");
     }
 
-    public void Quit()
+    public void MainMenu()
     {
-        Debug.Log("Quit");
+        Debug.Log("Main Menu");
         SceneManager.LoadScene("MainMenuScene");
     }
 }
