@@ -1469,6 +1469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77355ed29f014f6e850dd3118c218b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerMr: {fileID: 0}
   currentHealth: 0
   damage: 0
   healing: 0
@@ -2573,6 +2574,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77355ed29f014f6e850dd3118c218b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerMr: {fileID: 1575763893}
   currentHealth: 0
   damage: 0
   healing: 0
@@ -3148,6 +3150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77355ed29f014f6e850dd3118c218b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerMr: {fileID: 0}
   currentHealth: 0
   damage: 0
   healing: 0
@@ -3276,6 +3279,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e3d94e7f01854e068c4e6a0d060915f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerMr: {fileID: 0}
+  currentHealth: 0
+  damage: 0
+  healing: 0
   TextHealthUI: {fileID: 792953594}
 --- !u!1 &1740653805
 GameObject:
@@ -3323,6 +3330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1337a4412e83a4b01992569e398b879d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  playerMr: {fileID: 0}
   currentHealth: 0
   damage: 0
   healing: 0

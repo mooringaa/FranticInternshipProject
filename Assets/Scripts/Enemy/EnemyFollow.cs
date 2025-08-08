@@ -59,7 +59,7 @@ public class EnemyFollow : MonoBehaviour
 
     public void OnCollisionEnter(Collision other)
     {
-        if (other.gameObject.tag == "Player")
+        if (other.gameObject.CompareTag("Player"))
         {
             playerHealth.TakeDamage(attackDamage);
 

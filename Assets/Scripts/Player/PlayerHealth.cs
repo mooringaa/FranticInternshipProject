@@ -7,6 +7,8 @@ using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
+    //public MeshRenderer _playerMr; ******
+    
     public static PlayerHealthManager _playerHealthManager;
 
     public static EnemyFollow enemyFollow;
@@ -34,6 +36,7 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             //Debug.Log("Player should die.");
+            //_playerMr.enabled = false; ******
             //Application.Quit(); GAME OVER SCREEN
             SceneManager.LoadScene("GameOverScene");
         }

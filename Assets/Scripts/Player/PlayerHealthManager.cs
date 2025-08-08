@@ -2,17 +2,14 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerHealthManager : PlayerHealth
 {
-    [SerializeField] TextMeshProUGUI TextHealthUI; 
+    [SerializeField] TextMeshProUGUI TextHealthUI;
     private float _health;
 
-    private void FixedUpdate()
-    {
-        _health = currentHealth;
-    }
     
     public float Health
     {
@@ -23,7 +20,7 @@ public class PlayerHealthManager : PlayerHealth
         set
         {
             _health = value;
-            TextHealthUI.text = "Health: "+ Health.ToString();
+            TextHealthUI.text = $"Health: {_health}" + Health.ToString();
             if (Health >= 70)
             {
                 TextHealthUI.color = Color.green;
@@ -36,7 +33,8 @@ public class PlayerHealthManager : PlayerHealth
             {
                 TextHealthUI.color = Color.red;
             }
-            PlayerPrefs.GetFloat("Health", Health);
+            PlayerPrefs.SetFloat("Health", Health);
+            PlayerPrefs.Save();
         }
     }
 
