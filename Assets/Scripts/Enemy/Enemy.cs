@@ -22,8 +22,7 @@ public class Enemy : MonoBehaviour
     {
         DropGem();
         enemySpawner.spawnedEnemies.Remove(gameObject);
-        Destroy(gameObject); //Enemy will be destroyed
-
+        Destroy(gameObject); //Enemy will be destroyed]
     }
 
     private void DropGem()
