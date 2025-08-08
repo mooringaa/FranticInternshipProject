@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -32,10 +33,9 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
-            Debug.Log("Player should die.");
-            //Destroy(gameObject);
+            //Debug.Log("Player should die.");
             //Application.Quit(); GAME OVER SCREEN
-
+            SceneManager.LoadScene("MainMenuScene");
         }
         
     }
