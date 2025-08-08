@@ -32,9 +32,10 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= amount;
         if (currentHealth <= 0)
         {
-            Destroy(gameObject);
+            Debug.Log("Player should die.");
+            //Destroy(gameObject);
             //Application.Quit(); GAME OVER SCREEN
-            
+
         }
         
     }
