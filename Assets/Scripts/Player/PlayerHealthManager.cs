@@ -1,16 +1,25 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class PlayerHealthManager : MonoBehaviour
+public class PlayerHealthManager : PlayerHealth
 {
     [SerializeField] TextMeshProUGUI TextHealthUI; 
     private float _health;
 
+    private void FixedUpdate()
+    {
+        _health = currentHealth;
+    }
+    
     public float Health
     {
-        get { return _health; }
+        get
+        {
+            return _health;
+        }
         set
         {
             _health = value;
@@ -30,4 +39,5 @@ public class PlayerHealthManager : MonoBehaviour
             PlayerPrefs.GetFloat("Health", Health);
         }
     }
+
 }

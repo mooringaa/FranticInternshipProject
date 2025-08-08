@@ -15,7 +15,7 @@ public class EnemyFollow : MonoBehaviour
     public Transform target;
     public Animator animator;
     
-    PlayerHealth playerHealth;
+    public PlayerHealth playerHealth;
 
     private void Start()
     {
@@ -57,7 +57,7 @@ public class EnemyFollow : MonoBehaviour
         //Rigidbody.position = Vector3.MoveTowards(Rigidbody.transform.position, target.position, speed * Time.deltaTime);
     }
 
-    public void OnCollisionStay(Collision other)
+    public void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.tag == "Player")
         {
