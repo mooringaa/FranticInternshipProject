@@ -2,15 +2,16 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+//Spawns:       Enemy Waves
+//Increases:    Difficulty Over Time
+//Controls:     Enemy Types Per Wave
 public class WaveManager : MonoBehaviour
 {
-    // Start is called before the first frame update
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
         
