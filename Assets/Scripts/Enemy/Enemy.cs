@@ -12,6 +12,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject gemPrefab;
 
     public EnemySpawner enemySpawner;
+    
 
     private void Start()
     {
