@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class KillCounter : MonoBehaviour
 {
-    public static ScoreManager scoreManager;
+    public static ScoreManager _scrr;
     public static int killCounter = 0;
 
     void Start()
     {
-        scoreManager = FindObjectOfType<ScoreManager>();
+        _scrr = FindObjectOfType<ScoreManager>();
     }
 
     void OnCollisionEnter(Collision other) {
@@ -26,7 +26,7 @@ public class KillCounter : MonoBehaviour
             // Destroy(other.gameObject); //Enemy used to be destroyed in this class which then the project did not have the class "Enemy"
             Destroy(gameObject);
             killCounter++;
-            scoreManager.Score += 1 ;;
+            _scrr.Score += 1 ;;
         }
     }	
 }
