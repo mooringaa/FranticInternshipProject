@@ -12,7 +12,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject gemPrefab;
 
     public EnemySpawner enemySpawner;
-    
+    [SerializeField] private AudioSource enemyDeathSound;
 
     private void Start()
     {
@@ -22,6 +22,7 @@ public class Enemy : MonoBehaviour
     public void Die()
     {
         DropGem();
+        enemyDeathSound.Play();
         enemySpawner.spawnedEnemies.Remove(gameObject);
         Debug.Log($"Removed Enemy : {gameObject.name}");
         Destroy(gameObject); //Enemy will be destroyed]
