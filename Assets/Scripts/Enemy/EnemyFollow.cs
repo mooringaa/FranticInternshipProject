@@ -31,14 +31,9 @@ public class EnemyFollow : MonoBehaviour
         if (target == null)
         {
             Debug.Log($"{name}: No target assigned.");
-            return;
         }
         else
         {
-            /*float step = speed * Time.deltaTime;
-            transform.position = Vector3.MoveTowards(transform.position, target.position, step);
-            transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));*/
-        
             attackTimer += Time.deltaTime;
         }
         

@@ -18,8 +18,8 @@ public class ScoreManager : MonoBehaviour
         set
         {
             _scr = value; 
-            TextScoreUI.text = "Score: "+ Score.ToString();
-            PlayerPrefs.GetInt("Score", Score);
+            TextScoreUI.text = "TOTAL KILLS: \n"+ Score.ToString();
+            PlayerPrefs.GetInt("TOTAL KILLS\n", Score);
         }
     }
 }

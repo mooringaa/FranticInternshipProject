@@ -11,6 +11,7 @@ public class Collect : PlayerLevel
         {
             Debug.Log("Collected gem!"); 
             currentXP += gemXP;
+            
 
             if (currentXP >= currentLevelUpThreshold)
             {
