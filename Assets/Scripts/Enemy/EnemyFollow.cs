@@ -57,6 +57,7 @@ public class EnemyFollow : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             playerHealth.TakeDamage(attackDamage);
+            
 
             if (attackTimer >= attackCooldown)
             {

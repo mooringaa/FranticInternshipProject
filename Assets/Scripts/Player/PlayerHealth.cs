@@ -24,6 +24,9 @@ public class PlayerHealth : MonoBehaviour
     
     [SerializeField] TextMeshProUGUI textHealthUI;
     
+    public AudioSource monsterBite;
+
+    
     void Start()
     {
         RenewHealth();
@@ -32,6 +35,8 @@ public class PlayerHealth : MonoBehaviour
     public void TakeDamage(float amount)
     {
         currentHealth -= amount;
+        monsterBite.Play();
+        
         if (currentHealth <= 0)
         {
             Die();
