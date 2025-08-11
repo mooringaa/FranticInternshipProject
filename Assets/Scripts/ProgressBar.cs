@@ -23,24 +23,78 @@ public class ProgressBar : MonoBehaviour
     [SerializeField] Image bar;
     [SerializeField] private Image bar_fill;
 
+    [SerializeField] private Color color;
+    
+    private int level = 0;
+    
+    private float currentAmount = 0;
+    
     private Coroutine routine;
 
 
+    void OnEnable()
+    {
+        InitColor();
+        level = 0;
+        currentAmount = 0;
+        bar.fillAmount = currentAmount;
+        UpdateLevel(level);
+    }
+
+    void InitColor()
+    {
+        circle_1.color = color;
+        circle_2.color = color;
+        circle_3.color = color;
+        
+        bar.color = color;
+        bar_fill.color = color;
+        
+        text_1.color = color;
+        text_2.color = color;
+    }
     public void UpdateProgress(float amount, float duration = 0.1f)
     {
         if (routine != null)
         {
             StopCoroutine(routine);
         }
+        float target = currentAmount + amount;
+        routine = StartCoroutine(FillRoutine(target, duration));
     }
 
+    private IEnumerator FillRoutine(float target, float duration)
+    {
+        float time = 0;
+        float tempAmount = currentAmount;
+        float diff =  target - tempAmount;
+        currentAmount = target;
+
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            float percent = time / duration;
+            bar_fill.fillAmount = tempAmount + diff * percent;
+            yield return null;
+        }
+
+        if (currentAmount >= 1)
+        {
+            LevelUpBar();
+        }
+    }
     public void LevelUpBar()
     {
-        UpdateLevel();
+        UpdateLevel(level+1);
+        UpdateProgress(currentAmount);
     }
 
-    public void UpdateLevel()
+    public void UpdateLevel(int level)
     {
-        text_1.text = _playerLevel.currentLevel.ToString();
+        this.level = level;
+        text_1.text = this.level.ToString();
+        text_2.text = (this.level+1).ToString();
+        Debug.Log($"Level Up"+level);
+
     }
 }
