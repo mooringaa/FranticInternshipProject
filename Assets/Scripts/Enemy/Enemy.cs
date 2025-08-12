@@ -48,10 +48,11 @@ public class Enemy : MonoBehaviour
     {
         _isActive = false;
         
-        //DropGem();
         // enemyDeathSound.Play();
 
         Died?.Invoke(this);
+        //DropGem();
+
     }
 
     public void DropGem()
