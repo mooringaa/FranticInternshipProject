@@ -3317,6 +3317,18 @@ PrefabInstance:
       propertyPath: m_HorizontalAlignment
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 2380293085218099304, guid: b60b52f3cdf9d43d78ee32e343f08076, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2380293085218099304, guid: b60b52f3cdf9d43d78ee32e343f08076, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2380293085218099304, guid: b60b52f3cdf9d43d78ee32e343f08076, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 972.1
+      objectReference: {fileID: 0}
     - target: {fileID: 2983432883623362086, guid: b60b52f3cdf9d43d78ee32e343f08076, type: 3}
       propertyPath: m_IsActive
       value: 0
