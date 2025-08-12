@@ -69,6 +69,9 @@ public class PlayerManager : MonoBehaviour
     {
         if (!_isActive)
             return;
+        
+        Die();
+        return;
 
         takeDamageSound.Play();
 

@@ -25,16 +25,9 @@ public class GameplayUI : UIPage
         var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
 
         playerHealthUI.Initialize(initialHp);
-
-        UpdatePlayerHealthUI(initialHp);
     }
 
     private void OnPlayerHealthChanged(int remainingPlayerHealth)
-    {
-        UpdatePlayerHealthUI(remainingPlayerHealth);
-    }
-
-    private void UpdatePlayerHealthUI(int remainingPlayerHealth)
     {
         playerHealthUI.UpdateHealthUI(remainingPlayerHealth);
     }

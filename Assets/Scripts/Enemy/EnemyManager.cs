@@ -34,7 +34,20 @@ public class EnemyManager : MonoBehaviour
 
     public void FinishGameplay()
     {
+        for (int i = _enemies.Count - 1; i >= 0; i--)
+        {
+            _enemies[i].FinishGameplay();
+        }
+        
         DeactivateEnemySpawners();
+    }
+
+    public void EndTheGameplayCompletely()
+    {
+        for (int i = _enemies.Count - 1; i >= 0; i--)
+        {
+            Destroy(_enemies[i]);
+        }
     }
 
     private void InitializeEnemySpawners()
@@ -83,9 +96,9 @@ public class EnemyManager : MonoBehaviour
         _killedEnemyCount++;
 
         Debug.Log("_kil count = " + _killedEnemyCount);
-        
+
         EnemyDied?.Invoke(_killedEnemyCount);
-        
+
         diedEnemy.gameObject.SetActive(false);
     }
 

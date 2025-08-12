@@ -37,6 +37,8 @@ public class LevelManager : MonoBehaviour
 
     public void EndGameplayCompletely()
     {
+        CurrentLevel.EndTheGameplayCompletely();
+
         DestroyCurrentLevel();
     }
 

@@ -90,4 +90,9 @@ public class Enemy : MonoBehaviour
         Type2,
         Type3
     }
+
+    public void FinishGameplay()
+    {
+        _isActive = false;
+    }
 }

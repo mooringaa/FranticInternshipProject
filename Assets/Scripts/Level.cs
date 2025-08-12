@@ -36,6 +36,11 @@ public class Level : MonoBehaviour
         playerManager.FinishGameplay();
     }
 
+    public void EndTheGameplayCompletely()
+    {
+        enemyManager.EndTheGameplayCompletely();
+    }
+
     private void OnPlayerDied()
     {
         LevelFailed?.Invoke();
