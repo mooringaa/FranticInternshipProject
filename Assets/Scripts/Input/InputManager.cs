@@ -8,19 +8,22 @@ public class InputManager : MonoBehaviour
 
     public void Initialize()
     {
+        joystick.enabled = true;
     }
 
     public void StartGameplay()
     {
+        Initialize();
     }
 
     public void FinishGameplay()
     {
+        joystick.enabled = false;
     }
 
     public void EndGameplayCompletely()
     {
-        
+        joystick.enabled = false;
     }
 
     public float GetHorizontalInput()
