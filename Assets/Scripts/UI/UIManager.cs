@@ -1,8 +1,15 @@
+using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class UIManager : MonoBehaviour
 {
     public GameManager gameManager;
+
+    public GameplayUI gameplayUI;
+    public MenuUI menuUI;
+    public SuccessUI successUI;
+    public FailUI failUI;
 
     private void Awake()
     {
@@ -11,18 +18,45 @@ public class UIManager : MonoBehaviour
 
     private void SubscribeEvents()
     {
-        gameManager.GameplayFinished += OnGameplayFinished;
+        menuUI.OnPlayButtonClicked += OnPlayButtonClicked;
+        gameManager.GameStateChanged += OnGameStateChanged;
     }
-    
-    private void OnGameplayFinished(bool isSuccess)
+
+    private void OnPlayButtonClicked()
     {
-        if (isSuccess)
+        gameManager.StartGameplay();
+    }
+
+    private void OnGameStateChanged(GameState oldGameState, GameState newGameState)
+    {
+        HideAllUI();
+
+        switch (newGameState)
         {
-            //TODO : Show success UI
+            case GameState.None:
+                break;
+            case GameState.Menu:
+                menuUI.Show();
+                break;
+            case GameState.Gameplay:
+                gameplayUI.Show();
+                break;
+            case GameState.Success:
+                successUI.Show();
+                break;
+            case GameState.Fail:
+                failUI.Show();
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(newGameState), newGameState, null);
         }
-        else
-        {
-            //TODO : Show fail UI
-        }
+    }
+
+    private void HideAllUI()
+    {
+        menuUI.Hide();
+        gameplayUI.Hide();
+        successUI.Hide();
+        failUI.Hide();
     }
 }

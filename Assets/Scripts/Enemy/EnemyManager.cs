@@ -11,6 +11,10 @@ public class EnemyManager : MonoBehaviour
 
     private PlayerManager _playerManager;
 
+    private int _killedEnemyCount;
+
+    public event Action<int> EnemyDied;
+
     public void Initialize(PlayerManager playerManager)
     {
         _playerManager = playerManager;
@@ -22,6 +26,8 @@ public class EnemyManager : MonoBehaviour
     {
         _enemies?.Clear();
         _enemies = new List<Enemy>();
+
+        _killedEnemyCount = 0;
 
         ActivateEnemySpawners();
     }
@@ -71,7 +77,21 @@ public class EnemyManager : MonoBehaviour
         diedEnemy.Died -= OnEnemyDied;
 
         _enemies.Remove(diedEnemy);
-        
+
         Debug.Log($"Died Enemy Name_Count : {diedEnemy.name}_{_enemies.Count}");
+
+        _killedEnemyCount++;
+
+        EnemyDied?.Invoke(_killedEnemyCount);
+    }
+
+    public int GetKillCount()
+    {
+        return _killedEnemyCount;
+    }
+
+    public void OnEnemyCollidedWithPlayer(Enemy enemyCollidedWithPlayer)
+    {
+        enemyCollidedWithPlayer.Die();
     }
 }

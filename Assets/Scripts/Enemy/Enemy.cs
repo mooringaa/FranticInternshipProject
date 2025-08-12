@@ -5,30 +5,49 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    public enum EnemyType
-    {
-        Type1,
-        Type2,
-        Type3
-    }
+    public float speed = 3f;
+
+    public Rigidbody Rigidbody;
+    public Transform target;
 
     public EnemyType enemyType;
-
-    public EnemyFollow enemyFollow;
 
     [SerializeField] private GameObject gemPrefab;
 
     [SerializeField] private AudioSource enemyDeathSound;
 
+    private bool _isActive;
+
     public event Action<Enemy> Died;
 
     public void Initialize(Transform playerTransform)
     {
-        enemyFollow.SetTarget(playerTransform);
+        SetTarget(playerTransform);
+
+        _isActive = true;
+    }
+
+    private void SetTarget(Transform t)
+    {
+        target = t;
+    }
+
+    private void FixedUpdate()
+    {
+        if (!_isActive)
+            return;
+
+        var direction = (target.position - transform.position).normalized;
+        var targetPosition = Rigidbody.position + direction * (speed * Time.deltaTime);
+
+        Rigidbody.MovePosition(targetPosition);
+        transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
     }
 
     public void Die()
     {
+        _isActive = false;
+        
         DropGem();
         enemyDeathSound.Play();
 
@@ -64,8 +83,11 @@ public class Enemy : MonoBehaviour
         gem.GetComponent<Gem>().Setup(gemColor, scale, xp);
     }
 
-    public void Reset()
+
+    public enum EnemyType
     {
-        Debug.Log("Enemy clicked reset");
+        Type1,
+        Type2,
+        Type3
     }
 }

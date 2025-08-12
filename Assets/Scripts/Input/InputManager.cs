@@ -10,6 +10,14 @@ public class InputManager : MonoBehaviour
     {
     }
 
+    public void StartGameplay()
+    {
+    }
+
+    public void FinishGameplay()
+    {
+    }
+
     public float GetHorizontalInput()
     {
         return joystick.Horizontal;

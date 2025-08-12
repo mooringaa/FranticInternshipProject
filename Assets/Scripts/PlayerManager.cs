@@ -9,9 +9,16 @@ public class PlayerManager : MonoBehaviour
 
     private bool _isActive;
 
+    public event Action<int> PlayerHealthChanged;
+
+    public AudioSource takeDamageSound;
+
+    public int heartCount = 3;
+
+    public event Action<Enemy> CollidedWithEnemy;
+
     public void Initialize()
     {
-        
     }
 
     public void StartGameplay()
@@ -28,6 +35,11 @@ public class PlayerManager : MonoBehaviour
     {
         if (!_isActive)
             return;
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            PlayerHealthChanged?.Invoke(--heartCount);
+        }
 
         Attack();
     }
@@ -58,5 +70,23 @@ public class PlayerManager : MonoBehaviour
 
     private void Attack()
     {
+    }
+
+    private void TakeDamage()
+    {
+        takeDamageSound.Play();
+
+        heartCount--;
+        PlayerHealthChanged?.Invoke(heartCount);
+    }
+
+    public void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
+        {
+            CollidedWithEnemy?.Invoke(collidedEnemy);
+
+            TakeDamage();
+        }
     }
 }

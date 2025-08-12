@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7839708151327860132}
   - component: {fileID: 8478551629808935055}
   - component: {fileID: 1028497408736577203}
-  - component: {fileID: 7865758329855216372}
   - component: {fileID: 2969529523783056377}
   - component: {fileID: 8381248818492787121}
   m_Layer: 8
@@ -70,29 +69,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d98915f25ecd74dbaba77534652d70b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyType: 0
-  enemyFollow: {fileID: 7865758329855216372}
-  gemPrefab: {fileID: 0}
-  enemyDeathSound: {fileID: 0}
---- !u!114 &7865758329855216372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720813005351761270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 04c7be506b3224a24844b6d809dd7656, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 4
-  attackDamage: 5
-  attackCooldown: 0.5
+  speed: 3
   Rigidbody: {fileID: 8381248818492787121}
   target: {fileID: 0}
-  animator: {fileID: 8478551629808935055}
-  playerHealth: {fileID: 0}
+  enemyType: 0
+  gemPrefab: {fileID: 0}
+  enemyDeathSound: {fileID: 0}
 --- !u!136 &2969529523783056377
 CapsuleCollider:
   m_ObjectHideFlags: 0

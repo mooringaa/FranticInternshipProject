@@ -14,7 +14,7 @@ public class LevelManager : MonoBehaviour
     public void StartGameplay()
     {
         CurrentLevel = CreateLevel();
-
+        
         CurrentLevel.Initialize();
         CurrentLevel.StartGameplay();
     }

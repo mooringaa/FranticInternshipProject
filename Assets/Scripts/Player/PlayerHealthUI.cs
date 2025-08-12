@@ -1,0 +1,41 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerHealthUI : MonoBehaviour
+{
+    public HeartUIElement heartUIElementPrefab;
+    public Transform heartContainer;
+
+    public List<HeartUIElement> heartUIElements;
+
+    public void Initialize(int totalHealth)
+    {
+        CreateHeartUIElements(totalHealth);
+    }
+
+    private void CreateHeartUIElements(int heartUIElementCount)
+    {
+        for (int i = 0; i < heartUIElementCount; i++)
+        {
+            var instantiatedHeart = Instantiate(heartUIElementPrefab, heartContainer);
+            heartUIElements.Add(instantiatedHeart);
+        }
+    }
+
+    public void UpdateHealthUI(int remainingPlayerHealth)
+    {
+        var totalCount = heartUIElements.Count;
+
+        for (int i = 0; i < totalCount; i++)
+        {
+            if (i <= remainingPlayerHealth)
+            {
+                heartUIElements[i].ChangeState(HeartState.Filled);
+            }
+            else
+            {
+                heartUIElements[i].ChangeState(HeartState.Empty);
+            }
+        }
+    }
+}

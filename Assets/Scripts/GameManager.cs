@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,8 +11,10 @@ public class GameManager : MonoBehaviour
     public LevelManager levelManager;
     public InputManager inputManager;
 
+    public GameState CurrentGameState { private set; get; }
+
     public event Action<bool> GameplayFinished;
-    public event Action<float> PlayerHPChanged;
+    public event Action<GameState /*Old GameState*/, GameState /*New GameState*/> GameStateChanged;
 
     private void Awake()
     {
@@ -21,8 +24,8 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         Initialize();
-        
-        StartGameplay();
+
+        ChangeGameState(GameState.Menu);
     }
 
     private void Initialize()
@@ -34,12 +37,40 @@ public class GameManager : MonoBehaviour
     public void StartGameplay()
     {
         levelManager.StartGameplay();
+        inputManager.StartGameplay();
+
+        ChangeGameState(GameState.Gameplay);
     }
 
     public void FinishGameplay()
     {
         levelManager.FinishGameplay();
+        inputManager.FinishGameplay();
 
         GameplayFinished?.Invoke(true);
     }
+
+    public void ChangeGameState(GameState newGameState)
+    {
+        var oldGameState = CurrentGameState;
+
+        if (CurrentGameState == newGameState)
+        {
+            Debug.LogError("You are trying to set the same game state!");
+            return;
+        }
+
+        CurrentGameState = newGameState;
+
+        GameStateChanged?.Invoke(oldGameState, CurrentGameState);
+    }
+}
+
+public enum GameState
+{
+    None,
+    Menu,
+    Gameplay,
+    Success,
+    Fail
 }

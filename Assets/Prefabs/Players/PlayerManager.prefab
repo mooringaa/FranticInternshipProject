@@ -14,7 +14,6 @@ GameObject:
   - component: {fileID: 8667400779972874563}
   - component: {fileID: 2623573606998298177}
   - component: {fileID: 5761011585868131169}
-  - component: {fileID: 2740719263440508470}
   - component: {fileID: 2232662894508334745}
   - component: {fileID: 5601741200285826176}
   - component: {fileID: 2759161342533065487}
@@ -83,6 +82,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerRigidbody: {fileID: 6244836724152162293}
   movementSpeed: 15
+  takeDamageSound: {fileID: 2232662894508334745}
+  heartCount: 3
 --- !u!114 &8667400779972874563
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,25 +214,6 @@ MonoBehaviour:
   currentXP: 0
   currentLevel: 0
   gemXP: 5
---- !u!114 &2740719263440508470
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5206124789583443187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b77355ed29f014f6e850dd3118c218b7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _changeHearts: {fileID: 0}
-  maxHealth: 100
-  currentHealth: 0
-  damage: 0
-  healing: 0
-  textHealthUI: {fileID: 0}
-  takeDamageSound: {fileID: 2232662894508334745}
 --- !u!82 &2232662894508334745
 AudioSource:
   m_ObjectHideFlags: 0
