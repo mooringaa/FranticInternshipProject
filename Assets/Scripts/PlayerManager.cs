@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     public Rigidbody playerRigidbody;
+    public ProjectileShooter projectileShooter;
 
     public float movementSpeed = 20;
 
@@ -16,6 +17,7 @@ public class PlayerManager : MonoBehaviour
     public int heartCount = 3;
 
     public event Action<Enemy> CollidedWithEnemy;
+    public event Action PlayerDied;
 
     public void Initialize()
     {
@@ -36,12 +38,7 @@ public class PlayerManager : MonoBehaviour
         if (!_isActive)
             return;
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            PlayerHealthChanged?.Invoke(--heartCount);
-        }
-
-        Attack();
+        projectileShooter.CustomUpdate();
     }
 
     private void FixedUpdate()
@@ -68,16 +65,25 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    private void Attack()
-    {
-    }
-
     private void TakeDamage()
     {
+        if (!_isActive)
+            return;
+
         takeDamageSound.Play();
 
         heartCount--;
         PlayerHealthChanged?.Invoke(heartCount);
+
+        if (heartCount <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        PlayerDied?.Invoke();
     }
 
     public void OnCollisionEnter(Collision other)

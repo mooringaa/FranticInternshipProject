@@ -6,10 +6,18 @@ public class Level : MonoBehaviour
     public EnemyManager enemyManager;
     public PlayerManager playerManager;
 
+    public event Action LevelFailed;
+
     public void Initialize()
     {
         enemyManager.Initialize(playerManager);
         playerManager.Initialize();
+    }
+
+    private void SubscribeEvents()
+    {
+        playerManager.CollidedWithEnemy += enemyManager.OnEnemyCollidedWithPlayer;
+        playerManager.PlayerDied += OnPlayerDied;
     }
 
     public void StartGameplay()
@@ -28,13 +36,14 @@ public class Level : MonoBehaviour
         playerManager.FinishGameplay();
     }
 
-    private void SubscribeEvents()
+    private void OnPlayerDied()
     {
-        playerManager.CollidedWithEnemy += enemyManager.OnEnemyCollidedWithPlayer;
+        LevelFailed?.Invoke();
     }
 
     private void UnsubscribeEvents()
     {
         playerManager.CollidedWithEnemy -= enemyManager.OnEnemyCollidedWithPlayer;
+        playerManager.PlayerDied -= OnPlayerDied;
     }
 }

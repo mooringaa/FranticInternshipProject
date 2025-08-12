@@ -7,6 +7,8 @@ public class LevelManager : MonoBehaviour
     public Level LevelPrefab;
     public Level CurrentLevel { private set; get; }
 
+    public event Action LevelFailed;
+
     public void Initialize()
     {
     }
@@ -14,14 +16,28 @@ public class LevelManager : MonoBehaviour
     public void StartGameplay()
     {
         CurrentLevel = CreateLevel();
-        
+
+        CurrentLevel.LevelFailed += OnLevelFailed;
+
         CurrentLevel.Initialize();
         CurrentLevel.StartGameplay();
     }
 
+    private void OnLevelFailed()
+    {
+        LevelFailed?.Invoke();
+    }
+
     public void FinishGameplay()
     {
+        CurrentLevel.LevelFailed -= OnLevelFailed;
+
         CurrentLevel.FinishGameplay();
+    }
+
+    public void EndGameplayCompletely()
+    {
+        DestroyCurrentLevel();
     }
 
     private Level CreateLevel()
@@ -29,7 +45,7 @@ public class LevelManager : MonoBehaviour
         return Instantiate(LevelPrefab, transform);
     }
 
-    public void DestroyCurrentLevel()
+    private void DestroyCurrentLevel()
     {
         if (!CurrentLevel)
             return;

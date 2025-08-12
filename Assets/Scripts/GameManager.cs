@@ -13,7 +13,6 @@ public class GameManager : MonoBehaviour
 
     public GameState CurrentGameState { private set; get; }
 
-    public event Action<bool> GameplayFinished;
     public event Action<GameState /*Old GameState*/, GameState /*New GameState*/> GameStateChanged;
 
     private void Awake()
@@ -21,8 +20,16 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    private void SubscribeEvents()
+    {
+        levelManager.LevelFailed += OnLevelFailed;
+    }
+
+
     private void Start()
     {
+        SubscribeEvents();
+
         Initialize();
 
         ChangeGameState(GameState.Menu);
@@ -42,15 +49,31 @@ public class GameManager : MonoBehaviour
         ChangeGameState(GameState.Gameplay);
     }
 
-    public void FinishGameplay()
+    private void FinishGameplay(bool isSuccess)
     {
         levelManager.FinishGameplay();
         inputManager.FinishGameplay();
 
-        GameplayFinished?.Invoke(true);
+        if (isSuccess)
+            ChangeGameState(GameState.Success);
+        else
+            ChangeGameState(GameState.Fail);
     }
 
-    public void ChangeGameState(GameState newGameState)
+    public void EndGameplayCompletely()
+    {
+        levelManager.EndGameplayCompletely();
+        inputManager.EndGameplayCompletely();
+        
+        ChangeGameState(GameState.Menu);
+    }
+
+    private void OnLevelFailed()
+    {
+        FinishGameplay(false);
+    }
+
+    private void ChangeGameState(GameState newGameState)
     {
         var oldGameState = CurrentGameState;
 

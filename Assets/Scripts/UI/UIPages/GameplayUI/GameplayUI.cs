@@ -20,10 +20,12 @@ public class GameplayUI : UIPage
     {
         SubscribeEvents();
 
+        killCountTextComponent.SetText("");
+
         var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
-        
+
         playerHealthUI.Initialize(initialHp);
-        
+
         UpdatePlayerHealthUI(initialHp);
     }
 
@@ -44,6 +46,7 @@ public class GameplayUI : UIPage
 
     private void OnEnemyDied(int killCount)
     {
+        Debug.Log("UI kill count set");
         killCountTextComponent.SetText(killCount.ToString());
     }
 

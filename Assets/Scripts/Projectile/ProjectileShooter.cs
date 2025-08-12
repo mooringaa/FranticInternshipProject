@@ -12,14 +12,9 @@ public class ProjectileShooter : MonoBehaviour {
     [SerializeField] public float spawnTime = 1f; //timeframe variable
     [SerializeField] private float tempCounter = 0f; //timeframe temp variable
 
-    private bool _canFire = true;
     private List<Projectile> _spawnedProjectiles = new();
-    private void Start()
-    {
-        gunShot = GetComponent<AudioSource>();
-    }
 
-    public void SpawnBullet()  //Spawn object (Enemy) function
+    private void SpawnBullet()  //Spawn object (Enemy) function
     {
         var position = transform.position + transform.forward; 
         var rotation = transform.rotation; 
@@ -29,23 +24,19 @@ public class ProjectileShooter : MonoBehaviour {
         _spawnedProjectiles.Add(projectile);
         
     }
-    private void Update()
+    public void CustomUpdate()
     {
-        // Fire related logic
-        if (_canFire)
+        if (tempCounter <= 0f)  //check if the counter equals 0
         {
-            if (tempCounter <= 0f)  //check if the counter equals 0
-            {
-                gunShot.Play();
-                SpawnBullet();  //spawn the object
-                //Debug.Log("Total shots: "+ _spawnedProjectiles.Count);
-                tempCounter = spawnTime;  //reset the timer or cd
-            }
-            else
-            {
-                tempCounter -= (Time.deltaTime);
-                //take down time 
-            }
+            gunShot.Play();
+            SpawnBullet();  //spawn the object
+            //Debug.Log("Total shots: "+ _spawnedProjectiles.Count);
+            tempCounter = spawnTime;  //reset the timer or cd
+        }
+        else
+        {
+            tempCounter -= (Time.deltaTime);
+            //take down time 
         }
     }
 }

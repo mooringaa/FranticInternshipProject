@@ -20,6 +20,7 @@ public abstract class UIPage : MonoBehaviour
 
     private void ShowCanvas()
     {
+        gameObject.SetActive(true);
         canvasGroup.alpha = 1;
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
@@ -27,6 +28,7 @@ public abstract class UIPage : MonoBehaviour
 
     private void HideCanvas()
     {
+        gameObject.SetActive(false);
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;

@@ -10,6 +10,12 @@ public class PlayerHealthUI : MonoBehaviour
 
     public void Initialize(int totalHealth)
     {
+        for (int i = heartUIElements.Count - 1; i >= 0; i--)
+        {
+            var itemToDestroy = heartUIElements[i];
+            Destroy(itemToDestroy);
+        }
+        
         CreateHeartUIElements(totalHealth);
     }
 
@@ -28,7 +34,7 @@ public class PlayerHealthUI : MonoBehaviour
 
         for (int i = 0; i < totalCount; i++)
         {
-            if (i <= remainingPlayerHealth)
+            if (i < remainingPlayerHealth)
             {
                 heartUIElements[i].ChangeState(HeartState.Filled);
             }
