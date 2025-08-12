@@ -5,27 +5,34 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    public enum EnemyType {Type1, Type2, Type3}
+    public enum EnemyType
+    {
+        Type1,
+        Type2,
+        Type3
+    }
 
     public EnemyType enemyType;
 
+    public EnemyFollow enemyFollow;
+
     [SerializeField] private GameObject gemPrefab;
 
-    public EnemySpawner enemySpawner;
     [SerializeField] private AudioSource enemyDeathSound;
 
-    private void Start()
+    public event Action<Enemy> Died;
+
+    public void Initialize(Transform playerTransform)
     {
-        enemySpawner = GetComponent<EnemySpawner>();
+        enemyFollow.SetTarget(playerTransform);
     }
 
     public void Die()
     {
         DropGem();
         enemyDeathSound.Play();
-        enemySpawner.spawnedEnemies.Remove(gameObject);
-        Debug.Log($"Removed Enemy : {gameObject.name}");
-        Destroy(gameObject); //Enemy will be destroyed]
+
+        Died?.Invoke(this);
     }
 
     private void DropGem()
@@ -52,8 +59,13 @@ public class Enemy : MonoBehaviour
                 xp = 50f;
                 break;
         }
-        
+
         GameObject gem = Instantiate(gemPrefab, transform.position + Vector3.up * 1f, Quaternion.identity);
         gem.GetComponent<Gem>().Setup(gemColor, scale, xp);
+    }
+
+    public void Reset()
+    {
+        Debug.Log("Enemy clicked reset");
     }
 }

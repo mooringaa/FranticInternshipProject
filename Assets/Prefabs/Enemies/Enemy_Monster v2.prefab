@@ -10,13 +10,12 @@ GameObject:
   m_Component:
   - component: {fileID: 7839708151327860132}
   - component: {fileID: 8478551629808935055}
-  - component: {fileID: 3835675546492342544}
+  - component: {fileID: 1028497408736577203}
   - component: {fileID: 7865758329855216372}
   - component: {fileID: 2969529523783056377}
   - component: {fileID: 8381248818492787121}
-  - component: {fileID: 1028497408736577203}
   m_Layer: 8
-  m_Name: Monstr
+  m_Name: Enemy_Monster v2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59,7 +58,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &3835675546492342544
+--- !u!114 &1028497408736577203
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -68,15 +67,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1720813005351761270}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
+  m_Script: {fileID: 11500000, guid: d98915f25ecd74dbaba77534652d70b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy1Prefab: {fileID: 1720813005351761270}
-  enemy1Interval: 2
-  player: {fileID: 0}
-  spawnRadiusMin: 30
-  spawnRadiusMax: 60
-  spawnedEnemies: []
+  enemyType: 0
+  enemyFollow: {fileID: 7865758329855216372}
+  gemPrefab: {fileID: 0}
+  enemyDeathSound: {fileID: 0}
 --- !u!114 &7865758329855216372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94,7 +91,8 @@ MonoBehaviour:
   attackCooldown: 0.5
   Rigidbody: {fileID: 8381248818492787121}
   target: {fileID: 0}
-  animator: {fileID: 0}
+  animator: {fileID: 8478551629808935055}
+  playerHealth: {fileID: 0}
 --- !u!136 &2969529523783056377
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -145,21 +143,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!114 &1028497408736577203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720813005351761270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d98915f25ecd74dbaba77534652d70b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemyType: 0
-  gemPrefab: {fileID: 0}
-  enemySpawner: {fileID: 0}
 --- !u!1001 &8866387366869007920
 PrefabInstance:
   m_ObjectHideFlags: 0

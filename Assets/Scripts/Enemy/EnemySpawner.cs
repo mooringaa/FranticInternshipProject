@@ -1,39 +1,51 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 public class EnemySpawner : MonoBehaviour
 {
-    [SerializeField] private GameObject enemy1Prefab;
-    [SerializeField] private float enemy1Interval = 3f;
-    [SerializeField] private Transform player;
+    public static int EnemyCount = 1;
+
+    [SerializeField] private Enemy enemyPrefab;
+    [SerializeField] private float enemySpawnInterval = 3f;
 
     [SerializeField] private float spawnRadiusMin = 30f;
     [SerializeField] private float spawnRadiusMax = 100f;
 
+    private Transform _playerTransform;
 
-    public List<GameObject> spawnedEnemies = new();
-
-    private static int order = 1;
     private int baseWaveEnemyCount = 2; //First Wave Enemy Count
-    private int increasePerWave = 3;    //Enemy Increase Count On Each Wave Completion
-    private int currentWave = 0;       
+    private int increasePerWave = 3; //Enemy Increase Count On Each Wave Completion
+    private int currentWave = 0;
     private int currentWaveMaxEnemies = 0; //Max Enemy Count that will be spawned this wave 
     private int enemiesSpawnedThisWave = 0; //Enemy Count spawned this wave
 
-    
-        
-    // Start is called before the first frame update
-    void Start()
+    public event Action<Enemy> EnemySpawned;
+
+    public void Initialize(Transform playerTransform)
+    {
+        _playerTransform = playerTransform;
+    }
+
+    public void Activate()
     {
         currentWave = 1;
         enemiesSpawnedThisWave = 0;
         currentWaveMaxEnemies = baseWaveEnemyCount;
-        StartCoroutine(SpawnEnemyLoop(enemy1Interval));
+
+        StartCoroutine(SpawnEnemyLoop());
     }
 
-    private IEnumerator SpawnEnemyLoop(float interval)
+    public void Deactivate()
+    {
+        StopCoroutine(SpawnEnemyLoop());
+    }
+
+    private IEnumerator SpawnEnemyLoop()
     {
         if (enemiesSpawnedThisWave >= currentWaveMaxEnemies)
         {
@@ -43,59 +55,41 @@ public class EnemySpawner : MonoBehaviour
 
             currentWave++;
             enemiesSpawnedThisWave = 0;
-            enemy1Interval -= 0.5f;
+            enemySpawnInterval -= 0.5f;
 
             Debug.Log($"Wave {currentWave} starting. Incoming enemies: {currentWaveMaxEnemies}");
         }
-        else if(enemiesSpawnedThisWave < currentWaveMaxEnemies) 
-        { 
-            yield return new WaitForSeconds(interval); 
+        else if (enemiesSpawnedThisWave < currentWaveMaxEnemies)
+        {
+            yield return new WaitForSeconds(enemySpawnInterval);
 
-            SpawnEnemy(); 
+            SpawnEnemy();
             enemiesSpawnedThisWave++;
-            Debug.Log($"TotalENEMIES: {spawnedEnemies.Count}");
 
             currentWaveMaxEnemies = baseWaveEnemyCount + (increasePerWave * (currentWave - 1));
         }
-       
-        else 
+
+        else
         {
             //Application.Quit();
-            yield return new WaitForSeconds(interval); 
+            yield return new WaitForSeconds(enemySpawnInterval);
             yield return null;
         }
-        
     }
-    
-    
+
+
     private void SpawnEnemy()
     {
-        Vector2 dir2D = Random.insideUnitCircle.normalized;
-        float distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
-         
-        Vector3 spawnPosition = player.position + new Vector3(dir2D.x, 0f, dir2D.y) * distance;
+        var dir2D = Random.insideUnitCircle.normalized;
+        var distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
+
+        Vector3 spawnPosition = _playerTransform.position + new Vector3(dir2D.x, 0f, dir2D.y) * distance;
         //Debug.Log($"Before spawn total enemies: {spawnedEnemies.Count}");
-        GameObject newEnemy = Instantiate(enemy1Prefab, spawnPosition, Quaternion.identity);
-        newEnemy.name = $"Enemy_{order++}";
-        
-        //THERES A PROBLEM HERE METHOD UNDER THIS LINE CANT SEEM TO WORK. I CANT ADD OR REMOVE INSTANTIATED GAMEOBJECT TO THE LIST 
-        spawnedEnemies.Add(newEnemy);
-        //Debug.Log($"After spawn total enemies: {spawnedEnemies.Count}");
-        
-        Debug.Log($"Added Enemy : {newEnemy.name}");
+        var newEnemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+        newEnemy.name = $"Enemy_{EnemyCount++}";
 
+        newEnemy.Initialize(_playerTransform);
 
-        Enemy enemyScript = newEnemy.GetComponent<Enemy>();
-        if (enemyScript != null)
-        {
-            enemyScript.enemySpawner = this;
-        }
-
-        
-        EnemyFollow enemyFollow = newEnemy.GetComponent<EnemyFollow>();
-        if (enemyFollow != null)
-        {
-            enemyFollow.SetTarget(player);
-        }
+        EnemySpawned?.Invoke(newEnemy);
     }
 }

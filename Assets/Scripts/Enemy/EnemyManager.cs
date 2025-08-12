@@ -1,0 +1,77 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EnemyManager : MonoBehaviour
+{
+    public List<EnemySpawner> enemySpawners;
+
+    private List<Enemy> _enemies;
+
+    private PlayerManager _playerManager;
+
+    public void Initialize(PlayerManager playerManager)
+    {
+        _playerManager = playerManager;
+
+        InitializeEnemySpawners();
+    }
+
+    public void StartGameplay()
+    {
+        _enemies?.Clear();
+        _enemies = new List<Enemy>();
+
+        ActivateEnemySpawners();
+    }
+
+    public void FinishGameplay()
+    {
+        DeactivateEnemySpawners();
+    }
+
+    private void InitializeEnemySpawners()
+    {
+        foreach (var enemySpawner in enemySpawners)
+        {
+            enemySpawner.Initialize(_playerManager.transform);
+        }
+    }
+
+    private void ActivateEnemySpawners()
+    {
+        foreach (var enemySpawner in enemySpawners)
+        {
+            enemySpawner.Activate();
+            enemySpawner.EnemySpawned += OnEnemySpawned;
+        }
+    }
+
+    private void DeactivateEnemySpawners()
+    {
+        foreach (var enemySpawner in enemySpawners)
+        {
+            enemySpawner.Deactivate();
+            enemySpawner.EnemySpawned -= OnEnemySpawned;
+        }
+    }
+
+    private void OnEnemySpawned(Enemy spawnedEnemy)
+    {
+        spawnedEnemy.Died += OnEnemyDied;
+
+        _enemies.Add(spawnedEnemy);
+
+        Debug.Log($"Spawned Enemy Name_Count : {spawnedEnemy.name}_{_enemies.Count}");
+    }
+
+    private void OnEnemyDied(Enemy diedEnemy)
+    {
+        diedEnemy.Died -= OnEnemyDied;
+
+        _enemies.Remove(diedEnemy);
+        
+        Debug.Log($"Died Enemy Name_Count : {diedEnemy.name}_{_enemies.Count}");
+    }
+}
