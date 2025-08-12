@@ -48,13 +48,13 @@ public class Enemy : MonoBehaviour
     {
         _isActive = false;
         
-        // DropGem();
+        //DropGem();
         // enemyDeathSound.Play();
 
         Died?.Invoke(this);
     }
 
-    private void DropGem()
+    public void DropGem()
     {
         Color gemColor = Color.yellow;
         float scale = 1f;

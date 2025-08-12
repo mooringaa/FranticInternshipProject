@@ -88,9 +88,9 @@ public class EnemyManager : MonoBehaviour
     private void OnEnemyDied(Enemy diedEnemy)
     {
         diedEnemy.Died -= OnEnemyDied;
-
+        //diedEnemy.DropGem();
         _enemies.Remove(diedEnemy);
-
+        
         // Debug.Log($"Died Enemy Name_Count : {diedEnemy.name}_{_enemies.Count}");
 
         _killedEnemyCount++;

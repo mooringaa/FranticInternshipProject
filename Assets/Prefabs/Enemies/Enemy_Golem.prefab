@@ -72,7 +72,7 @@ MonoBehaviour:
   Rigidbody: {fileID: 2089722942908573590}
   target: {fileID: 0}
   enemyType: 1
-  gemPrefab: {fileID: 0}
+  gemPrefab: {fileID: 7162788829318954561, guid: 6e883823f85774eae8faca5e8efe431d, type: 3}
   enemyDeathSound: {fileID: 0}
 --- !u!54 &2089722942908573590
 Rigidbody:
