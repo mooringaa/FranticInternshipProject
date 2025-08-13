@@ -36,7 +36,6 @@ public class GameplayUI : UIPage
     {
         UnsubscribeEvents();
     }
-
     private void OnEnemyDied(int killCount)
     {
         Debug.Log("UI kill count set");
