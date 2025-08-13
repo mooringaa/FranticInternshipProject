@@ -13,7 +13,7 @@ public class PlayerManager : MonoBehaviour
     private bool _isActive;
 
     public event Action<int> PlayerHealthChanged;
-
+    
     public AudioSource takeDamageSound;
 
     public int heartCount = 3;

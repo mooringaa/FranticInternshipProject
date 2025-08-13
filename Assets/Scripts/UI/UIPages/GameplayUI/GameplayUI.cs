@@ -8,12 +8,25 @@ public class GameplayUI : UIPage
 {
     public TextMeshProUGUI killCountTextComponent;
 
+    public TextMeshProUGUI playerCurrentLevelTextComponent;
+    public TextMeshProUGUI currentPlayerXpTextComponent;
+    public TextMeshProUGUI currentLevelUpThresholdTextComponent;
+
+    //public TextMeshProUGUI currentHealthTextComponent;
+
     public PlayerHealthUI playerHealthUI;
 
     private void SubscribeEvents()
     {
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied += OnEnemyDied;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerHealthChanged += OnPlayerHealthChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged +=
+            OnPlayerCurrentLevelChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged +=
+            OnCurrentPlayerXpChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentLevelUpThresholdChanged +=
+            OnCurrentLevelUpThresholdChanged;
+
     }
 
     protected override void OnShow()
@@ -36,14 +49,36 @@ public class GameplayUI : UIPage
     {
         UnsubscribeEvents();
     }
+
     private void OnEnemyDied(int killCount)
     {
         Debug.Log("UI kill count set");
         killCountTextComponent.SetText(killCount.ToString());
     }
 
-    private void UnsubscribeEvents()
+    private void OnPlayerCurrentLevelChanged(int currentLevel)
+    {
+        playerCurrentLevelTextComponent.SetText("Current Level: " + currentLevel);
+    }
+
+    private void OnCurrentPlayerXpChanged(float currentPlayerXp)
+    {
+        currentPlayerXpTextComponent.SetText(currentPlayerXp.ToString());
+    }
+
+    private void OnCurrentLevelUpThresholdChanged(float currentLevelUpThreshold)
+    {
+        currentLevelUpThresholdTextComponent.SetText(currentLevelUpThreshold.ToString());
+    }
+
+private void UnsubscribeEvents()
     {
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied -= OnEnemyDied;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerHealthChanged -= OnPlayerHealthChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged -= OnPlayerCurrentLevelChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged -=
+            OnCurrentPlayerXpChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentLevelUpThresholdChanged -=
+            OnCurrentLevelUpThresholdChanged;
     }
 }

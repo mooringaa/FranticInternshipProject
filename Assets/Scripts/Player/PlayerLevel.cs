@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class PlayerLevel : MonoBehaviour
 {
-    public float levelUpThreshold;
+    public float baseLevelUpThreshold;
     [SerializeField] public float currentLevelUpThreshold;
     [SerializeField] public float currentXP;
     private ProjectileShooter _projectileShooter;
@@ -18,15 +18,21 @@ public class PlayerLevel : MonoBehaviour
 
     public static int oldLevel;
 
+    public event Action<int> PlayerCurrentLevelChanged;
+    public event Action<float> CurrentPlayerXpChanged;
+    public event Action<float> CurrentLevelUpThresholdChanged;
+    
+    
     // Start is called before the first frame update
     private void Start()
     {
         _projectileShooter = GetComponent<ProjectileShooter>();
         playerLevelManager = FindObjectOfType<PlayerLevelManager>();
 
-        currentLevelUpThreshold = 20;
-        currentLevel = 0;
+        baseLevelUpThreshold = 12;
+        currentLevel = 1;
         currentXP = 0;
+        currentLevelUpThreshold = baseLevelUpThreshold;
     }
 
     public void CollectGem()
@@ -35,6 +41,8 @@ public class PlayerLevel : MonoBehaviour
 
         Debug.Log("Collected gem!");
         currentXP += _gem.gemXpValue;
+        CurrentPlayerXpChanged?.Invoke(currentLevel);
+        
         // Debug.Log("CurrentPlayerXP"+_playerLevel.currentXP);
         // Debug.Log("XP GEM"+gemXpValue);
         // //gemCollectSound.Play();
@@ -53,8 +61,11 @@ public class PlayerLevel : MonoBehaviour
         currentLevelUpThreshold = (currentLevelUpThreshold * 2);
         oldLevel = currentLevel;
         currentLevel++;
+        PlayerCurrentLevelChanged?.Invoke(currentLevel);
         //playerLevelManager.CurrentLevel = currentLevel;
-        levelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
+        currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
+        CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
+        
         //_projectileShooter.spawnTime -= _projectileShooter.spawnTime * 0.2f;
     }
 }
