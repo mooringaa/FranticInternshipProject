@@ -6,6 +6,7 @@ public class PlayerManager : MonoBehaviour
     public Rigidbody playerRigidbody;
     public ProjectileShooter projectileShooter;
     private ProjectileManager _projectileManager;
+    public PlayerLevel playerLevel;
     
     public float movementSpeed = 20;
 
@@ -20,6 +21,11 @@ public class PlayerManager : MonoBehaviour
     public event Action<Enemy> CollidedWithEnemy;
     public event Action PlayerDied;
 
+
+    private void Awake()
+    {
+        playerLevel = FindObjectOfType<PlayerLevel>();
+    }
     public void Initialize()
     {
     }
@@ -96,6 +102,14 @@ public class PlayerManager : MonoBehaviour
             CollidedWithEnemy?.Invoke(collidedEnemy);
 
             TakeDamage();
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Gem"))
+        {
+            playerLevel.CollectGem();
         }
     }
 }

@@ -6,7 +6,7 @@ public class Gem : MonoBehaviour
 {
     public float xpValue;
 
-    [SerializeField] private float gemXpValue = 5f;
+    public float gemXpValue = 5f;
     //[SerializeField] private AudioSource gemCollectSound;
     //[SerializeField] private AudioSource levelUpSound;
     private PlayerLevelManager _playerLevelManager;
@@ -24,30 +24,27 @@ public class Gem : MonoBehaviour
         transform.localScale = Vector3.one  * scale;
         gemXpValue = xp;
     }
-
-
-
-
-    private void OnTriggerEnter(Collider other)
-    {
-        //Debug.Log("Triggered with: " + other.name); 
-        if (other.CompareTag("Player"))
-        {
-            Debug.Log("Collected gem!"); 
-            _playerLevel.LevelUp();
-            _playerLevel.currentXP += gemXpValue;
-            // Debug.Log("CurrentPlayerXP"+_playerLevel.currentXP);
-            // Debug.Log("XP GEM"+gemXpValue);
-            // //gemCollectSound.Play();
-
-            if (_playerLevel.currentXP >= _playerLevel.currentLevelUpThreshold)
-            {
-                
-                _playerLevel.LevelUp();
-                //levelUpSound.Play();
-            }
-            
-            Destroy(gameObject);
-        }
-    }
+    //
+    // private void OnTriggerEnter(Collider other)
+    // {
+    //     //Debug.Log("Triggered with: " + other.name); 
+    //     if (other.CompareTag("Player"))
+    //     {
+    //         Debug.Log("Collected gem!"); 
+    //         _playerLevel.LevelUp();
+    //         _playerLevel.currentXP += gemXpValue;
+    //         // Debug.Log("CurrentPlayerXP"+_playerLevel.currentXP);
+    //         // Debug.Log("XP GEM"+gemXpValue);
+    //         // //gemCollectSound.Play();
+    //
+    //         if (_playerLevel.currentXP >= _playerLevel.currentLevelUpThreshold)
+    //         {
+    //             
+    //             _playerLevel.LevelUp();
+    //             //levelUpSound.Play();
+    //         }
+    //         
+    //         Destroy(gameObject);
+    //     }
+    // }
 }

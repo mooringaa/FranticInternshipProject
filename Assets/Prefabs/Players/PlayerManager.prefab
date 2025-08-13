@@ -83,6 +83,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerRigidbody: {fileID: 6244836724152162293}
   projectileShooter: {fileID: 8667400779972874563}
+  playerLevel: {fileID: -2272718869216519852}
   movementSpeed: 15
   takeDamageSound: {fileID: 2232662894508334745}
   heartCount: 3
