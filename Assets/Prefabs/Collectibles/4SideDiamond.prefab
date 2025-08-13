@@ -90,6 +90,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 05224ec7e4d85c14dbf345dd08810e67, type: 3}
       insertIndex: -1
       addedObject: {fileID: -8449918416960672128}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 05224ec7e4d85c14dbf345dd08810e67, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8380860056877359246}
   m_SourcePrefab: {fileID: 100100000, guid: 05224ec7e4d85c14dbf345dd08810e67, type: 3}
 --- !u!1 &8588061054967466627 stripped
 GameObject:
@@ -145,3 +148,17 @@ CapsuleCollider:
   m_Height: 2.4652212
   m_Direction: 1
   m_Center: {x: 0, y: -0.37860823, z: 0}
+--- !u!114 &8380860056877359246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8588061054967466627}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6f7f1c2d7e64b4387240d0df6438aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  xpValue: 0
+  gemXP: 5

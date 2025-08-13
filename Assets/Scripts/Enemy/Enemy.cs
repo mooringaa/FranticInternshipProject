@@ -11,7 +11,6 @@ public class Enemy : MonoBehaviour
     public Transform target;
 
     public EnemyType enemyType;
-
     [SerializeField] private GameObject gemPrefab;
     [SerializeField] private AudioSource enemyDeathSound;
 
@@ -46,11 +45,12 @@ public class Enemy : MonoBehaviour
     public void Die()
     {
         _isActive = false;
-        
+        Destroy(gameObject);
+
         // enemyDeathSound.Play();
+        DropGem();
 
         Died?.Invoke(this);
-        //DropGem();
 
     }
 
@@ -79,8 +79,10 @@ public class Enemy : MonoBehaviour
                 break;
         }
 
+      
         GameObject gem = Instantiate(gemPrefab, transform.position + Vector3.up * 1f, Quaternion.identity);
         gem.GetComponent<Gem>().Setup(gemColor, scale, xp);
+
     }
 
 

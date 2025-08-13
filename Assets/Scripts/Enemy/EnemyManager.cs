@@ -97,7 +97,9 @@ public class EnemyManager : MonoBehaviour
 
         EnemyDied?.Invoke(_killedEnemyCount);
 
-        diedEnemy.gameObject.SetActive(false);
+        Destroy(diedEnemy.gameObject);
+        
+        //diedEnemy.gameObject.SetActive(false);
         
     }
 
@@ -110,6 +112,7 @@ public class EnemyManager : MonoBehaviour
 
     public void OnEnemyCollidedWithPlayer(Enemy enemyCollidedWithPlayer)
     {
+        
         enemyCollidedWithPlayer.Die();
     }
 }

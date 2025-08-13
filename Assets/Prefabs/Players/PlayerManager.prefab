@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 5601741200285826176}
   - component: {fileID: 2759161342533065487}
   - component: {fileID: 1394994566770870379}
+  - component: {fileID: -2272718869216519852}
   m_Layer: 7
   m_Name: PlayerManager
   m_TagString: Player
@@ -210,11 +211,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dd4c1e05f3324690bd84a00ff647157, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelUpThreshold: 0
-  currentLevelUpThreshold: 0
-  currentXP: 0
-  currentLevel: 0
-  gemXP: 5
 --- !u!82 &2232662894508334745
 AudioSource:
   m_ObjectHideFlags: 0
@@ -397,6 +393,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-2272718869216519852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5206124789583443187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12fb3a7381e954fabad03c4fd65f0e27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  levelUpThreshold: 15
+  currentLevelUpThreshold: 0
+  currentXP: 0
+  currentLevel: 0
 --- !u!1001 &8908468848284217296
 PrefabInstance:
   m_ObjectHideFlags: 0

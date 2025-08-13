@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1070487323055721771}
   - component: {fileID: 4389452325393104378}
   - component: {fileID: 7100477346360335657}
+  - component: {fileID: 6769111744032805890}
   m_Layer: 10
   m_Name: 4SideDiamond 1
   m_TagString: Gem
@@ -134,3 +135,17 @@ CapsuleCollider:
   m_Height: 2.4652212
   m_Direction: 1
   m_Center: {x: 0, y: -0.37860823, z: 0}
+--- !u!114 &6769111744032805890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7162788829318954561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b6f7f1c2d7e64b4387240d0df6438aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  xpValue: 0
+  gemXP: 5
