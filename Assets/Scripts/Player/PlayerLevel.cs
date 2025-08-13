@@ -28,12 +28,7 @@ public class PlayerLevel : MonoBehaviour
         currentXP = 0;
     }
 
-
-    private void Update()
-    {
-        
-    }
-    // Update is called once per frame
+    
     public void LevelUp()
     {
         currentLevelUpThreshold = (currentLevelUpThreshold * 2);
