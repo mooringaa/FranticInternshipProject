@@ -7,8 +7,8 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    
 
+    public event Action<Enemy, Projectile> ProjectileHitEnemy;
 
     private Rigidbody _rb;
 
@@ -52,6 +52,14 @@ public class Projectile : MonoBehaviour
             Deactive();
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        Enemy enemy = other.GetComponent<Enemy>();
+        if (enemy != null)
+        {
+            ProjectileHitEnemy?.Invoke(enemy, this);
+        }
+    }
 
     
 }

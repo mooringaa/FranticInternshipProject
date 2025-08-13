@@ -77,7 +77,6 @@ public class EnemyManager : MonoBehaviour
     private void OnEnemySpawned(Enemy spawnedEnemy)
     {
         spawnedEnemy.Died += OnEnemyDied;
-
         _enemies.Add(spawnedEnemy);
 
         // Debug.Log($"Spawned Enemy Name_Count : {spawnedEnemy.name}_{_enemies.Count}");
@@ -94,11 +93,12 @@ public class EnemyManager : MonoBehaviour
 
         _killedEnemyCount++;
 
-        Debug.Log("_kil count = " + _killedEnemyCount);
+        Debug.Log("_kill count = " + _killedEnemyCount);
 
         EnemyDied?.Invoke(_killedEnemyCount);
 
         diedEnemy.gameObject.SetActive(false);
+        
     }
 
     
@@ -111,9 +111,5 @@ public class EnemyManager : MonoBehaviour
     public void OnEnemyCollidedWithPlayer(Enemy enemyCollidedWithPlayer)
     {
         enemyCollidedWithPlayer.Die();
-        
     }
-
-
-    
 }

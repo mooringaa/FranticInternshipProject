@@ -13,7 +13,6 @@ public class Enemy : MonoBehaviour
     public EnemyType enemyType;
 
     [SerializeField] private GameObject gemPrefab;
-
     [SerializeField] private AudioSource enemyDeathSound;
 
     private bool _isActive;

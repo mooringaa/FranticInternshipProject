@@ -78,7 +78,7 @@ public class EnemySpawner : MonoBehaviour
     }
 
 
-    private void SpawnEnemy()
+    public void SpawnEnemy()
     {
         var dir2D = Random.insideUnitCircle.normalized;
         var distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
