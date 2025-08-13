@@ -10,15 +10,13 @@ public class EnemyManager : MonoBehaviour
     private List<Enemy> _enemies;
 
     private PlayerManager _playerManager;
-
+    private ProjectileManager _projectileManager;
     private int _killedEnemyCount;
 
     public event Action<int> EnemyDied;
-
     public void Initialize(PlayerManager playerManager)
     {
         _playerManager = playerManager;
-
         InitializeEnemySpawners();
     }
 
@@ -115,5 +113,7 @@ public class EnemyManager : MonoBehaviour
         enemyCollidedWithPlayer.Die();
         
     }
+
+
     
 }

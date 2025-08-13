@@ -7,6 +7,8 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
+    
+
 
     private Rigidbody _rb;
 
@@ -15,7 +17,11 @@ public class Projectile : MonoBehaviour
     private bool _isActive;
     private static int order = 0;
 
-  
+
+    public void Initialize()
+    {
+    }
+    
     public void Fire(float speed, Vector3 direction)
     {
         _rb = GetComponent<Rigidbody>();
@@ -45,4 +51,7 @@ public class Projectile : MonoBehaviour
         if (_currentLifetime >= _totalLifetime)
             Deactive();
     }
+
+
+    
 }

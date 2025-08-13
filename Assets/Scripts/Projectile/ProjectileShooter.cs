@@ -14,6 +14,11 @@ public class ProjectileShooter : MonoBehaviour {
 
     private List<Projectile> _spawnedProjectiles = new();
 
+
+    public void Initialize()
+    {
+    }
+    
     private void SpawnBullet()  //Spawn object (Enemy) function
     {
         var position = transform.position + transform.forward; 

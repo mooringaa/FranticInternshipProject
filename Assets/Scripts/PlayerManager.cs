@@ -5,7 +5,8 @@ public class PlayerManager : MonoBehaviour
 {
     public Rigidbody playerRigidbody;
     public ProjectileShooter projectileShooter;
-
+    private ProjectileManager _projectileManager;
+    
     public float movementSpeed = 20;
 
     private bool _isActive;
