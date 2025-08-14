@@ -15,7 +15,7 @@ public class ProjectileManager : MonoBehaviour
     private bool _isActive;
     
     
-    public Enemy enemy;
+    private Enemy enemy;
 
     public event Action<Enemy> ProjectileCollidedWithEnemy;
     
@@ -25,7 +25,6 @@ public class ProjectileManager : MonoBehaviour
         _projectile = GetComponent<Projectile>();
         _projectileShooter = GetComponent<ProjectileShooter>();
 
-        enemy = GetComponent<Enemy>();
         _rb = GetComponent<Rigidbody>();
     }
     public void Initialize()

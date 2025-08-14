@@ -15,7 +15,6 @@ public class Projectile : MonoBehaviour
     private float _totalLifetime = 1;
     private bool _isActive;
     private static int order = 0;
-    public Enemy enemy;
 
     // public event Action<Enemy> ProjectileCollidedWithEnemy;
     public void Initialize()
@@ -25,7 +24,6 @@ public class Projectile : MonoBehaviour
     private void Start()
     {
         
-        enemy = GetComponent<Enemy>();
         _rb = GetComponent<Rigidbody>();
     }
     
@@ -58,19 +56,4 @@ public class Projectile : MonoBehaviour
         if (_currentLifetime >= _totalLifetime)
             Deactive();
     }
-
-    
-    // public void OnCollisionEnter(Collision other)
-    // {
-    //     if (enemy != null)
-    //         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
-    //         {
-    //             Deactive();
-    //
-    //             ProjectileCollidedWithEnemy?.Invoke(collidedEnemy);
-    //
-    //         }
-    // }
-
-    
 }
