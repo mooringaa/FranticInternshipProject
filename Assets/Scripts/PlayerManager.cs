@@ -45,7 +45,7 @@ public class PlayerManager : MonoBehaviour
         if (!_isActive)
             return;
 
-        projectileShooter.CustomUpdate();
+//        projectileShooter.CustomUpdate();
     }
 
     private void FixedUpdate()

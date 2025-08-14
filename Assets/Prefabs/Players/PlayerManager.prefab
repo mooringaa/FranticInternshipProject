@@ -602,6 +602,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6823530444389252912}
   - component: {fileID: 5844971834690801503}
+  - component: {fileID: 1196712555297583376}
+  - component: {fileID: 6420509102150117183}
   m_Layer: 0
   m_Name: Projectile
   m_TagString: Untagged
@@ -636,7 +638,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy: {fileID: 0}
+  enemy: {fileID: 7418324803650414095, guid: b89c26daf083b4e03a9bdd534571a5bc, type: 3}
+--- !u!114 &1196712555297583376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8010966013272273869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemy: {fileID: 8133229295085603335, guid: 81b4b5d411fc345f9bd8db1948e9404c, type: 3}
+--- !u!114 &6420509102150117183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8010966013272273869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemy: {fileID: 1028497408736577203, guid: 2065fc2e10645432f872b2a760ec5068, type: 3}
 --- !u!1001 &8908468848284217296
 PrefabInstance:
   m_ObjectHideFlags: 0
