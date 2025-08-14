@@ -8,7 +8,6 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
 
-    public event Action<Enemy, Projectile> ProjectileHitEnemy;
 
     private Rigidbody _rb;
 
@@ -16,10 +15,18 @@ public class Projectile : MonoBehaviour
     private float _totalLifetime = 1;
     private bool _isActive;
     private static int order = 0;
+    public Enemy enemy;
 
-
+    // public event Action<Enemy> ProjectileCollidedWithEnemy;
     public void Initialize()
     {
+    }
+    
+    private void Start()
+    {
+        
+        enemy = GetComponent<Enemy>();
+        _rb = GetComponent<Rigidbody>();
     }
     
     public void Fire(float speed, Vector3 direction)
@@ -34,7 +41,7 @@ public class Projectile : MonoBehaviour
         order++;
     }
 
-    private void Deactive()
+    public void Deactive()
     {
         _isActive = false;
         _currentLifetime = 0;
@@ -52,14 +59,18 @@ public class Projectile : MonoBehaviour
             Deactive();
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        Enemy enemy = other.GetComponent<Enemy>();
-        if (enemy != null)
-        {
-            ProjectileHitEnemy?.Invoke(enemy, this);
-        }
-    }
+    
+    // public void OnCollisionEnter(Collision other)
+    // {
+    //     if (enemy != null)
+    //         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
+    //         {
+    //             Deactive();
+    //
+    //             ProjectileCollidedWithEnemy?.Invoke(collidedEnemy);
+    //
+    //         }
+    // }
 
     
 }

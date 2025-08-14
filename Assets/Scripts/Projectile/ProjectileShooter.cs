@@ -28,7 +28,7 @@ public class ProjectileShooter : MonoBehaviour {
         var projectile = Instantiate(projectilePrefabClone, position + new Vector3(0,1.23f,0), rotation); 
         projectile.Fire(projectileSpeed, transform.forward);
         _spawnedProjectiles.Add(projectile);
-        OnProjectileSpawned(projectile);
+        // OnProjectileSpawned(projectile);
 
     }
 
@@ -50,15 +50,15 @@ public class ProjectileShooter : MonoBehaviour {
         }
     }
     
-    private void OnProjectileSpawned(Projectile projectile)
-    {
-        projectile.ProjectileHitEnemy += OnProjectileHitEnemy;
-    }
-    
-    public void OnProjectileHitEnemy(Enemy enemy, Projectile projectile)
-    {
-        projectile.ProjectileHitEnemy -= OnProjectileHitEnemy;
-        enemy.Die();
-        Destroy(projectile.gameObject);
-    }
+    // private void OnProjectileSpawned(Projectile projectile)
+    // {
+    //     projectile.ProjectileHitEnemy += OnProjectileHitEnemy;
+    // }
+    //
+    // public void OnProjectileHitEnemy(Enemy enemy, Projectile projectile)
+    // {
+    //     projectile.ProjectileHitEnemy -= OnProjectileHitEnemy;
+    //     enemy.Die();
+    //     Destroy(projectile.gameObject);
+    // }
 }
