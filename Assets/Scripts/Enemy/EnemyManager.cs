@@ -6,17 +6,21 @@ using UnityEngine;
 public class EnemyManager : MonoBehaviour
 {
     public List<EnemySpawner> enemySpawners;
-
+    
+    
     private List<Enemy> _enemies;
 
     private PlayerManager _playerManager;
     private ProjectileManager _projectileManager;
     private int _killedEnemyCount;
-
+    
     public event Action<int> EnemyDied;
+    
+    
     public void Initialize(PlayerManager playerManager)
     {
         _playerManager = playerManager;
+        
         InitializeEnemySpawners();
     }
 
@@ -52,6 +56,7 @@ public class EnemyManager : MonoBehaviour
     {
         foreach (var enemySpawner in enemySpawners)
         {
+            
             enemySpawner.Initialize(_playerManager.transform);
         }
     }
@@ -67,6 +72,7 @@ public class EnemyManager : MonoBehaviour
 
     private void DeactivateEnemySpawners()
     {
+
         foreach (var enemySpawner in enemySpawners)
         {
             enemySpawner.Deactivate();

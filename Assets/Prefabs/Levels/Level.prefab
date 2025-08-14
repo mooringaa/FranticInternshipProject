@@ -485,9 +485,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemySpawners:
-  - {fileID: 8136637007186461931}
-  - {fileID: 6730649336561285758}
   - {fileID: 3702415332421945257}
+  - {fileID: 3702415332421945257}
+  - {fileID: 3702415332421945257}
+  - {fileID: 6730649336561285758}
+  - {fileID: 8136637007186461931}
+  - {fileID: 8136637007186461931}
 --- !u!1 &3533915605573502584
 GameObject:
   m_ObjectHideFlags: 0
@@ -672,7 +675,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5761011585868131169, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -807,6 +811,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   xpValue: 0
+  gemXpValue: 5
 --- !u!4 &2206458153649609172 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8963637341440938041, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}

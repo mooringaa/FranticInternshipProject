@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93bcdbf9ae92c4df4bc5c02b9e91d69b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelManager: {fileID: 0}
-  inputManager: {fileID: 0}
+  levelManager: {fileID: 1611887717932903049, guid: 69ce8b9257109422d84de095689fef1f, type: 3}
+  inputManager: {fileID: 1265167308462311432, guid: 18c411302e79b403f9a084648c662283, type: 3}

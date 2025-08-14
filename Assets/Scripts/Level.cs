@@ -5,7 +5,7 @@ public class Level : MonoBehaviour
 {
     public EnemyManager enemyManager;
     public PlayerManager playerManager;
-    public ProjectileManager projectileManager;
+    //public ProjectileManager projectileManager;
     public event Action LevelFailed;
 
     public void Initialize()
