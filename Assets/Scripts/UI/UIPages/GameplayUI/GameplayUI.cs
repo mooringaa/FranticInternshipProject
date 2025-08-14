@@ -53,7 +53,7 @@ public class GameplayUI : UIPage
     private void OnEnemyDied(int killCount)
     {
         Debug.Log("UI kill count set");
-        killCountTextComponent.SetText(killCount.ToString());
+        killCountTextComponent.SetText("Kills:"+killCount);
     }
 
     private void OnPlayerCurrentLevelChanged(int currentLevel)
@@ -63,12 +63,12 @@ public class GameplayUI : UIPage
 
     private void OnCurrentPlayerXpChanged(float currentPlayerXp)
     {
-        currentPlayerXpTextComponent.SetText(currentPlayerXp.ToString());
+        currentPlayerXpTextComponent.SetText("Current XP: "+currentPlayerXp);
     }
 
     private void OnCurrentLevelUpThresholdChanged(float currentLevelUpThreshold)
     {
-        currentLevelUpThresholdTextComponent.SetText(currentLevelUpThreshold.ToString());
+        currentLevelUpThresholdTextComponent.SetText("Required Xp to Level Up: "+currentLevelUpThreshold);
     }
 
 private void UnsubscribeEvents()

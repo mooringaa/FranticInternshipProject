@@ -46,12 +46,9 @@ public class Enemy : MonoBehaviour
     {
         _isActive = false;
         Destroy(gameObject);
-
         // enemyDeathSound.Play();
         DropGem();
-
         Died?.Invoke(this);
-
     }
 
     public void DropGem()
@@ -78,13 +75,9 @@ public class Enemy : MonoBehaviour
                 xp = 50f;
                 break;
         }
-
-      
         GameObject gem = Instantiate(gemPrefab, transform.position + Vector3.up * 1f, Quaternion.identity);
         gem.GetComponent<Gem>().Setup(gemColor, scale, xp);
-
     }
-
 
     public enum EnemyType
     {
@@ -92,7 +85,7 @@ public class Enemy : MonoBehaviour
         Type2,
         Type3
     }
-
+    
     public void FinishGameplay()
     {
         _isActive = false;

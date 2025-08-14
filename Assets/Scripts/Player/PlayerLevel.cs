@@ -41,7 +41,7 @@ public class PlayerLevel : MonoBehaviour
 
         Debug.Log("Collected gem!");
         currentXP += _gem.gemXpValue;
-        CurrentPlayerXpChanged?.Invoke(currentLevel);
+        CurrentPlayerXpChanged?.Invoke(currentXP);
         
         // Debug.Log("CurrentPlayerXP"+_playerLevel.currentXP);
         // Debug.Log("XP GEM"+gemXpValue);
