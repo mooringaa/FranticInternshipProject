@@ -39,16 +39,5 @@ public class ProjectileShooter : MonoBehaviour {
         SpawnBullet();
     }
 
-    
-    // private void OnProjectileSpawned(Projectile projectile)
-    // {
-    //     projectile.ProjectileHitEnemy += OnProjectileHitEnemy;
-    // }
-    //
-    // public void OnProjectileHitEnemy(Enemy enemy, Projectile projectile)
-    // {
-    //     projectile.ProjectileHitEnemy -= OnProjectileHitEnemy;
-    //     enemy.Die();
-    //     Destroy(projectile.gameObject);
-    // }
+
 }

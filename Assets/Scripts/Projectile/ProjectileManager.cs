@@ -61,7 +61,6 @@ public class ProjectileManager : MonoBehaviour
             if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
             {
                 Destroy(_projectile.gameObject);
-
                 ProjectileCollidedWithEnemy?.Invoke(collidedEnemy);
 
             }

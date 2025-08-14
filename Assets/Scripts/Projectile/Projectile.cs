@@ -57,4 +57,13 @@ public class Projectile : MonoBehaviour
         if (_currentLifetime >= _totalLifetime)
             Deactive();
     }
+    
+    private void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            Debug.Log("OnCollisionEnter");
+            Destroy(other.gameObject);
+        }
+    }
 }
