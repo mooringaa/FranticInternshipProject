@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c00ea21b71194a448635b2828331c2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _projectiles: []
-  enemy: {fileID: 0}
+  _projectiles:
+  - {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
 --- !u!1001 &1840989573350638397
 PrefabInstance:
   m_ObjectHideFlags: 0

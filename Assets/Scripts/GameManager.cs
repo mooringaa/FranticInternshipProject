@@ -46,6 +46,7 @@ public class GameManager : MonoBehaviour
     public void StartGameplay()
     {
         levelManager.StartGameplay();
+
         inputManager.StartGameplay();
 
         ChangeGameState(GameState.Gameplay);

@@ -10,8 +10,8 @@ public class ProjectileManager : MonoBehaviour
     public List<Projectile> _projectiles;
     
     private EnemyManager _enemyManager;
-    private ProjectileShooter _projectileShooter;
     private Projectile _projectile;
+    private Projectile _projectileShooter;
     private bool _isActive;
     
     
@@ -23,7 +23,7 @@ public class ProjectileManager : MonoBehaviour
     private void Start()
     {
         _projectile = GetComponent<Projectile>();
-        _projectileShooter = GetComponent<ProjectileShooter>();
+        _projectileShooter = GetComponent<Projectile>();
 
         _rb = GetComponent<Rigidbody>();
     }
@@ -45,7 +45,8 @@ public class ProjectileManager : MonoBehaviour
     public void ActivateProjectileShooter()
     {
         _isActive = true;
-        
+//        _projectileShooter.Initialize();
+
         
     }
 
@@ -59,7 +60,7 @@ public class ProjectileManager : MonoBehaviour
         if (enemy != null)
             if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
             {
-                _projectile.Deactive();
+                Destroy(_projectile.gameObject);
 
                 ProjectileCollidedWithEnemy?.Invoke(collidedEnemy);
 

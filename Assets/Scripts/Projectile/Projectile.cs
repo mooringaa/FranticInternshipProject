@@ -19,11 +19,12 @@ public class Projectile : MonoBehaviour
     // public event Action<Enemy> ProjectileCollidedWithEnemy;
     public void Initialize()
     {
+        _isActive = true;
+
     }
     
     private void Start()
     {
-        
         _rb = GetComponent<Rigidbody>();
     }
     

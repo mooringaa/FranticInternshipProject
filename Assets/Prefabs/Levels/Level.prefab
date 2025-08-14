@@ -631,6 +631,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 3391252482049602424}
     m_Modifications:
     - target: {fileID: 450014061721663769, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+      propertyPath: projectileManager
+      value: 
+      objectReference: {fileID: 4853083749953679758, guid: 3c286741c526f4236bd48cf89e992fd3, type: 3}
+    - target: {fileID: 450014061721663769, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
       propertyPath: projectileShooter
       value: 
       objectReference: {fileID: 0}
@@ -679,21 +683,27 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 5761011585868131169, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-    - {fileID: 8667400779972874563, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-    - {fileID: 2623573606998298177, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+    - {fileID: 0}
     m_RemovedGameObjects:
     - {fileID: 4445504679997458400, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
     - {fileID: 6076924767237414253, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5206124789583443187, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+      insertIndex: 2
+      addedObject: {fileID: 1162085596545356904}
   m_SourcePrefab: {fileID: 100100000, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+--- !u!82 &316148719016170565 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 2232662894508334745, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+  m_PrefabInstance: {fileID: 1918300926619814620}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2063187256145064901 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 450014061721663769, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
   m_PrefabInstance: {fileID: 1918300926619814620}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 5954025264932716079}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40cbcfd97adb4e2ea9d67dbfd22597ce, type: 3}
@@ -704,6 +714,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6107032722196159768, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
   m_PrefabInstance: {fileID: 1918300926619814620}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5954025264932716079 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5206124789583443187, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+  m_PrefabInstance: {fileID: 1918300926619814620}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1162085596545356904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5954025264932716079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9af2bcda3dd34b57a4aa9c96147f2f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectileSpeed: 63.85
+  projectilePrefabClone: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
+  gunShot: {fileID: 316148719016170565}
+  spawnTime: 1
+  tempCounter: 0
 --- !u!1001 &7132530467685730797
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -4,8 +4,9 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     public Rigidbody playerRigidbody;
-    public ProjectileShooter projectileShooter;
-    private ProjectileManager _projectileManager;
+    private ProjectileShooter _projectileShooter;
+
+    public ProjectileManager projectileManager;
     public PlayerLevel playerLevel;
     
     public float movementSpeed = 20;
@@ -28,6 +29,8 @@ public class PlayerManager : MonoBehaviour
     }
     public void Initialize()
     {
+        //projectileManager.Initialize();
+
     }
 
     public void StartGameplay()
@@ -45,7 +48,7 @@ public class PlayerManager : MonoBehaviour
         if (!_isActive)
             return;
 
-//        projectileShooter.CustomUpdate();
+        //_projectileShooter.CustomUpdate();
     }
 
     private void FixedUpdate()
