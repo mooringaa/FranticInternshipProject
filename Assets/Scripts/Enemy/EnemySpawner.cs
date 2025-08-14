@@ -18,12 +18,13 @@ public class EnemySpawner : MonoBehaviour
 
     private Transform _playerTransform;
 
-    private int baseWaveEnemyCount = 2; //First Wave Enemy Count
-    private int increasePerWave = 3; //Enemy Increase Count On Each Wave Completion
-    private int currentWave = 0;
-    private int currentWaveMaxEnemies = 0; //Max Enemy Count that will be spawned this wave 
-    private int enemiesSpawnedThisWave = 0; //Enemy Count spawned this wave
-
+    private int _baseWaveEnemyCount = 10; //First Wave Enemy Count
+    private int _increasePerWave = 3; //Enemy Increase Count On Each Wave Completion
+    private int _currentWave;
+    private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave 
+    private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave
+    private IEnumerator _coroutine;
+    
     public event Action<Enemy> EnemySpawned;
 
     public void Initialize(Transform playerTransform)
@@ -31,13 +32,17 @@ public class EnemySpawner : MonoBehaviour
         _playerTransform = playerTransform;
     }
 
+    void Start()
+    {
+        _coroutine = SpawnEnemyLoop();
+        StartCoroutine(_coroutine);
+    }
     public void Activate()
     {
-        currentWave = 1;
-        enemiesSpawnedThisWave = 0;
-        currentWaveMaxEnemies = baseWaveEnemyCount;
+        _currentWave = 1;
+        _enemiesSpawnedThisWave = 0;
+        _currentWaveMaxEnemies = _baseWaveEnemyCount;
 
-        StartCoroutine(SpawnEnemyLoop());
     }
 
     public void Deactivate()
@@ -47,34 +52,39 @@ public class EnemySpawner : MonoBehaviour
 
     private IEnumerator SpawnEnemyLoop()
     {
-        if (enemiesSpawnedThisWave >= currentWaveMaxEnemies)
-        {
-            //PROBLEM HERE: WAVE DOESNT END SINCE THERES NO REMOVAL (?) ON ENEMY CLASS WHEN DIE() METHOD WORKS
-            Debug.Log($"Wave {currentWave} cleared. Entering next phase...");
-            yield return new WaitForSeconds(1f);
-
-            currentWave++;
-            enemiesSpawnedThisWave = 0;
-            enemySpawnInterval -= 0.5f;
-
-            Debug.Log($"Wave {currentWave} starting. Incoming enemies: {currentWaveMaxEnemies}");
-        }
-        else if (enemiesSpawnedThisWave < currentWaveMaxEnemies)
-        {
-            yield return new WaitForSeconds(enemySpawnInterval);
+        // if (_enemiesSpawnedThisWave >= _currentWaveMaxEnemies)
+        // {
+        //     //PROBLEM HERE: WAVE DOESNT END SINCE THERES NO REMOVAL (?) ON ENEMY CLASS WHEN DIE() METHOD WORKS
+        //     Debug.Log($"Wave {_currentWave} cleared. Entering next phase...");
+        //     yield return new WaitForSeconds(1f);
+        //
+        //     _currentWave++;
+        //     _enemiesSpawnedThisWave = 0;
+        //     enemySpawnInterval -= 0.5f;
+        //
+        //     Debug.Log($"Wave {_currentWave} starting. Incoming enemies: {_currentWaveMaxEnemies}");
+        // }
+        // else //if (enemiesSpawnedThisWave < currentWaveMaxEnemies)
+        // {
 
             SpawnEnemy();
-            enemiesSpawnedThisWave++;
 
-            currentWaveMaxEnemies = baseWaveEnemyCount + (increasePerWave * (currentWave - 1));
-        }
-
-        else
-        {
-            //Application.Quit();
+            
+            
             yield return new WaitForSeconds(enemySpawnInterval);
-            yield return null;
-        }
+
+            
+            _enemiesSpawnedThisWave++;
+            
+            _currentWaveMaxEnemies = _baseWaveEnemyCount + (_increasePerWave * (_currentWave - 1));
+        //}
+        //
+        // else
+        // {
+        //     //Application.Quit();
+        //     yield return new WaitForSeconds(enemySpawnInterval);
+        //     yield return null;
+        // }
     }
 
 
@@ -82,14 +92,14 @@ public class EnemySpawner : MonoBehaviour
     {
         var dir2D = Random.insideUnitCircle.normalized;
         var distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
-
+        
         Vector3 spawnPosition = _playerTransform.position + new Vector3(dir2D.x, 0f, dir2D.y) * distance;
         //Debug.Log($"Before spawn total enemies: {spawnedEnemies.Count}");
         var newEnemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         newEnemy.name = $"Enemy_{EnemyCount++}";
-
+        
         newEnemy.Initialize(_playerTransform);
-
+        
         EnemySpawned?.Invoke(newEnemy);
     }
 }

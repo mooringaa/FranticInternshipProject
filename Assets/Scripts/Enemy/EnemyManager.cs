@@ -103,8 +103,6 @@ public class EnemyManager : MonoBehaviour
         
     }
 
-    
-    
     public int GetKillCount()
     {
         return _killedEnemyCount;
@@ -112,7 +110,6 @@ public class EnemyManager : MonoBehaviour
 
     public void OnEnemyCollidedWithPlayer(Enemy enemyCollidedWithPlayer)
     {
-        
         enemyCollidedWithPlayer.Die();
     }
 }

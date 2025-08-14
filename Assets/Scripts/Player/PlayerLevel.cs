@@ -29,7 +29,7 @@ public class PlayerLevel : MonoBehaviour
         _projectileShooter = GetComponent<ProjectileShooter>();
         playerLevelManager = FindObjectOfType<PlayerLevelManager>();
 
-        baseLevelUpThreshold = 12;
+        baseLevelUpThreshold = 40;
         currentLevel = 1;
         currentXP = 0;
         currentLevelUpThreshold = baseLevelUpThreshold;

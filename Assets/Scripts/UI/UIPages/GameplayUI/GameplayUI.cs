@@ -33,7 +33,10 @@ public class GameplayUI : UIPage
     {
         SubscribeEvents();
 
-        killCountTextComponent.SetText("");
+        killCountTextComponent.SetText("Kills:");
+        playerCurrentLevelTextComponent.SetText("Current Level: ");
+        currentPlayerXpTextComponent.SetText("Current Xp:");
+        currentLevelUpThresholdTextComponent.SetText("Req. Xp To Level Up:");
 
         var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
 
