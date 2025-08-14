@@ -8,7 +8,6 @@ public class ProjectileShooter : MonoBehaviour {
     [SerializeField] public float projectileSpeed;
     [SerializeField] private Projectile projectilePrefabClone;
 
-    private EnemyManager _enemyManager;
     public AudioSource gunShot;
     [SerializeField] public float spawnTime = 1f; //timeframe variable
     [SerializeField] private float tempCounter = 0f; //timeframe temp variable

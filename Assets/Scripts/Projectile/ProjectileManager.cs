@@ -23,12 +23,13 @@ public class ProjectileManager : MonoBehaviour
     private void Start()
     {
         _projectile = GetComponent<Projectile>();
+        _projectileShooter = GetComponent<ProjectileShooter>();
+
         enemy = GetComponent<Enemy>();
         _rb = GetComponent<Rigidbody>();
     }
     public void Initialize()
     {
-        _projectileShooter.Initialize();
     }
 
     public void StartGameplay()

@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     public LevelManager levelManager;
+    public ProjectileManager projectileManager;
+
     public InputManager inputManager;
 
     public GameState CurrentGameState { private set; get; }
