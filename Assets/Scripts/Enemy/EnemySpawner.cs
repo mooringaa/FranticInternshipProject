@@ -31,14 +31,11 @@ public class EnemySpawner : MonoBehaviour
     void Start()
     {
         SpawnEnemy();
-        
-        
     }
     public void Initialize(Transform playerTransform)
     {
         _playerTransform = playerTransform;
         Activate();
-
     }
 
 
@@ -47,7 +44,6 @@ public class EnemySpawner : MonoBehaviour
         _currentWave = 1;
         _enemiesSpawnedThisWave = 0;
         _currentWaveMaxEnemies = _baseWaveEnemyCount;
-
     }
 
     public void Deactivate()
@@ -57,34 +53,20 @@ public class EnemySpawner : MonoBehaviour
 
     public IEnumerator SpawnEnemyLoop()
     {
-        // if (_enemiesSpawnedThisWave >= _currentWaveMaxEnemies  && //SOMETHING)
-        // {
-        //     //PROBLEM HERE: WAVE DOESNT END SINCE THERES NO REMOVAL (?) ON ENEMY CLASS WHEN DIE() METHOD WORKS
-        //     Debug.Log($"Wave {_currentWave} cleared. Entering next phase...");
-        //
-        //     _currentWave++;
-        //     _enemiesSpawnedThisWave = 0;
-        //     enemySpawnInterval -= 0.5f;
-        //
-        //     Debug.Log($"Wave {_currentWave} starting. Incoming enemies: {_currentWaveMaxEnemies*6}");
-        //     yield return new WaitForSeconds(5f);
-        // }
         if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies)
         {
             yield return new WaitForSeconds(enemySpawnInterval);
-            SpawnEnemy();
-            _enemiesSpawnedThisWave++;
             _currentWaveMaxEnemies = _baseWaveEnemyCount + (_increasePerWave * (_currentWave - 1));
+            SpawnEnemy();
+            
         }
-        
         else
         {
             yield return null;
             Deactivate();
         }
     }
-
-
+    
     public void SpawnEnemy()
     {
         StartCoroutine(SpawnEnemyLoop());
@@ -98,6 +80,7 @@ public class EnemySpawner : MonoBehaviour
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
         newEnemy.Initialize(_playerTransform);
+        _enemiesSpawnedThisWave+=3;
         
         EnemySpawned?.Invoke(newEnemy);
     }

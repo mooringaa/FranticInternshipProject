@@ -46,11 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9af2bcda3dd34b57a4aa9c96147f2f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectileSpeed: 0
+  projectileSpeed: 0.76
   projectilePrefabClone: {fileID: 5445926512190651876}
   gunShot: {fileID: 5137826468235277180}
   spawnTime: 1
-  tempCounter: 0
 --- !u!82 &5137826468235277180
 AudioSource:
   m_ObjectHideFlags: 0

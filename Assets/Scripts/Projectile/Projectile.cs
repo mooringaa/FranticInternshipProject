@@ -12,7 +12,7 @@ public class Projectile : MonoBehaviour
     private Rigidbody _rb;
 
     private float _currentLifetime;
-    private float _totalLifetime = 1;
+    private float _totalLifetime = 0.7f;
     private bool _isActive;
     private static int order = 0;
 
