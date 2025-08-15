@@ -62,7 +62,7 @@ public class Enemy : MonoBehaviour
             case EnemyType.Type1:
                 gemColor = Color.yellow;
                 scale = 0.34f;
-                xp = 5f;
+                xp = 8f;
                 break;
             case EnemyType.Type2:
                 gemColor = Color.green;
@@ -72,7 +72,7 @@ public class Enemy : MonoBehaviour
             case EnemyType.Type3:
                 gemColor = Color.red;
                 scale = 1f;
-                xp = 50f;
+                xp = 40f;
                 break;
         }
         GameObject gem = Instantiate(gemPrefab, transform.position + Vector3.up * 1f, Quaternion.identity);

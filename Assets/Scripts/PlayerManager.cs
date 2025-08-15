@@ -16,8 +16,8 @@ public class PlayerManager : MonoBehaviour
 
     private bool _isActive;
 
-    public event Action<int> PlayerHealthChanged;
-    
+    public event Action<int> PlayerTookDamage;
+    public event Action<int> PlayerRenewedHealth;
     public AudioSource takeDamageSound;
 
     public int heartCount = 3;
@@ -66,8 +66,6 @@ public class PlayerManager : MonoBehaviour
                 myTarget = enemy.gameObject;
                 _projectileShooter.SpawnBullet();
             }
-
-            
         }
     }
 
@@ -103,7 +101,7 @@ public class PlayerManager : MonoBehaviour
         takeDamageSound.Play();
 
         heartCount--;
-        PlayerHealthChanged?.Invoke(heartCount);
+        PlayerTookDamage?.Invoke(heartCount);
 
         if (heartCount <= 0)
         {
@@ -111,12 +109,12 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    // private void RenewHealth()
-    // {
-    //     heartCount = 3;
-    //     PlayerHealthChanged?.Invoke(heartCount);
-    //     //CurrentPlayerLevelChanged 
-    // }
+    private void RenewHealth()
+    {
+        heartCount = 3;
+        PlayerRenewedHealth?.Invoke(heartCount);
+        //CurrentPlayerLevelChanged 
+    }
 
     private void Die()
     {

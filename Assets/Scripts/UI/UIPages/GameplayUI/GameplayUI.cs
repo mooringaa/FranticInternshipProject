@@ -19,7 +19,9 @@ public class GameplayUI : UIPage
     private void SubscribeEvents()
     {
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied += OnEnemyDied;
-        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerHealthChanged += OnPlayerHealthChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerTookDamage += OnPlayerTookDamage;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerRenewedHealth += OnPlayerRenewedHealth;
+
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged +=
             OnPlayerCurrentLevelChanged;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged +=
@@ -43,7 +45,14 @@ public class GameplayUI : UIPage
         playerHealthUI.Initialize(initialHp);
     }
 
-    private void OnPlayerHealthChanged(int remainingPlayerHealth)
+    
+    private void OnPlayerRenewedHealth(int remainingPlayerHealth)
+    {
+        playerHealthUI.Initialize(3);
+
+    }
+    
+    private void OnPlayerTookDamage(int remainingPlayerHealth)
     {
         playerHealthUI.UpdateHealthUI(remainingPlayerHealth);
     }
@@ -79,7 +88,9 @@ public class GameplayUI : UIPage
 private void UnsubscribeEvents()
     {
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied -= OnEnemyDied;
-        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerHealthChanged -= OnPlayerHealthChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerTookDamage -= OnPlayerTookDamage;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerRenewedHealth -= OnPlayerRenewedHealth;
+
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged -= OnPlayerCurrentLevelChanged;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged -=
             OnCurrentPlayerXpChanged;

@@ -18,7 +18,7 @@ public class EnemySpawner : MonoBehaviour
 
     private Transform _playerTransform;
 
-    private int _baseWaveEnemyCount = 7; //First Wave Enemy Count
+    private int _baseWaveEnemyCount = 50; //First Wave Enemy Count
     private int _increasePerWave = 3; //Enemy Increase Count On Each Wave Completion
     private int _currentWave;
     private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave 

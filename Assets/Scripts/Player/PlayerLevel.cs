@@ -32,12 +32,11 @@ public class PlayerLevel : MonoBehaviour
         baseLevelUpThreshold = 40;
         currentLevel = 1;
         currentXP = 0;
-        currentLevelUpThreshold = 0;
+        currentLevelUpThreshold = baseLevelUpThreshold;
     }
 
     public void CollectGem()
     {
-        currentLevelUpThreshold = baseLevelUpThreshold;
 
         _gem = FindObjectOfType<Gem>();
 
@@ -50,7 +49,8 @@ public class PlayerLevel : MonoBehaviour
         // //gemCollectSound.Play();
         if (currentXP >= currentLevelUpThreshold)
         {
-            Debug.Log("You got the level up!");
+            
+            
             LevelUp();
             //levelUpSound.Play();
         }
@@ -64,12 +64,14 @@ public class PlayerLevel : MonoBehaviour
         // var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
         // GameplayUI.playerHealthUI.Initialize(initialHp);
 
-        currentLevelUpThreshold = (currentLevelUpThreshold * 2);
+        Debug.Log("You got the level up!");
+        _projectileShooter.spawnTime -= 0.1f;
         oldLevel = currentLevel;
+
         currentLevel++;
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
-        
         //playerLevelManager.CurrentLevel = currentLevel;
+        
         currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
         
