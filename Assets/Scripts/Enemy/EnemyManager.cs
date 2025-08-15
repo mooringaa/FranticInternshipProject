@@ -118,11 +118,5 @@ public class EnemyManager : MonoBehaviour
     {
         enemyCollidedWithPlayer.Die();
     }
-
-    public void OnEnemyCollidedWithProjectile(Enemy enemyCollidedWithProjectile)
-    {
-        enemyCollidedWithProjectile.Die();
-    }
-
  
 }

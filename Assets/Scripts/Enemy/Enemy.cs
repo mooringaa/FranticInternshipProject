@@ -45,9 +45,9 @@ public class Enemy : MonoBehaviour
     public void Die()
     {
         _isActive = false;
-        Destroy(gameObject);
-        // enemyDeathSound.Play();
         DropGem();
+
+        // enemyDeathSound.Play();
         Died?.Invoke(this);
     }
 
@@ -79,6 +79,17 @@ public class Enemy : MonoBehaviour
         gem.GetComponent<Gem>().Setup(gemColor, scale, xp);
     }
 
+    public void OnCollisionEnter(Collision other)
+    {
+       
+            // if (other.gameObject.TryGetComponent<P>(out var collidedEnemy))
+            // {
+            //     Debug.Log("ProjectileCollidedWithEnemy");
+            //     Destroy(_projectile.gameObject);
+            //     ProjectileCollidedWithEnemy?.Invoke(collidedEnemy);
+            //
+            // }
+    }
     public enum EnemyType
     {
         Type1,

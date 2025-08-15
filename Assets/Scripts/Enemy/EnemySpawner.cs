@@ -96,7 +96,7 @@ public class EnemySpawner : MonoBehaviour
         //Debug.Log($"Before spawn total enemies: {spawnedEnemies.Count}");
         var newEnemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         newEnemy.name = $"Enemy_{EnemyCount++}";
-        
+        newEnemy.transform.SetParent(transform);
         newEnemy.Initialize(_playerTransform);
         
         EnemySpawned?.Invoke(newEnemy);

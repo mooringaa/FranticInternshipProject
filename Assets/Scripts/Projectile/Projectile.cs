@@ -60,10 +60,12 @@ public class Projectile : MonoBehaviour
     
     private void OnCollisionEnter(Collision other)
     {
-        if (other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
         {
-            Debug.Log("OnCollisionEnter");
-            Destroy(other.gameObject);
+            Debug.Log("ProjectileCollidedWithEnemy");
+            Deactive();
+            collidedEnemy.Die();
+
         }
     }
 }
