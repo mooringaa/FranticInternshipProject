@@ -735,7 +735,6 @@ MonoBehaviour:
   projectilePrefabClone: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
   gunShot: {fileID: 316148719016170565}
   spawnTime: 1
-  tempCounter: 0
 --- !u!1001 &7132530467685730797
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -827,30 +826,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8588061054967466627, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3156585356537789245}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}
---- !u!1 &1573228157505160046 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8588061054967466627, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}
-  m_PrefabInstance: {fileID: 7132530467685730797}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3156585356537789245
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1573228157505160046}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1b6f7f1c2d7e64b4387240d0df6438aa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  xpValue: 0
-  gemXpValue: 5
 --- !u!4 &2206458153649609172 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8963637341440938041, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}

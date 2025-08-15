@@ -32,11 +32,13 @@ public class PlayerLevel : MonoBehaviour
         baseLevelUpThreshold = 40;
         currentLevel = 1;
         currentXP = 0;
-        currentLevelUpThreshold = baseLevelUpThreshold;
+        currentLevelUpThreshold = 0;
     }
 
     public void CollectGem()
     {
+        currentLevelUpThreshold = baseLevelUpThreshold;
+
         _gem = FindObjectOfType<Gem>();
 
         Debug.Log("Collected gem!");

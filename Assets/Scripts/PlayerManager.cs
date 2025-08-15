@@ -99,6 +99,7 @@ public class PlayerManager : MonoBehaviour
 
     private void Die()
     {
+
         PlayerDied?.Invoke();
     }
 

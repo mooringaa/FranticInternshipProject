@@ -22,7 +22,6 @@ public class ProjectileShooter : MonoBehaviour {
     
     private void SpawnBullet()  //Spawn object (Enemy) function
     {
-
         var position = transform.position + transform.forward; 
         var rotation = transform.rotation; 
         var projectile = Instantiate(projectilePrefabClone, position + new Vector3(0,1.23f,0), rotation); 
@@ -38,6 +37,4 @@ public class ProjectileShooter : MonoBehaviour {
         yield return new WaitForSeconds(spawnTime);
         SpawnBullet();
     }
-
-
 }

@@ -65,7 +65,6 @@ public class Projectile : MonoBehaviour
             Debug.Log("ProjectileCollidedWithEnemy");
             Deactive();
             collidedEnemy.Die();
-
         }
     }
 }

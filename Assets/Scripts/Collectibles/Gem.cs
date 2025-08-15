@@ -13,7 +13,7 @@ public class Gem : MonoBehaviour
     private PlayerLevel _playerLevel;
     private PlayerManager _playerManager;
 
-    private void Awake()
+    public void Awake()
     {
         _playerLevel = FindObjectOfType<PlayerLevel>();
     }
