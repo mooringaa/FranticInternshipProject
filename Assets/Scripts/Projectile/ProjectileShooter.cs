@@ -5,7 +5,7 @@ using System.Threading;
 using UnityEngine;
 
 public class ProjectileShooter : MonoBehaviour {
-    [SerializeField] public float projectileSpeed;
+     public float projectileSpeed = 10;
     [SerializeField] private Projectile projectilePrefabClone;
 
     public AudioSource gunShot;

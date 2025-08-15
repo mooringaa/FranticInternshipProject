@@ -59,10 +59,11 @@ public class GameplayUI : UIPage
         killCountTextComponent.SetText("Kills:"+killCount);
     }
 
-    private void OnPlayerCurrentLevelChanged(int currentLevel)
+    public void OnPlayerCurrentLevelChanged(int currentLevel)
     {
         playerCurrentLevelTextComponent.SetText("Current Level: " + currentLevel);
-        
+        playerHealthUI.Initialize(3);
+
     }
 
     private void OnCurrentPlayerXpChanged(float currentPlayerXp)
