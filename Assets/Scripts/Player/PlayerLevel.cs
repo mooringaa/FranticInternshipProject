@@ -58,14 +58,24 @@ public class PlayerLevel : MonoBehaviour
 
     public void LevelUp()
     {
+        // //var newHealth = RenewHealth();
+        // var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
+        // GameplayUI.playerHealthUI.Initialize(initialHp);
+
         currentLevelUpThreshold = (currentLevelUpThreshold * 2);
         oldLevel = currentLevel;
         currentLevel++;
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
+        
         //playerLevelManager.CurrentLevel = currentLevel;
         currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
         
         //_projectileShooter.spawnTime -= _projectileShooter.spawnTime * 0.2f;
     }
+    
+    // public int RenewHealth()
+    // {
+    //     return 3;
+    // }
 }

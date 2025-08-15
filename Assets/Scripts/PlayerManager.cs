@@ -6,7 +6,6 @@ public class PlayerManager : MonoBehaviour
     public Rigidbody playerRigidbody;
     private ProjectileShooter _projectileShooter;
 
-    public ProjectileManager projectileManager;
     public PlayerLevel playerLevel;
     
     public float movementSpeed = 20;
@@ -80,8 +79,6 @@ public class PlayerManager : MonoBehaviour
         if (!_isActive)
             return;
         
-        
-
         takeDamageSound.Play();
 
         heartCount--;
@@ -92,6 +89,8 @@ public class PlayerManager : MonoBehaviour
             Die();
         }
     }
+
+
 
     private void Die()
     {

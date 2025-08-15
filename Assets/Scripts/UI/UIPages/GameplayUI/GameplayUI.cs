@@ -62,6 +62,7 @@ public class GameplayUI : UIPage
     private void OnPlayerCurrentLevelChanged(int currentLevel)
     {
         playerCurrentLevelTextComponent.SetText("Current Level: " + currentLevel);
+        
     }
 
     private void OnCurrentPlayerXpChanged(float currentPlayerXp)
