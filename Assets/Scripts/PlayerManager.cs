@@ -111,6 +111,11 @@ public class PlayerManager : MonoBehaviour
 
     public void RenewHealth()
     {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            heartCount++;
+            PlayerRenewedHealth?.Invoke(heartCount);
+        }
         heartCount++;
         PlayerRenewedHealth?.Invoke(heartCount);
         //CurrentPlayerLevelChanged 

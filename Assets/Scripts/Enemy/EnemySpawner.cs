@@ -13,12 +13,12 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private Enemy enemyPrefab;
     private float enemySpawnInterval = 2f;
 
-    [SerializeField] private float spawnRadiusMin = 10f;
-    [SerializeField] private float spawnRadiusMax = 30f;
+    private float spawnRadiusMin = 10f;
+    private float spawnRadiusMax = 30f;
 
     private Transform _playerTransform;
 
-    private int _baseWaveEnemyCount = 50; //First Wave Enemy Count
+    private int _baseWaveEnemyCount = 5; //First Wave Enemy Count
     private int _increasePerWave = 3; //Enemy Increase Count On Each Wave Completion
     private int _currentWave;
     private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave 
@@ -55,12 +55,20 @@ public class EnemySpawner : MonoBehaviour
 
     public IEnumerator SpawnEnemyLoop()
     {
-        if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies)
+        if (enemies.Count <= _currentWaveMaxEnemies && enemies.Count >= 0)
         {
             yield return new WaitForSeconds(enemySpawnInterval);
             _currentWaveMaxEnemies = _baseWaveEnemyCount + (_increasePerWave * (_currentWave - 1));
             SpawnEnemy();
-            
+        }
+        else if (enemies.Count == 0)
+        {
+            Debug.Log("Wave cleared. Entering to next wave...");
+            yield return new WaitForSeconds(7);
+            SpawnEnemy();
+            _enemiesSpawnedThisWave = 0;
+            _currentWave++;
+            _currentWaveMaxEnemies = _baseWaveEnemyCount + (_increasePerWave * (_currentWave - 1));
         }
         else
         {
@@ -82,6 +90,7 @@ public class EnemySpawner : MonoBehaviour
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
         enemies.Add(newEnemy.gameObject);
+        _enemiesSpawnedThisWave++;
         newEnemy.Initialize(_playerTransform);
         _enemiesSpawnedThisWave+=3;
         
