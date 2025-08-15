@@ -109,9 +109,9 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    private void RenewHealth()
+    public void RenewHealth()
     {
-        heartCount = 3;
+        heartCount++;
         PlayerRenewedHealth?.Invoke(heartCount);
         //CurrentPlayerLevelChanged 
     }

@@ -13,7 +13,7 @@ public class PlayerLevel : MonoBehaviour
     private ProjectileShooter _projectileShooter;
     private Gem _gem;
 
-    public static PlayerLevelManager playerLevelManager;
+    public static PlayerManager playerManager;
     [SerializeField] public int currentLevel = 0;
 
     public static int oldLevel;
@@ -27,7 +27,7 @@ public class PlayerLevel : MonoBehaviour
     private void Start()
     {
         _projectileShooter = GetComponent<ProjectileShooter>();
-        playerLevelManager = FindObjectOfType<PlayerLevelManager>();
+        playerManager = FindObjectOfType<PlayerManager>();
 
         baseLevelUpThreshold = 40;
         currentLevel = 1;
@@ -64,13 +64,13 @@ public class PlayerLevel : MonoBehaviour
         // var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
         // GameplayUI.playerHealthUI.Initialize(initialHp);
 
-        Debug.Log("You got the level up!");
+        Debug.Log("You got the level up! Fire rate upgraded.");
         _projectileShooter.spawnTime -= 0.1f;
         oldLevel = currentLevel;
 
         currentLevel++;
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
-        //playerLevelManager.CurrentLevel = currentLevel;
+        playerManager.RenewHealth();
         
         currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
