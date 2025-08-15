@@ -5,7 +5,6 @@ using UnityEngine;
 public class Gem : MonoBehaviour
 {
     public float xpValue;
-
     public float gemXpValue = 5f;
     //[SerializeField] private AudioSource gemCollectSound;
     //[SerializeField] private AudioSource levelUpSound;
