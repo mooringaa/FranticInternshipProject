@@ -44,7 +44,7 @@ public class Enemy : MonoBehaviour
 
     public void Die()
     {
-        _isActive = false;
+        // _isActive = false;
         DropGem();
 
         // enemyDeathSound.Play();

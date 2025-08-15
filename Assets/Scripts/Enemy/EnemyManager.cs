@@ -11,11 +11,15 @@ public class EnemyManager : MonoBehaviour
     private List<Enemy> _enemies;
 
     private PlayerManager _playerManager;
-    private ProjectileManager _projectileManager;
+    //private Projectile _projectile;
     private int _killedEnemyCount;
     
     public event Action<int> EnemyDied;
-    
+        
+    public GameObject myTarget;
+    public int maxDistance = 40;
+
+    public List<GameObject> enemies;
     
     public void Initialize(PlayerManager playerManager)
     {
@@ -106,7 +110,26 @@ public class EnemyManager : MonoBehaviour
         //diedEnemy.gameObject.SetActive(false);
         
     }
+    public void GetEnemies()
+    {
+        foreach (var enemy in enemies)
+        {
+            var distance = Vector3.Distance(enemy.transform.position, transform.position);
+            if (enemy.gameObject == null)
+            {
+                return;
+            }
+            if (enemy.gameObject !=null &&distance <= maxDistance)
+            {
+                myTarget = enemy;
+            }
+        }
+    }
 
+    public void Update()
+    {
+        GetEnemies();
+    }
     public int GetKillCount()
     {
         return _killedEnemyCount;
@@ -116,4 +139,5 @@ public class EnemyManager : MonoBehaviour
     {
         enemyCollidedWithPlayer.Die();
     }
+    
 }

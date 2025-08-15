@@ -25,6 +25,8 @@ public class EnemySpawner : MonoBehaviour
     private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave
     private IEnumerator _coroutine;
 
+    
+    public List<GameObject> enemies;
     public event Action<Enemy> EnemySpawned;
 
     
@@ -79,9 +81,12 @@ public class EnemySpawner : MonoBehaviour
         var newEnemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
+        enemies.Add(newEnemy.gameObject);
         newEnemy.Initialize(_playerTransform);
         _enemiesSpawnedThisWave+=3;
         
         EnemySpawned?.Invoke(newEnemy);
     }
+
+
 }

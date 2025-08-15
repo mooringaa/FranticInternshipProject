@@ -1,14 +1,18 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
     public Rigidbody playerRigidbody;
     private ProjectileShooter _projectileShooter;
-
+    public List<Enemy> enemies;
     public PlayerLevel playerLevel;
     
     public float movementSpeed = 20;
+
+    public GameObject myTarget;
+    private int maxDistance = 50; 
 
     private bool _isActive;
 
@@ -25,6 +29,7 @@ public class PlayerManager : MonoBehaviour
     private void Awake()
     {
         playerLevel = FindObjectOfType<PlayerLevel>();
+        
     }
     public void Initialize()
     {
@@ -48,6 +53,22 @@ public class PlayerManager : MonoBehaviour
             return;
 
         //_projectileShooter.CustomUpdate();
+
+        foreach (var enemy in enemies)
+        {
+            var distance = Vector3.Distance(enemy.transform.position, transform.position);
+            if (enemy.gameObject == null)
+            {
+                return;
+            }
+            if (distance <= maxDistance)
+            {
+                myTarget = enemy.gameObject;
+                _projectileShooter.SpawnBullet();
+            }
+
+            
+        }
     }
 
     private void FixedUpdate()
@@ -67,7 +88,7 @@ public class PlayerManager : MonoBehaviour
 
         var input = new Vector3(horizontalInput, 0, verticalInput);
         playerRigidbody.MovePosition(transform.position + input * (Time.fixedDeltaTime * movementSpeed));
-
+        
         if (input != Vector3.zero)
         {
             transform.forward = input;
@@ -124,4 +145,6 @@ public class PlayerManager : MonoBehaviour
             // }
         }
     }
+
+
 }

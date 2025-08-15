@@ -7,8 +7,6 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-
-
     private Rigidbody _rb;
 
     private float _currentLifetime;
