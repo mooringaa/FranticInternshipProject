@@ -97,10 +97,9 @@ public class EnemyManager : MonoBehaviour
         
         // Debug.Log($"Died Enemy Name_Count : {diedEnemy.name}_{_enemies.Count}");
 
-        _killedEnemyCount += 1;
         Debug.Log("_kill count = " + _killedEnemyCount);
 
-        EnemyDied?.Invoke(_killedEnemyCount);
+        EnemyDied?.Invoke(++_killedEnemyCount);
 
         Destroy(diedEnemy.gameObject);
         

@@ -63,8 +63,8 @@ public class Projectile : MonoBehaviour
         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
         {
             Debug.Log("ProjectileCollidedWithEnemy");
-            Deactive();
             collidedEnemy.Die();
+            Deactive();
         }
     }
 }

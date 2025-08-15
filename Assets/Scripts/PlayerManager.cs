@@ -90,12 +90,12 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    private void RenewHealth()
-    {
-        heartCount = 3;
-        PlayerHealthChanged?.Invoke(heartCount);
-        //CurrentPlayerLevelChanged 
-    }
+    // private void RenewHealth()
+    // {
+    //     heartCount = 3;
+    //     PlayerHealthChanged?.Invoke(heartCount);
+    //     //CurrentPlayerLevelChanged 
+    // }
 
     private void Die()
     {
@@ -118,10 +118,10 @@ public class PlayerManager : MonoBehaviour
         if (other.CompareTag("Gem"))
         {
             playerLevel.CollectGem();
-            if (playerLevel.currentXP > playerLevel.currentLevelUpThreshold)
-            {
-                RenewHealth();
-            }
+            // if (playerLevel.currentXP > playerLevel.currentLevelUpThreshold)
+            // {
+            //     RenewHealth();
+            // }
         }
     }
 }

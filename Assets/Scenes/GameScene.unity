@@ -491,6 +491,10 @@ PrefabInstance:
       propertyPath: levelManager
       value: 
       objectReference: {fileID: 1953844258}
+    - target: {fileID: 3265031951692572145, guid: 1dfeadf8caf3e4d75951e9c1656453bb, type: 3}
+      propertyPath: projectileManager
+      value: 
+      objectReference: {fileID: 4853083749953679758, guid: 3c286741c526f4236bd48cf89e992fd3, type: 3}
     - target: {fileID: 8634435063906991206, guid: 1dfeadf8caf3e4d75951e9c1656453bb, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
