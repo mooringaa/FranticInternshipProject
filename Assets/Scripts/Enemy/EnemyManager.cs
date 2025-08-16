@@ -5,21 +5,15 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
+    [Header("****Lists****")]
     public List<EnemySpawner> enemySpawners;
-    
+    public List<GameObject> enemies;
     
     private List<Enemy> _enemies;
-
     private PlayerManager _playerManager;
-    //private Projectile _projectile;
     private int _killedEnemyCount;
     
     public event Action<int> EnemyDied;
-        
-    public GameObject myTarget;
-    public int maxDistance = 40;
-
-    public List<GameObject> enemies;
     
     public void Initialize(PlayerManager playerManager)
     {
@@ -88,7 +82,10 @@ public class EnemyManager : MonoBehaviour
     {
         spawnedEnemy.Died += OnEnemyDied;
         _enemies.Add(spawnedEnemy);
-
+        if (!enemies.Contains(spawnedEnemy.gameObject))
+        {
+            enemies.Add(spawnedEnemy.gameObject);
+        }
         // Debug.Log($"Spawned Enemy Name_Count : {spawnedEnemy.name}_{_enemies.Count}");
     }
 
@@ -98,38 +95,21 @@ public class EnemyManager : MonoBehaviour
         //diedEnemy.DropGem();
         
         _enemies.Remove(diedEnemy);
-        
+        enemies.Remove(diedEnemy.gameObject);
         // Debug.Log($"Died Enemy Name_Count : {diedEnemy.name}_{_enemies.Count}");
 
         Debug.Log("_kill count = " + _killedEnemyCount);
+        Destroy(diedEnemy.gameObject);
 
         EnemyDied?.Invoke(++_killedEnemyCount);
 
-        Destroy(diedEnemy.gameObject);
         
         //diedEnemy.gameObject.SetActive(false);
         
     }
-    public void GetEnemies()
-    {
-        foreach (var enemy in enemies)
-        {
-            var distance = Vector3.Distance(enemy.transform.position, transform.position);
-            if (enemy.gameObject == null)
-            {
-                return;
-            }
-            if (enemy.gameObject !=null &&distance <= maxDistance)
-            {
-                myTarget = enemy;
-            }
-        }
-    }
 
-    public void Update()
-    {
-        GetEnemies();
-    }
+
+
     public int GetKillCount()
     {
         return _killedEnemyCount;

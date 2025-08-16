@@ -3,13 +3,10 @@ using UnityEngine;
 
 public class Level : MonoBehaviour
 {
+    [Header("****References****")]
     public EnemyManager enemyManager;
     public PlayerManager playerManager;
-
-    public Projectile projectile;
-    public ProjectileManager projectileManager;
     public event Action LevelFailed;
-
     public void Initialize()
     {
         enemyManager.Initialize(playerManager);

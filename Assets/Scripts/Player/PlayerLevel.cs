@@ -7,26 +7,31 @@ using UnityEngine.UI;
 
 public class PlayerLevel : MonoBehaviour
 {
+    
+    [Header("****References****")]
+    public ProjectileShooter projectileShooter;
+    public static PlayerManager playerManager;
+    
+    [Header("****PlayerLevel Attributes****")]
+
     public float baseLevelUpThreshold;
     [SerializeField] public float currentLevelUpThreshold;
     [SerializeField] public float currentXP;
-    private ProjectileShooter _projectileShooter;
-    private Gem _gem;
-
-    public static PlayerManager playerManager;
+    
     [SerializeField] public int currentLevel = 0;
 
-    public static int oldLevel;
+    public int oldLevel;
 
     public event Action<int> PlayerCurrentLevelChanged;
     public event Action<float> CurrentPlayerXpChanged;
     public event Action<float> CurrentLevelUpThresholdChanged;
     
+    private Gem _gem;
+
     
-    // Start is called before the first frame update
     private void Start()
     {
-        _projectileShooter = GetComponent<ProjectileShooter>();
+        projectileShooter = GetComponent<ProjectileShooter>();
         playerManager = FindObjectOfType<PlayerManager>();
 
         baseLevelUpThreshold = 40;
@@ -44,9 +49,6 @@ public class PlayerLevel : MonoBehaviour
         currentXP += _gem.gemXpValue;
         CurrentPlayerXpChanged?.Invoke(currentXP);
         
-        // Debug.Log("CurrentPlayerXP"+_playerLevel.currentXP);
-        // Debug.Log("XP GEM"+gemXpValue);
-        // //gemCollectSound.Play();
         if (currentXP >= currentLevelUpThreshold)
         {
             
@@ -60,12 +62,9 @@ public class PlayerLevel : MonoBehaviour
 
     public void LevelUp()
     {
-        // //var newHealth = RenewHealth();
-        // var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
-        // GameplayUI.playerHealthUI.Initialize(initialHp);
 
         Debug.Log("You got the level up! Fire rate upgraded.");
-        _projectileShooter.spawnTime -= 0.1f;
+        projectileShooter.fireRate -= 0.1f;
         oldLevel = currentLevel;
 
         currentLevel++;
@@ -75,11 +74,6 @@ public class PlayerLevel : MonoBehaviour
         currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
         
-        //_projectileShooter.spawnTime -= _projectileShooter.spawnTime * 0.2f;
     }
-    
-    // public int RenewHealth()
-    // {
-    //     return 3;
-    // }
+
 }

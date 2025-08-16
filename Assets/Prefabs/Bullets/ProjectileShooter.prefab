@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1780494945192171570}
-  - component: {fileID: 4604939533217917426}
   - component: {fileID: 5137826468235277180}
   m_Layer: 6
   m_Name: ProjectileShooter
@@ -34,22 +33,6 @@ Transform:
   - {fileID: 339207707230796929}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4604939533217917426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3840776613414493237}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9af2bcda3dd34b57a4aa9c96147f2f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  projectileSpeed: 0.76
-  projectilePrefabClone: {fileID: 5445926512190651876}
-  gunShot: {fileID: 5137826468235277180}
-  spawnTime: 1
 --- !u!82 &5137826468235277180
 AudioSource:
   m_ObjectHideFlags: 0
@@ -208,14 +191,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6308989992945631336, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
   m_PrefabInstance: {fileID: 5997408649320086761}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5445926512190651876 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
-  m_PrefabInstance: {fileID: 5997408649320086761}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

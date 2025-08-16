@@ -5,12 +5,15 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    [Header("****Enemy Attributes****")]
     public float speed = 5f;
 
+    [Header("****References****")]
     public Rigidbody Rigidbody;
     public Transform target;
-
     public EnemyType enemyType;
+    
+    [Header("****Fields****")]
     [SerializeField] private GameObject gemPrefab;
     [SerializeField] private AudioSource enemyDeathSound;
 

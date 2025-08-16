@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class InputManager : MonoBehaviour
 {
+    [Header("****Joystick****")]
     public Joystick joystick;
 
     public void Initialize()

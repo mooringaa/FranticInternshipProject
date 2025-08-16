@@ -5,50 +5,74 @@ using System.Threading;
 using UnityEngine;
 
 public class ProjectileShooter : MonoBehaviour {
+    
+    [Header("****References****")]
+    public TargetingSystem targetingSystem;
+    public Transform muzzle;
+    public Projectile projectilePrefab;
+
+    [Header("****Shooting****")]
     public float projectileSpeed = 3;
-    [SerializeField] private Projectile projectilePrefabClone;
-
+    public float fireRate = 1f;
     public AudioSource gunShot;
-    [SerializeField] public float spawnTime = 1f; //timeframe variable
-
-    private List<Projectile> _spawnedProjectiles = new();
-
-    private IEnumerator _projectileSpawnRoutine;
+    
+    private Coroutine _loop;
+    private bool _active;
+    
     private Enemy _enemy;
-
-    private EnemyManager _enemyManager;
-    private Vector3 _targetPosition;
-    public void Start()
+    
+    void Awake()
     {
-        SpawnBullet();
-        _enemyManager = GetComponent<EnemyManager>();
+        if (!muzzle)
+        {
+            muzzle = transform;
+        }
+    }
+
+    public void StartShooting()
+    {
+        if (_active)
+        {
+            return;
+        }
+        _active =  true;
+        _loop = StartCoroutine(FireLoop());
+    }
+
+    private IEnumerator FireLoop()
+    {
+        float delay = 1f / Mathf.Max(0.01f, fireRate);
+        while (_active)
+        {
+            var target = targetingSystem ? targetingSystem.CurrentTarget : null;
+            if (target != null)
+            {
+                Fire(target.transform.position);
+            }
+            yield return new WaitForSeconds(delay);
+        }
     }
     
-    public void SpawnBullet()  //Spawn object (Enemy) function
+    public void StopShooting()
     {
-        //var position = Vector3.Lerp(transform.position, _enemyManager.myTarget.transform.position, Time.deltaTime * projectileSpeed);
-
-        //_targetPosition = _enemyManager.myTarget.gameObject.transform.position;
-        var position = transform.position + transform.forward; 
-        var rotation = transform.rotation; 
-        var projectile = Instantiate(projectilePrefabClone, position + new Vector3(0,1.2f,0), rotation); 
-        projectile.Fire(projectileSpeed, transform.forward);
-        _spawnedProjectiles.Add(projectile);
-        StartCoroutine(_projectileSpawnLoop());
-
-        // OnProjectileSpawned(projectile);
+        _active  = false;
+        if (_loop != null)
+        {
+            StopCoroutine(_loop);
+        }
+        _loop = null;
     }
 
-    private IEnumerator _projectileSpawnLoop()
+    void Fire(Vector3 targetPosition)
     {
-        yield return new WaitForSeconds(spawnTime);
-        SpawnBullet();
-    }
+        Vector3 projectileSpawnPosition = muzzle.position + Vector3.up * 1.2f;
+        Vector3 direction = (targetPosition - projectileSpawnPosition).normalized;
 
-    private void Update()
-    {
-        //_projectileShooter.CustomUpdate();
+        // transform.forward = Vector3.Lerp(transform.forward, direction, 1f);
+
+        var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
         
+        projectile.Fire(projectileSpeed, direction);
+        gunShot.Play();
     }
-
 }

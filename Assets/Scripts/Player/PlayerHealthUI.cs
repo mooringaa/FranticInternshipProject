@@ -3,9 +3,11 @@ using UnityEngine;
 
 public class PlayerHealthUI : MonoBehaviour
 {
+    [Header("****References****")]
     public HeartUIElement heartUIElementPrefab;
     public Transform heartContainer;
 
+    [Header("****List***")]
     public List<HeartUIElement> heartUIElements;
 
     public void Initialize(int totalHealth)

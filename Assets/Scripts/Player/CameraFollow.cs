@@ -4,8 +4,10 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
+    [Header("****References****")]
     public Transform target;
     
+    [Header("****CameraAttributes****")]
     public float smoothSpeed = 0.175f;
     public Vector3 offset;
     

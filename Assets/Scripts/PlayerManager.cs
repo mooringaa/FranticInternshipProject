@@ -4,24 +4,26 @@ using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
-    public Rigidbody playerRigidbody;
-    private ProjectileShooter _projectileShooter;
-    public List<Enemy> enemies;
-    public PlayerLevel playerLevel;
-    
-    public float movementSpeed = 20;
-
-    public GameObject myTarget;
-    private int maxDistance = 50; 
-
-    private bool _isActive;
-
-    public event Action<int> PlayerTookDamage;
-    public event Action<int> PlayerRenewedHealth;
-    public AudioSource takeDamageSound;
-
+    [Header("****Player Attributes****")]
+    public float movementSpeed = 20f;
     public int heartCount = 3;
 
+    [Header("****References****")]
+    public Rigidbody playerRigidbody;
+    public InputManager inputManager;
+    public ProjectileShooter projectileShooter;
+    public PlayerLevel playerLevel;
+    
+    [Header("****Audio****")]
+    public AudioSource takeDamageSound;
+    
+    
+    private int maxDistance = 50; 
+    private bool _isActive;
+    
+    
+    public event Action<int> PlayerTookDamage;
+    public event Action<int> PlayerRenewedHealth;
     public event Action<Enemy> CollidedWithEnemy;
     public event Action PlayerDied;
 
@@ -29,43 +31,36 @@ public class PlayerManager : MonoBehaviour
     private void Awake()
     {
         playerLevel = FindObjectOfType<PlayerLevel>();
-        
+        if (!inputManager)
+        {
+            inputManager = GameManager.Instance.inputManager;
+        } 
     }
+    
     public void Initialize()
     {
-        //projectileManager.Initialize();
-
     }
 
     public void StartGameplay()
     {
         _isActive = true;
+        if (!projectileShooter)
+        {
+            projectileShooter = GetComponent<ProjectileShooter>();
+            if (!projectileShooter)
+            {
+                Debug.LogError("No projectile shooter assigned to player");
+            }
+        }
+        projectileShooter.StartShooting();
     }
 
     public void FinishGameplay()
     {
         _isActive = false;
-    }
-
-    private void Update()
-    {
-        if (!_isActive)
-            return;
-
-        //_projectileShooter.CustomUpdate();
-
-        foreach (var enemy in enemies)
+        if (projectileShooter)
         {
-            var distance = Vector3.Distance(enemy.transform.position, transform.position);
-            if (enemy.gameObject == null)
-            {
-                return;
-            }
-            if (distance <= maxDistance)
-            {
-                myTarget = enemy.gameObject;
-                _projectileShooter.SpawnBullet();
-            }
+            projectileShooter.StopShooting();
         }
     }
 
@@ -79,17 +74,30 @@ public class PlayerManager : MonoBehaviour
 
     private void Move()
     {
-        // Listen input and move player
-
         var horizontalInput = GameManager.Instance.inputManager.GetHorizontalInput();
         var verticalInput = GameManager.Instance.inputManager.GetVerticalInput();
 
         var input = new Vector3(horizontalInput, 0, verticalInput);
-        playerRigidbody.MovePosition(transform.position + input * (Time.fixedDeltaTime * movementSpeed));
-        
-        if (input != Vector3.zero)
+        playerRigidbody.MovePosition(transform.position + input * (movementSpeed * Time.fixedDeltaTime));
+
+        if (input.sqrMagnitude > 0.00001f)
         {
-            transform.forward = input;
+            Quaternion targetRotation = Quaternion.LookRotation(input, Vector3.up);
+            playerRigidbody.MoveRotation(targetRotation); //rotation with JUST input nothing else
+        }
+        // else if (projectileShooter.targetingSystem.CurrentTarget != null)
+        // {
+        //     Vector3 direction = projectileShooter.targetingSystem.CurrentTarget.transform.position - transform.position;
+        //
+        //     if (input.sqrMagnitude > 0.0001)
+        //     {
+        //         Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
+        //         playerRigidbody.MoveRotation(targetRotation);
+        //     }
+        // }
+        else
+        {
+            
         }
     }
 
@@ -99,7 +107,6 @@ public class PlayerManager : MonoBehaviour
             return;
         
         takeDamageSound.Play();
-
         heartCount--;
         PlayerTookDamage?.Invoke(heartCount);
 
@@ -142,12 +149,6 @@ public class PlayerManager : MonoBehaviour
         if (other.CompareTag("Gem"))
         {
             playerLevel.CollectGem();
-            // if (playerLevel.currentXP > playerLevel.currentLevelUpThreshold)
-            // {
-            //     RenewHealth();
-            // }
         }
     }
-
-
 }

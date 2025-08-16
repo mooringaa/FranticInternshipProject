@@ -4,11 +4,11 @@ using UnityEngine;
 
 public class LevelManager : MonoBehaviour
 {
+    [Header("****References****")]
     public Level LevelPrefab;
+    
     public Level CurrentLevel { private set; get; }
-
     public event Action LevelFailed;
-
     public void Initialize()
     {
     }

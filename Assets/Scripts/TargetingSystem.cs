@@ -1,0 +1,83 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class TargetingSystem : MonoBehaviour
+{
+    [Header("****Targeting System****")]
+    public EnemyManager enemyManager;
+    public Camera playerFollowCamera;
+    public float maxRangeForDetectingEnemy = 50f;
+    
+    [Header("****Update Sequence****")]
+    public float scanInterval = 0.1f;
+    
+    public Enemy CurrentTarget { get; private set; }
+
+    private float _scanTimer;
+
+    
+    
+    void Awake()
+    {
+        if (!playerFollowCamera)
+        {
+            playerFollowCamera = Camera.main;
+        }
+    }
+
+    void Update()
+    {
+        _scanTimer -= Time.deltaTime;
+        if (_scanTimer <= 0)
+        {
+            _scanTimer = scanInterval;
+            CurrentTarget = FindClosestVisibleEnemy();
+        }
+    }
+
+    Enemy FindClosestVisibleEnemy()
+    {
+        if (enemyManager == null || enemyManager.enemies == null || enemyManager.enemies.Count == 0)
+        {
+            return null;
+        }
+        Enemy best =  null;
+        float bestSqr = float.MaxValue;
+
+        for (int i = enemyManager.enemies.Count - 1; i >= 0; i--)
+        {
+            var gameObj = enemyManager.enemies[i];
+            if (gameObj == null)
+            {
+                enemyManager.enemies.RemoveAt(i);
+                continue;
+            }
+
+            var enemy = gameObj.GetComponent<Enemy>();
+            if (enemy == null)
+            {
+                enemyManager.enemies.RemoveAt(i);
+            }
+            
+            Vector3 distanceToEnemy = enemy.transform.position - transform.position;
+            float sqr = distanceToEnemy.sqrMagnitude;
+            if (sqr > maxRangeForDetectingEnemy * maxRangeForDetectingEnemy)
+            {
+                continue;
+            }
+            Vector3 viewPoint = playerFollowCamera.WorldToViewportPoint(enemy.transform.position);
+            if (viewPoint.z <= 0f || viewPoint.x < 0f || viewPoint.x > 1f || viewPoint.y < 0f || viewPoint.y > 1f)
+            {
+                continue;
+            }
+
+            
+            if (sqr < bestSqr)
+            {
+                bestSqr = sqr;
+                best = enemy;
+            }
+        }
+        return best;
+    }
+}

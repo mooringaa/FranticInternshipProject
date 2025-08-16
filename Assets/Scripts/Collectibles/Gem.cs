@@ -2,13 +2,10 @@ using UnityEngine;
 
 public class Gem : MonoBehaviour
 {
-    public float xpValue;
+    [Header("****GemAttributes****")]
     public float gemXpValue = 5f;
-    //[SerializeField] private AudioSource gemCollectSound;
-    //[SerializeField] private AudioSource levelUpSound;
-    private PlayerLevelManager _playerLevelManager;
+
     private PlayerLevel _playerLevel;
-    private PlayerManager _playerManager;
 
     public void Awake()
     {

@@ -4,8 +4,10 @@ using UnityEngine.Serialization;
 
 public class UIManager : MonoBehaviour
 {
+    [Header("****References****")]
     public GameManager gameManager;
 
+    [Header("****UserInterface References****")]
     public GameplayUI gameplayUI;
     public MenuUI menuUI;
     public SuccessUI successUI;

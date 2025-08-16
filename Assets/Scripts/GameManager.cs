@@ -8,26 +8,24 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    [Header("****References****")]
     public LevelManager levelManager;
-    public ProjectileManager projectileManager;
-
     public InputManager inputManager;
 
+    
     public GameState CurrentGameState { private set; get; }
-
     public event Action<GameState /*Old GameState*/, GameState /*New GameState*/> GameStateChanged;
 
     private void Awake()
     {
         Instance = this;
     }
-
+    
     private void SubscribeEvents()
     {
         levelManager.LevelFailed += OnLevelFailed;
     }
-
-
+    
     private void Start()
     {
         SubscribeEvents();
@@ -46,7 +44,6 @@ public class GameManager : MonoBehaviour
     public void StartGameplay()
     {
         levelManager.StartGameplay();
-
         inputManager.StartGameplay();
 
         ChangeGameState(GameState.Gameplay);
@@ -85,7 +82,6 @@ public class GameManager : MonoBehaviour
             Debug.LogError("You are trying to set the same game state!");
             return;
         }
-
         CurrentGameState = newGameState;
 
         GameStateChanged?.Invoke(oldGameState, CurrentGameState);
