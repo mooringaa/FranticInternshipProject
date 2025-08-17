@@ -13,12 +13,12 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private Enemy enemyPrefab;
     private float enemySpawnInterval = 2f;
 
-    private float spawnRadiusMin = 10f;
-    private float spawnRadiusMax = 30f;
+    private float spawnRadiusMin = 30f;
+    private float spawnRadiusMax = 50f;
 
     private Transform _playerTransform;
 
-    private int _baseWaveEnemyCount = 5; //First Wave Enemy Count
+    private int _baseWaveEnemyCount = 300; //First Wave Enemy Count
     private int _increasePerWave = 3; //Enemy Increase Count On Each Wave Completion
     private int _currentWave;
     private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave 
