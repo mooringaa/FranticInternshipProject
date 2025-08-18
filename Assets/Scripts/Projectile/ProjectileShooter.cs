@@ -47,9 +47,10 @@ public class ProjectileShooter : MonoBehaviour {
             var target = targetingSystem ? targetingSystem.CurrentTarget : null;
             if (target != null)
             {
+                gunShot.Play();
                 Fire(target.transform.position);
             }
-            yield return new WaitForSeconds(delay);
+            yield return new WaitForSeconds(fireRate);
         }
     }
     
@@ -71,8 +72,6 @@ public class ProjectileShooter : MonoBehaviour {
         // transform.forward = Vector3.Lerp(transform.forward, direction, 1f);
 
         var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
-        
         projectile.Fire(projectileSpeed, direction);
-        gunShot.Play();
     }
 }
