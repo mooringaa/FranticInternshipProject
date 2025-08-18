@@ -122,7 +122,7 @@ MonoBehaviour:
   floatSpeed: 0.4
   startScale: {x: 0.34, y: 0.34, z: 0.34}
   endScale: {x: 0.7, y: 0.7, z: 0.7}
-  isScaling: 1
+  isScaling: 0
   useEasingForScaling: 1
   scaleLerpSpeed: 0.7
 --- !u!136 &-8449918416960672128
