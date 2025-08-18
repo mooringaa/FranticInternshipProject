@@ -69,7 +69,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d98915f25ecd74dbaba77534652d70b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 3
+  speed: 5
   Rigidbody: {fileID: 8381248818492787121}
   target: {fileID: 0}
   enemyType: 0
@@ -94,10 +94,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
-  m_Height: 2.0015488
+  m_Radius: 0.7375756
+  m_Height: 2.001549
   m_Direction: 1
-  m_Center: {x: 0, y: 0.95617294, z: 1.15}
+  m_Center: {x: -0.009288639, y: 0.95617294, z: 1.1500001}
 --- !u!54 &8381248818492787121
 Rigidbody:
   m_ObjectHideFlags: 0
