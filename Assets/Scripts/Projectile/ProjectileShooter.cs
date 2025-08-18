@@ -65,7 +65,7 @@ public class ProjectileShooter : MonoBehaviour {
 
     void Fire(Vector3 targetPosition)
     {
-        Vector3 projectileSpawnPosition = muzzle.position + Vector3.up * 1.2f;
+        Vector3 projectileSpawnPosition = muzzle.position + Vector3.up * 1f;
         Vector3 direction = (targetPosition - projectileSpawnPosition).normalized;
 
         // transform.forward = Vector3.Lerp(transform.forward, direction, 1f);

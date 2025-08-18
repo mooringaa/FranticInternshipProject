@@ -82,8 +82,7 @@ public class PlayerManager : MonoBehaviour
 
         if (input.sqrMagnitude > 0.00001f)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(input, Vector3.up);
-            playerRigidbody.MoveRotation(targetRotation); //rotation with JUST input nothing else
+            playerRigidbody.MoveRotation(Quaternion.LookRotation(input)); //rotation with JUST input nothing else
         }
     }
 
@@ -104,14 +103,9 @@ public class PlayerManager : MonoBehaviour
 
     public void RenewHealth()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            heartCount++;
-            PlayerRenewedHealth?.Invoke(heartCount);
-        }
+        
         heartCount++;
         PlayerRenewedHealth?.Invoke(heartCount);
-        //CurrentPlayerLevelChanged 
     }
 
     private void Die()

@@ -6,11 +6,13 @@ public class Level : MonoBehaviour
     [Header("****References****")]
     public EnemyManager enemyManager;
     public PlayerManager playerManager;
+    // public GemManager gemManager;
     public event Action LevelFailed;
     public void Initialize()
     {
         enemyManager.Initialize(playerManager);
         playerManager.Initialize();
+        // gemManager.Initialize(playerManager);
     }
 
     private void SubscribeEvents()
@@ -25,6 +27,8 @@ public class Level : MonoBehaviour
 
         enemyManager.StartGameplay();
         playerManager.StartGameplay();
+        // gemManager.StartGameplay();
+        
     }
 
     public void FinishGameplay()
@@ -33,6 +37,7 @@ public class Level : MonoBehaviour
 
         enemyManager.FinishGameplay();
         playerManager.FinishGameplay();
+        // gemManager.FinishGameplay();
     }
 
     public void EndTheGameplayCompletely()

@@ -56,7 +56,7 @@ public class Projectile : MonoBehaviour
             Deactive();
     }
     
-    private void OnCollisionEnter(Collision other)
+    private void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
         {
