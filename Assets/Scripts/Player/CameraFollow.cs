@@ -8,7 +8,7 @@ public class CameraFollow : MonoBehaviour
     public Transform target;
     
     [Header("****CameraAttributes****")]
-    public float smoothSpeed = 0.175f;
+    public float smoothSpeed = 5f;
     public Vector3 offset;
     
 

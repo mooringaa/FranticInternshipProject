@@ -335,7 +335,8 @@ MonoBehaviour:
   targetingSystem: {fileID: 2678777944208626800}
   muzzle: {fileID: 8912065943675826506}
   projectilePrefab: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
-  projectileSpeed: 3
+  playerManager: {fileID: 0}
+  projectileSpeed: 1
   fireRate: 1
   gunShot: {fileID: 8672087338963539140}
 --- !u!82 &8672087338963539140

@@ -51,7 +51,7 @@ public class ProjectileShooter : MonoBehaviour {
             {
                 gunShot.Play();
                 Fire(target.transform.position);
-                playerManager.playerRigidbody.MoveRotation(Quaternion.LookRotation(target.transform.rotation));
+                // TODO playerManager.playerRigidbody.MoveRotation(Quaternion.LookRotation(target.transform.rotation));
 
             }
             yield return new WaitForSeconds(fireRate);

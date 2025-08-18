@@ -111,20 +111,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 845c415f3181b4840ab566c40e714752, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isRotating: 0
+  isRotating: 1
   rotateX: 0
   rotateY: 1
   rotateZ: 0
-  rotationSpeed: 85.67
+  rotationSpeed: 60
   isFloating: 0
   useEasingForFloating: 1
   floatHeight: 0.4
   floatSpeed: 0.4
-  startScale: {x: 1, y: 1, z: 1}
-  endScale: {x: 1.2, y: 1.2, z: 1.2}
-  isScaling: 0
+  startScale: {x: 0.34, y: 0.34, z: 0.34}
+  endScale: {x: 0.7, y: 0.7, z: 0.7}
+  isScaling: 1
   useEasingForScaling: 1
-  scaleLerpSpeed: 1.11
+  scaleLerpSpeed: 0.7
 --- !u!136 &-8449918416960672128
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -144,10 +144,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.9999999
-  m_Height: 2.4652212
+  m_Radius: 1.3
+  m_Height: 2.7
   m_Direction: 1
-  m_Center: {x: 0, y: -0.37860823, z: 0}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8380860056877359246
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -160,5 +160,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b6f7f1c2d7e64b4387240d0df6438aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  xpValue: 0
-  gemXP: 5
+  gemXpValue: 5
