@@ -42,7 +42,6 @@ public class PlayerLevel : MonoBehaviour
 
     public void CollectGem()
     {
-
         _gem = FindObjectOfType<Gem>();
 
         Debug.Log("Collected gem!");
@@ -51,8 +50,6 @@ public class PlayerLevel : MonoBehaviour
         
         if (currentXP >= currentLevelUpThreshold)
         {
-            
-            
             LevelUp();
             //levelUpSound.Play();
         }
@@ -62,7 +59,6 @@ public class PlayerLevel : MonoBehaviour
 
     public void LevelUp()
     {
-
         Debug.Log("You got the level up! Fire rate upgraded.");
         projectileShooter.fireRate -= 0.1f;
         oldLevel = currentLevel;
@@ -73,7 +69,5 @@ public class PlayerLevel : MonoBehaviour
         
         currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
-        
     }
-
 }

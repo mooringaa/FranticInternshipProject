@@ -17,20 +17,23 @@ public class PlayerManager : MonoBehaviour
     [Header("****Audio****")]
     public AudioSource takeDamageSound;
     
-    
     private int maxDistance = 50; 
     private bool _isActive;
-    
+    private Animator _animator;
     
     public event Action<int> PlayerTookDamage;
     public event Action<int> PlayerRenewedHealth;
     public event Action<Enemy> CollidedWithEnemy;
     public event Action PlayerDied;
-
-
+    
+    
     private void Awake()
     {
         playerLevel = FindObjectOfType<PlayerLevel>();
+        _animator =  GetComponent<Animator>();
+        
+        NullChecking();
+        
         if (!inputManager)
         {
             inputManager = GameManager.Instance.inputManager;
@@ -72,17 +75,23 @@ public class PlayerManager : MonoBehaviour
         Move();
     }
 
+    
     private void Move()
     {
         var horizontalInput = GameManager.Instance.inputManager.GetHorizontalInput();
         var verticalInput = GameManager.Instance.inputManager.GetVerticalInput();
 
         var input = new Vector3(horizontalInput, 0, verticalInput);
+        SetPlayerWalkAnimation();
         playerRigidbody.MovePosition(transform.position + input * (movementSpeed * Time.fixedDeltaTime));
 
         if (input.sqrMagnitude > 0.00001f)
         {
             playerRigidbody.MoveRotation(Quaternion.LookRotation(input)); //rotation with JUST input nothing else
+        }
+        else
+        {
+            ResetPlayerWalkAnimation();
         }
     }
 
@@ -103,7 +112,6 @@ public class PlayerManager : MonoBehaviour
 
     public void RenewHealth()
     {
-        
         heartCount++;
         PlayerRenewedHealth?.Invoke(heartCount);
     }
@@ -130,5 +138,23 @@ public class PlayerManager : MonoBehaviour
         {
             playerLevel.CollectGem();
         }
+    }
+    
+    private void NullChecking()
+    {
+        if (_animator == null)
+        {
+            Debug.LogError("_animator is null. Assign the animation.");
+        }
+    }
+    
+    private void SetPlayerWalkAnimation()
+    {
+        _animator.SetTrigger("OnPlayerWalk");
+    }
+    
+    private void ResetPlayerWalkAnimation()
+    {
+        _animator.SetTrigger("OnPlayerStay");
     }
 }
