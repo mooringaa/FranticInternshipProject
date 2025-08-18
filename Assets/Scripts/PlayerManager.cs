@@ -134,9 +134,9 @@ public class PlayerManager : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Gem"))
+        if (other.gameObject.TryGetComponent<Gem>(out var collidedGem))
         {
-            playerLevel.CollectGem();
+            playerLevel.CollectGem(collidedGem);
         }
     }
     

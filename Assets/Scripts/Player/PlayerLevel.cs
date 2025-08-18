@@ -25,8 +25,6 @@ public class PlayerLevel : MonoBehaviour
     public event Action<int> PlayerCurrentLevelChanged;
     public event Action<float> CurrentPlayerXpChanged;
     public event Action<float> CurrentLevelUpThresholdChanged;
-    
-    private Gem _gem;
 
     
     private void Start()
@@ -40,12 +38,10 @@ public class PlayerLevel : MonoBehaviour
         currentLevelUpThreshold = baseLevelUpThreshold;
     }
 
-    public void CollectGem()
+    public void CollectGem(Gem gem)
     {
-        _gem = FindObjectOfType<Gem>();
-
         Debug.Log("Collected gem!");
-        currentXP += _gem.gemXpValue;
+        currentXP += gem.gemXpValue;
         CurrentPlayerXpChanged?.Invoke(currentXP);
         
         if (currentXP >= currentLevelUpThreshold)
@@ -54,7 +50,7 @@ public class PlayerLevel : MonoBehaviour
             //levelUpSound.Play();
         }
 
-        Destroy(_gem.gameObject);
+        Destroy(gem.gameObject);
     }
 
     public void LevelUp()
