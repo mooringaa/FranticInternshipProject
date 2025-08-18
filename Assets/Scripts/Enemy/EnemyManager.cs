@@ -5,20 +5,20 @@ using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
 {
-    [Header("****Lists****")]
-    public List<EnemySpawner> enemySpawners;
+    [Header("****Lists****")] public List<EnemySpawner> enemySpawners;
     public List<GameObject> enemies;
-    
+
     private List<Enemy> _enemies;
     private PlayerManager _playerManager;
     private int _killedEnemyCount;
-    
+
     public event Action<int> EnemyDied;
-    
+    public event Action<Gem> GemSpawned;
+
     public void Initialize(PlayerManager playerManager)
     {
         _playerManager = playerManager;
-        
+
         InitializeEnemySpawners();
     }
 
@@ -38,7 +38,7 @@ public class EnemyManager : MonoBehaviour
         {
             _enemies[i].FinishGameplay();
         }
-        
+
         DeactivateEnemySpawners();
     }
 
@@ -54,7 +54,6 @@ public class EnemyManager : MonoBehaviour
     {
         foreach (var enemySpawner in enemySpawners)
         {
-            
             enemySpawner.Initialize(_playerManager.transform);
         }
     }
@@ -70,7 +69,6 @@ public class EnemyManager : MonoBehaviour
 
     private void DeactivateEnemySpawners()
     {
-
         foreach (var enemySpawner in enemySpawners)
         {
             enemySpawner.Deactivate();
@@ -81,6 +79,7 @@ public class EnemyManager : MonoBehaviour
     private void OnEnemySpawned(Enemy spawnedEnemy)
     {
         spawnedEnemy.Died += OnEnemyDied;
+        spawnedEnemy.GemSpawned += OnEnemySpawnedGem;
         _enemies.Add(spawnedEnemy);
         if (!enemies.Contains(spawnedEnemy.gameObject))
         {
@@ -88,11 +87,12 @@ public class EnemyManager : MonoBehaviour
         }
         // Debug.Log($"Spawned Enemy Name_Count : {spawnedEnemy.name}_{_enemies.Count}");
     }
-
+    
     private void OnEnemyDied(Enemy diedEnemy)
     {
         diedEnemy.Died -= OnEnemyDied;
-        
+        diedEnemy.GemSpawned -= OnEnemySpawnedGem;
+
         _enemies.Remove(diedEnemy);
         enemies.Remove(diedEnemy.gameObject);
 
@@ -101,12 +101,14 @@ public class EnemyManager : MonoBehaviour
 
         EnemyDied?.Invoke(++_killedEnemyCount);
 
-        
+
         //diedEnemy.gameObject.SetActive(false);
-        
     }
 
-
+    private void OnEnemySpawnedGem(Gem spawnedGem)
+    {
+        GemSpawned?.Invoke(spawnedGem);
+    }
 
     public int GetKillCount()
     {
@@ -117,5 +119,4 @@ public class EnemyManager : MonoBehaviour
     {
         enemyCollidedWithPlayer.Die();
     }
-    
 }

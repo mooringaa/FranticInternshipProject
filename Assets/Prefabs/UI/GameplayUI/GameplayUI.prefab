@@ -754,7 +754,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6600521630185340060}
   - {fileID: 7966467346839582580}
   - {fileID: 4281564142797461350}
   - {fileID: 7211899263111742801}
@@ -796,7 +795,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6184883730417703806}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -848,10 +847,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12fb3a7381e954fabad03c4fd65f0e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  projectileShooter: {fileID: 0}
   baseLevelUpThreshold: 0
   currentLevelUpThreshold: 0
   currentXP: 0
   currentLevel: 0
+  oldLevel: 0
 --- !u!1 &7841031635198037003
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,55 +915,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 1
   m_ChildScaleHeight: 1
   m_ReverseArrangement: 0
---- !u!1 &8259416323288283644
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6600521630185340060}
-  - component: {fileID: 5334419265835888415}
-  m_Layer: 5
-  m_Name: _PlayerLevelManagerScript
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &6600521630185340060
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8259416323288283644}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 153.20152}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6232478836237500891}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -538.99506, y: 1261.0052}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &5334419265835888415
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8259416323288283644}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9b89108f6f4f4817a485fd3269c4f9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  TextLevelUI: {fileID: 4090809599316881284}
 --- !u!1001 &3380824276314134383
 PrefabInstance:
   m_ObjectHideFlags: 0

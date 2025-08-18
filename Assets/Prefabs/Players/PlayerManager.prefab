@@ -15,7 +15,6 @@ GameObject:
   - component: {fileID: 2232662894508334745}
   - component: {fileID: 5601741200285826176}
   - component: {fileID: 2759161342533065487}
-  - component: {fileID: 1267019624384526923}
   - component: {fileID: 1394994566770870379}
   - component: {fileID: -2272718869216519852}
   - component: {fileID: 6352283910016731576}
@@ -266,21 +265,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!111 &1267019624384526923
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5206124789583443187}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 7400000, guid: cca13fdd92381461a8b5f7a2cb665f78, type: 2}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!95 &1394994566770870379
 Animator:
   serializedVersion: 5
@@ -335,7 +319,6 @@ MonoBehaviour:
   targetingSystem: {fileID: 2678777944208626800}
   muzzle: {fileID: 8912065943675826506}
   projectilePrefab: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
-  playerManager: {fileID: 450014061721663769}
   projectileSpeed: 1
   fireRate: 1
   gunShot: {fileID: 8672087338963539140}
@@ -786,9 +769,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1997645269869836, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8202226630849081142}
-    - targetCorrespondingSourceObject: {fileID: 1997645269869836, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3124915682926976988}
   m_SourcePrefab: {fileID: 100100000, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
 --- !u!1 &8909850620726315740 stripped
 GameObject:
@@ -837,27 +817,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!95 &3124915682926976988
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8909850620726315740}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: a1b6fbf2145264a6796747a59d3fb3e9, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &8912065943675826506 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4285853798653594, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}

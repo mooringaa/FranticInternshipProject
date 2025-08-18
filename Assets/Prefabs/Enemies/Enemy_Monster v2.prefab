@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 1028497408736577203}
   - component: {fileID: 2969529523783056377}
   - component: {fileID: 8381248818492787121}
-  - component: {fileID: 136642090760500355}
   m_Layer: 8
   m_Name: Enemy_Monster v2
   m_TagString: Enemy
@@ -46,7 +45,7 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1720813005351761270}
   m_Enabled: 1
-  m_Avatar: {fileID: 9000000, guid: a59b9202cdb93394781b8e79c967d8a3, type: 3}
+  m_Avatar: {fileID: 9000000, guid: e2836bce2d2718f45b1fb2e22d842f77, type: 3}
   m_Controller: {fileID: 9100000, guid: f466c89ae206f384a8ee8b9108a67f0b, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
@@ -74,7 +73,6 @@ MonoBehaviour:
   Rigidbody: {fileID: 8381248818492787121}
   target: {fileID: 0}
   enemyType: 0
-  gemPrefab: {fileID: 8588061054967466627, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}
   enemyDeathSound: {fileID: 0}
 --- !u!136 &2969529523783056377
 CapsuleCollider:
@@ -126,21 +124,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!111 &136642090760500355
-Animation:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720813005351761270}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Animation: {fileID: 1827226128182048838, guid: e2836bce2d2718f45b1fb2e22d842f77, type: 3}
-  m_Animations: []
-  m_WrapMode: 0
-  m_PlayAutomatically: 1
-  m_AnimatePhysics: 0
-  m_CullingType: 0
 --- !u!1001 &8866387366869007920
 PrefabInstance:
   m_ObjectHideFlags: 0

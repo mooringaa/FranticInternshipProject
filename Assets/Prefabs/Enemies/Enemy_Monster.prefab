@@ -73,7 +73,7 @@ MonoBehaviour:
   Rigidbody: {fileID: 3029206345523401972}
   target: {fileID: 0}
   enemyType: 2
-  gemPrefab: {fileID: 8588061054967466627, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}
+  gemPrefab: {fileID: 8380860056877359246, guid: 8b222146fa41a324789772470d2d6e3d, type: 3}
   enemyDeathSound: {fileID: 0}
 --- !u!136 &3097725865883115966
 CapsuleCollider:

@@ -3,13 +3,14 @@ using UnityEngine;
 
 public class Level : MonoBehaviour
 {
-    [Header("****References****")]
-    public EnemyManager enemyManager;
+    [Header("****References****")] public EnemyManager enemyManager;
     public PlayerManager playerManager;
-    // public GemManager gemManager;
+    public GemFactory GemFactory;
     public event Action LevelFailed;
+
     public void Initialize()
     {
+        GemFactory.Initialize();
         enemyManager.Initialize(playerManager);
         playerManager.Initialize();
         // gemManager.Initialize(playerManager);
@@ -17,8 +18,14 @@ public class Level : MonoBehaviour
 
     private void SubscribeEvents()
     {
+        enemyManager.GemSpawned += OnGemSpawned;
         playerManager.CollidedWithEnemy += enemyManager.OnEnemyCollidedWithPlayer;
         playerManager.PlayerDied += OnPlayerDied;
+    }
+
+    private void OnGemSpawned(Gem spawnedGem)
+    {
+        spawnedGem.transform.SetParent(GemFactory.transform);
     }
 
     public void StartGameplay()
@@ -28,7 +35,6 @@ public class Level : MonoBehaviour
         enemyManager.StartGameplay();
         playerManager.StartGameplay();
         // gemManager.StartGameplay();
-        
     }
 
     public void FinishGameplay()
@@ -52,6 +58,7 @@ public class Level : MonoBehaviour
 
     private void UnsubscribeEvents()
     {
+        enemyManager.GemSpawned -= OnGemSpawned;
         playerManager.CollidedWithEnemy -= enemyManager.OnEnemyCollidedWithPlayer;
         playerManager.PlayerDied -= OnPlayerDied;
     }
