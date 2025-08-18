@@ -85,20 +85,6 @@ public class PlayerManager : MonoBehaviour
             Quaternion targetRotation = Quaternion.LookRotation(input, Vector3.up);
             playerRigidbody.MoveRotation(targetRotation); //rotation with JUST input nothing else
         }
-        // else if (projectileShooter.targetingSystem.CurrentTarget != null)
-        // {
-        //     Vector3 direction = projectileShooter.targetingSystem.CurrentTarget.transform.position - transform.position;
-        //
-        //     if (input.sqrMagnitude > 0.0001)
-        //     {
-        //         Quaternion targetRotation = Quaternion.LookRotation(direction, Vector3.up);
-        //         playerRigidbody.MoveRotation(targetRotation);
-        //     }
-        // }
-        else
-        {
-            
-        }
     }
 
     private void TakeDamage()
