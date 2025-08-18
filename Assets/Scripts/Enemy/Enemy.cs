@@ -103,17 +103,6 @@ public class Enemy : MonoBehaviour
         GemSpawned?.Invoke(gem);
     }
 
-    public void OnCollisionEnter(Collision other)
-    {
-        // if (other.gameObject.TryGetComponent<P>(out var collidedEnemy))
-        // {
-        //     Debug.Log("ProjectileCollidedWithEnemy");
-        //     Destroy(_projectile.gameObject);
-        //     ProjectileCollidedWithEnemy?.Invoke(collidedEnemy);
-        //
-        // }
-    }
-
     public enum EnemyType
     {
         Type1,
