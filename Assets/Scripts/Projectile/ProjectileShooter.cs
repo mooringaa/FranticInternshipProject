@@ -10,7 +10,8 @@ public class ProjectileShooter : MonoBehaviour {
     public TargetingSystem targetingSystem;
     public Transform muzzle;
     public Projectile projectilePrefab;
-
+    public PlayerManager playerManager;
+    
     [Header("****Shooting****")]
     public float projectileSpeed = 3;
     public float fireRate = 1f;
@@ -23,6 +24,7 @@ public class ProjectileShooter : MonoBehaviour {
     
     void Awake()
     {
+        playerManager = GetComponent<PlayerManager>();
         if (!muzzle)
         {
             muzzle = transform;
@@ -49,6 +51,8 @@ public class ProjectileShooter : MonoBehaviour {
             {
                 gunShot.Play();
                 Fire(target.transform.position);
+                playerManager.playerRigidbody.MoveRotation(Quaternion.LookRotation(target.transform.rotation));
+
             }
             yield return new WaitForSeconds(fireRate);
         }

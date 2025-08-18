@@ -150,11 +150,15 @@ public class PlayerManager : MonoBehaviour
     
     private void SetPlayerWalkAnimation()
     {
-        _animator.SetTrigger("OnPlayerWalk");
+        _animator.ResetTrigger("Stay");
+        _animator.SetTrigger("Walk");
     }
     
     private void ResetPlayerWalkAnimation()
     {
-        _animator.SetTrigger("OnPlayerStay");
+        
+        _animator.ResetTrigger("Walk");
+        _animator.SetTrigger("Stay");
+
     }
 }
