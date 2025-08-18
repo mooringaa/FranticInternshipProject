@@ -10,7 +10,6 @@ public class ProjectileShooter : MonoBehaviour {
     public TargetingSystem targetingSystem;
     public Transform muzzle;
     public Projectile projectilePrefab;
-    public PlayerManager playerManager;
     
     [Header("****Shooting****")]
     public float projectileSpeed = 3;
@@ -24,7 +23,6 @@ public class ProjectileShooter : MonoBehaviour {
     
     void Awake()
     {
-        playerManager = GetComponent<PlayerManager>();
         if (!muzzle)
         {
             muzzle = transform;

@@ -57,17 +57,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
---- !u!114 &3132413227635017055 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8035023276868780697, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
-  m_PrefabInstance: {fileID: 4970481000693483462}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &6651575421540704244 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1780494945192171570, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
@@ -151,16 +140,7 @@ PrefabInstance:
       addedObject: {fileID: 3897029999284546474}
     - targetCorrespondingSourceObject: {fileID: 1997645269869836, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 5224292091083628233}
-    - targetCorrespondingSourceObject: {fileID: 1997645269869836, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3253389518197705394}
-    - targetCorrespondingSourceObject: {fileID: 1997645269869836, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 6855374138042378510}
-    - targetCorrespondingSourceObject: {fileID: 1997645269869836, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1384802323190740078}
     - targetCorrespondingSourceObject: {fileID: 1997645269869836, guid: 3fc233a9407d11f46a1983e4692babf9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8934478793242874184}
@@ -268,38 +248,6 @@ CapsuleCollider:
   m_Height: 1.8960537
   m_Direction: 1
   m_Center: {x: 0, y: 0.9271198, z: 0}
---- !u!114 &5224292091083628233
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7022285427674745904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da8a37e4b586746308f7b0f3c0a661f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  joystick: {fileID: 0}
-  rb: {fileID: 1221187217433551226}
---- !u!114 &3253389518197705394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7022285427674745904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9af2bcda3dd34b57a4aa9c96147f2f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  projectileSpeed: 50
-  projectilePrefab: {fileID: 3132413227635017055}
-  projectilePrefabClone: {fileID: 3132413227635017055}
-  gunShot: {fileID: 8934478793242874184}
-  spawnTime: 1
-  tempCounter: 0
 --- !u!114 &6855374138042378510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -312,26 +260,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b77355ed29f014f6e850dd3118c218b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damage: 0
-  healing: 0
-  testHealAmount: 5
-  testDamageAmount: -5
---- !u!114 &1384802323190740078
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7022285427674745904}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1dd4c1e05f3324690bd84a00ff647157, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  levelUpThreshold: 100
-  currentLevelUpThreshold: 0
-  currentXP: 0
-  gemXP: 5
+  heartUIElementPrefab: {fileID: 0}
+  heartContainer: {fileID: 0}
+  heartUIElements: []
 --- !u!82 &8934478793242874184
 AudioSource:
   m_ObjectHideFlags: 0
