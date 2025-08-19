@@ -11,7 +11,13 @@ public class GameplayUI : UIPage
     public TextMeshProUGUI playerCurrentLevelTextComponent;
     public TextMeshProUGUI currentPlayerXpTextComponent;
     public TextMeshProUGUI currentLevelUpThresholdTextComponent;
+    
+    public TextMeshProUGUI playerLevelUpNoticeTextComponent;
+    private Coroutine _levelUpNoticeCoroutine;
+
+    
     public TextMeshProUGUI timerTextComponent;
+    
     
     public PlayerHealthUI playerHealthUI;
     
@@ -20,8 +26,6 @@ public class GameplayUI : UIPage
     
     private void SubscribeEvents()
     {
-        // GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel
-        
         GameManager.Instance.GameStateChanged += OnGameStateChanged;
         
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied += OnEnemyDied;
@@ -109,8 +113,32 @@ public class GameplayUI : UIPage
     {
         playerCurrentLevelTextComponent.SetText("Current Level: " + currentLevel);
         playerHealthUI.Initialize(3);
+        
+        ShowLevelUpNotice("LEVEL UP!");
+
+    }
+    
+    private void ShowLevelUpNotice(string message, float duration = 3f)
+    {
+        // If a previous coroutine is running, stop it so we don't overlap
+        if (_levelUpNoticeCoroutine != null)
+        {
+            StopCoroutine(_levelUpNoticeCoroutine);
+        }
+        _levelUpNoticeCoroutine = StartCoroutine(LevelUpNoticeRoutine(message, duration));
     }
 
+    private IEnumerator LevelUpNoticeRoutine(string message, float duration)
+    {
+        playerLevelUpNoticeTextComponent.gameObject.SetActive(true);
+        playerLevelUpNoticeTextComponent.SetText(message);
+
+        yield return new WaitForSeconds(duration);
+
+        playerLevelUpNoticeTextComponent.gameObject.SetActive(false);
+        _levelUpNoticeCoroutine = null;
+    }
+    
     private void OnCurrentPlayerXpChanged(float currentPlayerXp)
     {
         currentPlayerXpTextComponent.SetText("Current XP: "+currentPlayerXp);
