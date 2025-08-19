@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -61,8 +62,12 @@ public class Projectile : MonoBehaviour
         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
         {
             Debug.Log("ProjectileCollidedWithEnemy");
-            collidedEnemy.Die();
-            Deactive();
+            
+            collidedEnemy.transform.DOScale(0, 0.045f).OnComplete(() =>
+            {
+                collidedEnemy.Die();
+                Deactive();
+            });
         }
     }
 }

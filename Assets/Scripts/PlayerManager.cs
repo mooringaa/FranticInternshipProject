@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
@@ -136,7 +137,11 @@ public class PlayerManager : MonoBehaviour
     {
         if (other.gameObject.TryGetComponent<Gem>(out var collidedGem))
         {
-            playerLevel.CollectGem(collidedGem);
+            collidedGem.transform.DOScale(0, 0.05f).OnComplete(() =>
+            {
+                playerLevel.CollectGem(collidedGem);
+            });
+
         }
     }
     

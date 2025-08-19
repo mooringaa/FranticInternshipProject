@@ -17,6 +17,11 @@ public class GameplayUI : UIPage
     
     private float _elapsedTime;
     private bool _isTimerRunning;
+    
+    [Header("****Musics****")]
+    public AudioSource gameplayMusic1;
+    // public AudioSource gameplayMusic2;
+    // public AudioSource gameplayMusic3;
 
 
     private void SubscribeEvents()
@@ -67,6 +72,7 @@ public class GameplayUI : UIPage
         int minutes = Mathf.FloorToInt(_elapsedTime / 60f);
         int seconds = Mathf.FloorToInt(_elapsedTime % 60f);
         timerTextComponent.SetText($"{minutes:00}:{seconds:00}");
+        
     }
 
     private void OnGameStateChanged(GameState oldState, GameState newState)

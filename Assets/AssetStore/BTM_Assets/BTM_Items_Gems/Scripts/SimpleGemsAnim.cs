@@ -62,7 +62,7 @@ namespace Benjathemaker
             {
                 scaleTimer += Time.deltaTime * scaleLerpSpeed;
                 float t = Mathf.PingPong(scaleTimer, 1f); // Oscillates between 0 and 1
-
+                
                 if (useEasingForScaling)
                 {
                     t = EaseInOutQuad(t);

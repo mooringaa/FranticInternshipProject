@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+
 
 public class PlayerLevel : MonoBehaviour
 {
@@ -21,6 +23,7 @@ public class PlayerLevel : MonoBehaviour
     [SerializeField] public int currentLevel = 0;
 
     private int _oldLevel;
+    public AudioSource levelUpSound;
 
     public event Action<int> PlayerCurrentLevelChanged;
     public event Action<float> CurrentPlayerXpChanged;
@@ -39,20 +42,22 @@ public class PlayerLevel : MonoBehaviour
 
     public void CollectGem(Gem gem)
     {
-        Debug.Log("Collected gem!");
+
+        Debug.Log("Gem collected!");
         currentXP += gem.gemXpValue;
         CurrentPlayerXpChanged?.Invoke(currentXP);
-        
+
         if (currentXP >= currentLevelUpThreshold)
         {
             LevelUp();
-            //levelUpSound.Play();
+            levelUpSound.Play();
             if (currentLevel % 4 == 0)
             {
                 projectileShooter.projectileSpeed += projectileShooter.projectileSpeed % 10;
                 Debug.Log("Projectile Speed Increased by 10%: " + projectileShooter.projectileSpeed);
             }
         }
+
 
         Destroy(gem.gameObject);
     }
