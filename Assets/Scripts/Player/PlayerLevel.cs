@@ -24,6 +24,7 @@ public class PlayerLevel : MonoBehaviour
     [SerializeField] public int currentLevel = 0;
 
     private int _oldLevel;
+    public float oldLevelUpThreshold;
     public AudioSource levelUpSound;
 
     public event Action<int> PlayerCurrentLevelChanged;
@@ -69,13 +70,14 @@ public class PlayerLevel : MonoBehaviour
     {
         Debug.Log("You got the level up! Fire rate upgraded.");
         projectileShooter.fireRate -= 0.07f;
+        oldLevelUpThreshold = currentLevelUpThreshold;
         _oldLevel = currentLevel;
 
         currentLevel++;
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
         playerManager.RenewHealth();
         
-        currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.14f);
+        currentLevelUpThreshold += oldLevelUpThreshold + (currentLevelUpThreshold * 0.14f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
     }
 }

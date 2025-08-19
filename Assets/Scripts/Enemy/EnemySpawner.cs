@@ -24,7 +24,6 @@ public class EnemySpawner : MonoBehaviour
     private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave FOR EVERY TYPE OF ENEMY
     private int _oldWaveMaxEnemies = 6; //Enemy Count that is Spawned on previous wave FOR EVERY TYPE OF ENEMY
     private Coroutine _spawnCoroutine;
-    public int killedEnemyCountForSpawners;
 
     
     

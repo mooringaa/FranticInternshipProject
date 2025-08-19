@@ -4,9 +4,14 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.UI;
 
 public class GameplayUI : UIPage
 {
+    public PlayerLevel playerLevel;
+    
+    public Slider xpBar; 
+    
     public TextMeshProUGUI killCountTextComponent;
 
     public TextMeshProUGUI playerCurrentLevelTextComponent;
@@ -24,7 +29,11 @@ public class GameplayUI : UIPage
     
     private float _elapsedTime;
     private bool _isTimerRunning;
-    
+
+    private void Awake()
+    {
+        playerLevel = GetComponent<PlayerLevel>();
+    }
     private void SubscribeEvents()
     {
         GameManager.Instance.GameStateChanged += OnGameStateChanged;
@@ -48,11 +57,15 @@ public class GameplayUI : UIPage
 
         killCountTextComponent.SetText("Kills: 0");
         playerCurrentLevelTextComponent.SetText("Current Level: 1");
-        currentPlayerXpTextComponent.SetText("Current Xp: 0");
-        currentLevelUpThresholdTextComponent.SetText("NeededXP To Level-Up: 100");
+        currentPlayerXpTextComponent.SetText("Xp: 0");
+        currentLevelUpThresholdTextComponent.SetText("/ 100");
 
         var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
         playerHealthUI.Initialize(initialHp);
+        
+        xpBar.minValue = 0f;
+        xpBar.maxValue = 100f;
+        xpBar.value = 0f;
         
         _elapsedTime = 0f;
         _isTimerRunning = true;
@@ -151,11 +164,21 @@ public class GameplayUI : UIPage
     private void OnCurrentPlayerXpChanged(float currentPlayerXp)
     {
         currentPlayerXpTextComponent.SetText("Current XP: "+currentPlayerXp);
+        float progress = currentPlayerXp % GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.currentLevelUpThreshold;
+        /*xpBar.value = progress;*/
+
+        xpBar.DOValue(progress, 0.65f);
     }
 
     private void OnCurrentLevelUpThresholdChanged(float currentLevelUpThreshold)
     {
-        currentLevelUpThresholdTextComponent.SetText("NeededXP To Level-Up: "+currentLevelUpThreshold);
+        currentLevelUpThresholdTextComponent.SetText("/ "+currentLevelUpThreshold);
+        
+        var oldThreshold = xpBar.maxValue;
+        
+        xpBar.minValue = oldThreshold;      
+        xpBar.maxValue = currentLevelUpThreshold;
+        xpBar.value = xpBar.minValue;
     }
 
     private void UnsubscribeEvents()
