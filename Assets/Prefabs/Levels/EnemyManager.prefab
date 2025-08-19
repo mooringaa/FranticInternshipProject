@@ -141,14 +141,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemySpawners:
   - {fileID: 3746356069036038506}
-  - {fileID: 3746356069036038506}
-  - {fileID: 3746356069036038506}
   - {fileID: 6770093551738545341}
   - {fileID: 8103948122727143976}
-  - {fileID: 8103948122727143976}
-  myTarget: {fileID: 0}
-  maxDistance: 40
   enemies: []
+  killedEnemyCount: 0
 --- !u!1 &7022677634813743014
 GameObject:
   m_ObjectHideFlags: 0

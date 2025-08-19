@@ -13,12 +13,6 @@ public class Enemy : MonoBehaviour
 
     [SerializeField] private AudioSource enemyDeathSound;
 
-
-    private CapsuleCollider _gemCollider;
-    private float _gemColliderRadius;
-    private float _gemColliderHeight;
-
-
     private bool _isActive;
 
     public event Action<Enemy> Died;
@@ -59,8 +53,7 @@ public class Enemy : MonoBehaviour
 
     public void DropGem()
     {
-        _gemColliderRadius = 1.3f;
-        _gemColliderHeight = 2.7f;
+  
         Color gemColor = Color.yellow;
         float scale = 1f;
         float xp = 5f;
@@ -71,22 +64,18 @@ public class Enemy : MonoBehaviour
                 gemColor = Color.yellow;
                 scale = 0.34f;
                 xp = 8f;
-                _gemColliderRadius = 1.3f;
-                _gemColliderHeight = 2.7f;
                 break;
+            
             case EnemyType.Type2:
                 gemColor = Color.green;
                 scale = 0.7f;
                 xp = 20f;
-                _gemColliderRadius = (0.7f / 0.34f) * 1.3f;
-                _gemColliderHeight = (0.7f / 0.34f) * 2.7f;
                 break;
+            
             case EnemyType.Type3:
                 gemColor = Color.red;
                 scale = 1f;
                 xp = 40f;
-                _gemColliderRadius = (1f / 0.34f) * 1.3f;
-                _gemColliderHeight = (1f / 0.34f) * 2.7f;
                 break;
         }
 
