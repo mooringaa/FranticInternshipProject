@@ -18,12 +18,12 @@ public class EnemySpawner : MonoBehaviour
 
     private Transform _playerTransform;
 
-    private int _increasePerWave = 3; //Enemy Increase Count On Each Wave Completion
+    private int _increasePerWave = 1; //Enemy Increase Count On Each Wave Completion
     private int _currentWave;
     private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave 
     private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave
     private int _oldWaveMaxEnemies;
-    private IEnumerator _coroutine;
+    private Coroutine _spawnCoroutine;
 
     
     public List<GameObject> enemies;
@@ -33,7 +33,7 @@ public class EnemySpawner : MonoBehaviour
     void Start()
     {
 
-        _oldWaveMaxEnemies = 12;
+        _oldWaveMaxEnemies = 2;
         SpawnEnemy();
     }
     public void Initialize(Transform playerTransform)
@@ -47,43 +47,41 @@ public class EnemySpawner : MonoBehaviour
         _currentWave = 1;
         _enemiesSpawnedThisWave = 0;
         _currentWaveMaxEnemies = _oldWaveMaxEnemies;
+        _spawnCoroutine = StartCoroutine(SpawnEnemyLoop());
+
     }
 
     public void Deactivate()
     {
-        StopCoroutine(SpawnEnemyLoop());
+        StopCoroutine(_spawnCoroutine);
     }
 
     public IEnumerator SpawnEnemyLoop()
     {
-        if (_enemiesSpawnedThisWave <= _currentWaveMaxEnemies)
+        while (true)
         {
-            yield return new WaitForSeconds(enemySpawnInterval);
-            SpawnEnemy();
-        }
-        else if (_enemiesSpawnedThisWave>=_currentWaveMaxEnemies)
-        {
-            Debug.Log("Wave cleared. Entering to next wave...");
-            _enemiesSpawnedThisWave = 0;
-            _currentWave++;
-            _oldWaveMaxEnemies = _currentWaveMaxEnemies;
-            _currentWaveMaxEnemies = _oldWaveMaxEnemies + (_increasePerWave * (_currentWave - 1));
+            if (_enemiesSpawnedThisWave <= _currentWaveMaxEnemies)
+            {
+                yield return new WaitForSeconds(enemySpawnInterval);
+                SpawnEnemy();
+            }
+            else
+            {
+                Debug.Log("Wave cleared. Entering to next wave...");
+                _enemiesSpawnedThisWave = 0;
+                _currentWave++;
+                _oldWaveMaxEnemies = _currentWaveMaxEnemies;
+                _currentWaveMaxEnemies = _oldWaveMaxEnemies + (_increasePerWave * (_currentWave - 1));
 
         
-            yield return new WaitForSeconds(7);
-            SpawnEnemy();
-        }
-        else
-        {
-            yield return null;
-            Deactivate();
+                yield return new WaitForSeconds(7);
+                SpawnEnemy();
+            }
         }
     }
     
     public void SpawnEnemy()
     {
-        StartCoroutine(SpawnEnemyLoop());
-
         var dir2D = Random.insideUnitCircle.normalized;
         var distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
         
@@ -92,10 +90,12 @@ public class EnemySpawner : MonoBehaviour
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
         enemies.Add(newEnemy.gameObject);
+        
         Debug.Log($"Enemies spawned this wave {_enemiesSpawnedThisWave}");
         Debug.Log($"Current wave max enemies {_currentWaveMaxEnemies}");
+        
         newEnemy.Initialize(_playerTransform);
-        _enemiesSpawnedThisWave+=3;
+        _enemiesSpawnedThisWave++;
 
         EnemySpawned?.Invoke(newEnemy);
     }
