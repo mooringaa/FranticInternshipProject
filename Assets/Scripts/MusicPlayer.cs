@@ -8,7 +8,7 @@ public class MusicPlayer : MonoBehaviour
     public List<AudioClip> playlist;   // Drag & drop your songs in Inspector
     private AudioSource _audioSource;
     private int _currentTrack = 0;
-
+    
     private void Start()
     {
         _audioSource = GetComponent<AudioSource>();
@@ -29,6 +29,19 @@ public class MusicPlayer : MonoBehaviour
         if (playlist.Count == 0) return;
 
         _audioSource.clip = playlist[index];
+        if (_audioSource.clip.name.Contains("Laid"))
+        {
+            _audioSource.volume = 0.32f;
+        }
+        else if (_audioSource.clip.name.Contains("Chop"))
+        {
+            _audioSource.volume = 0.4f;
+        }
+        else if (_audioSource.clip.name.Contains("Linkin"))
+        {
+            _audioSource.volume = 1f;
+        }
+        
         _audioSource.Play();
     }
 
