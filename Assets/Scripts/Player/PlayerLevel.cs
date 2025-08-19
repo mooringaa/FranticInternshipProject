@@ -25,6 +25,7 @@ public class PlayerLevel : MonoBehaviour
 
     private int _oldLevel;
     public AudioSource levelUpSound;
+    private float _audioStartTime = 1.5f;
 
     public event Action<int> PlayerCurrentLevelChanged;
     public event Action<float> CurrentPlayerXpChanged;
@@ -51,6 +52,7 @@ public class PlayerLevel : MonoBehaviour
         if (currentXP >= currentLevelUpThreshold)
         {
             LevelUp();
+            levelUpSound.time = _audioStartTime;
             levelUpSound.Play();
             if (currentLevel % 4 == 0)
             {

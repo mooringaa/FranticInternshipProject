@@ -11,7 +11,7 @@ public class EnemyManager : MonoBehaviour
     private List<Enemy> _enemies;
     private PlayerManager _playerManager;
     public int killedEnemyCount;
-    
+    public AudioSource enemyDeathSound;
     public event Action<int> EnemyDied;
     public event Action<Gem> GemSpawned;
 
@@ -96,7 +96,7 @@ public class EnemyManager : MonoBehaviour
 
         _enemies.Remove(diedEnemy);
         enemies.Remove(diedEnemy.gameObject);
-        
+        enemyDeathSound.Play();
         Destroy(diedEnemy.gameObject);
 
         EnemyDied?.Invoke(++killedEnemyCount);

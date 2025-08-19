@@ -104,6 +104,7 @@ MonoBehaviour:
   projectileShooter: {fileID: 6352283910016731576}
   playerLevel: {fileID: -2272718869216519852}
   takeDamageSound: {fileID: 2232662894508334745}
+  musicPlayer: {fileID: 8248423273814349767, guid: e16b500f865fd42cbb50b34efdfc66f4, type: 3}
 --- !u!82 &2232662894508334745
 AudioSource:
   m_ObjectHideFlags: 0
