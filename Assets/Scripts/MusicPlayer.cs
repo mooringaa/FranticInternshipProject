@@ -1,0 +1,47 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+[RequireComponent(typeof(AudioSource))]
+public class MusicPlayer : MonoBehaviour
+{
+    [Header("Playlist Settings")]
+    public List<AudioClip> playlist;   // Drag & drop your songs in Inspector
+    private AudioSource _audioSource;
+    private int _currentTrack = 0;
+
+    private void Start()
+    {
+        _audioSource = GetComponent<AudioSource>();
+        PlayTrack(_currentTrack);
+    }
+
+    private void LateUpdate()
+    {
+        // If the song has finished, move to the next one
+        if (!_audioSource.isPlaying && _audioSource.time == 0f)
+        {
+            NextTrack();
+        }
+    }
+
+    private void PlayTrack(int index)
+    {
+        if (playlist.Count == 0) return;
+
+        _audioSource.clip = playlist[index];
+        _audioSource.Play();
+    }
+
+    public void NextTrack()
+    {
+        _currentTrack++;
+
+        // If you want looping playlist:
+        if (_currentTrack >= playlist.Count)
+            _currentTrack = 0;
+
+        PlayTrack(_currentTrack);
+    }
+    
+    
+}

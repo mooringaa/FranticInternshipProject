@@ -18,21 +18,16 @@ public class GameplayUI : UIPage
     private float _elapsedTime;
     private bool _isTimerRunning;
     
-    [Header("****Musics****")]
-    public AudioSource gameplayMusic1;
-    // public AudioSource gameplayMusic2;
-    // public AudioSource gameplayMusic3;
-
-
     private void SubscribeEvents()
     {
+        // GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel
         
         GameManager.Instance.GameStateChanged += OnGameStateChanged;
         
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied += OnEnemyDied;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerTookDamage += OnPlayerTookDamage;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerRenewedHealth += OnPlayerRenewedHealth;
-
+        
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged +=
             OnPlayerCurrentLevelChanged;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged +=

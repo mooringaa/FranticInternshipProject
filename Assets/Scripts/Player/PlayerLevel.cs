@@ -14,6 +14,7 @@ public class PlayerLevel : MonoBehaviour
     public ProjectileShooter projectileShooter;
     public static PlayerManager playerManager;
     
+    
     [Header("****PlayerLevel Attributes****")]
 
     public float baseLevelUpThreshold;
@@ -55,6 +56,8 @@ public class PlayerLevel : MonoBehaviour
             {
                 projectileShooter.projectileSpeed += projectileShooter.projectileSpeed % 10;
                 Debug.Log("Projectile Speed Increased by 10%: " + projectileShooter.projectileSpeed);
+                playerManager.musicPlayer.NextTrack();
+                
             }
         }
 

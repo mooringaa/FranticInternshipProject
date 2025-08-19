@@ -17,6 +17,7 @@ public class PlayerManager : MonoBehaviour
     
     [Header("****Audio****")]
     public AudioSource takeDamageSound;
+    public MusicPlayer musicPlayer;
     
     private int maxDistance = 50; 
     private bool _isActive;
