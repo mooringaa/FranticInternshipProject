@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -115,12 +116,10 @@ public class GameplayUI : UIPage
         playerHealthUI.Initialize(3);
         
         ShowLevelUpNotice("LEVEL UP!");
-
     }
     
-    private void ShowLevelUpNotice(string message, float duration = 3f)
+    private void ShowLevelUpNotice(string message, float duration = 2.5f)
     {
-        // If a previous coroutine is running, stop it so we don't overlap
         if (_levelUpNoticeCoroutine != null)
         {
             StopCoroutine(_levelUpNoticeCoroutine);
@@ -130,13 +129,23 @@ public class GameplayUI : UIPage
 
     private IEnumerator LevelUpNoticeRoutine(string message, float duration)
     {
-        playerLevelUpNoticeTextComponent.gameObject.SetActive(true);
+        var textObj = playerLevelUpNoticeTextComponent.gameObject;
+
+        textObj.SetActive(true);
         playerLevelUpNoticeTextComponent.SetText(message);
 
+        // Reset scale
+        textObj.transform.localScale = Vector3.zero;
+
+        // Scale up nicely
+        textObj.transform.DOScale(Vector3.one, 0.6f).SetEase(Ease.OutBack);
+
+        // Wait while visible
         yield return new WaitForSeconds(duration);
 
-        playerLevelUpNoticeTextComponent.gameObject.SetActive(false);
-        _levelUpNoticeCoroutine = null;
+        // Scale down
+        textObj.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack)
+            .OnComplete(() => textObj.SetActive(false));
     }
     
     private void OnCurrentPlayerXpChanged(float currentPlayerXp)
@@ -146,7 +155,7 @@ public class GameplayUI : UIPage
 
     private void OnCurrentLevelUpThresholdChanged(float currentLevelUpThreshold)
     {
-        currentLevelUpThresholdTextComponent.SetText("NeededXP For Level-Up: "+currentLevelUpThreshold);
+        currentLevelUpThresholdTextComponent.SetText("NeededXP To Level-Up: "+currentLevelUpThreshold);
     }
 
     private void UnsubscribeEvents()
