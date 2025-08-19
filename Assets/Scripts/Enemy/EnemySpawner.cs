@@ -18,24 +18,19 @@ public class EnemySpawner : MonoBehaviour
 
     private Transform _playerTransform;
 
-    private int _increasePerWave = 1; //Enemy Increase Count On Each Wave Completion
+    private int _increasePerWave; //Enemy Increase Count On Each Wave Completion
     private int _currentWave;
-    private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave 
-    private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave
-    private int _oldWaveMaxEnemies;
+    private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave FOR EVERY TYPE OF ENEMY
+    private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave FOR EVERY TYPE OF ENEMY
+    private int _oldWaveMaxEnemies = 6; //Enemy Count that is Spawned on previous wave FOR EVERY TYPE OF ENEMY
     private Coroutine _spawnCoroutine;
+    public int killedEnemyCountForSpawners;
 
+    
     
     public List<GameObject> enemies;
     public event Action<Enemy> EnemySpawned;
-
     
-    void Start()
-    {
-
-        _oldWaveMaxEnemies = 2;
-        SpawnEnemy();
-    }
     public void Initialize(Transform playerTransform)
     {
         _playerTransform = playerTransform;
@@ -48,7 +43,6 @@ public class EnemySpawner : MonoBehaviour
         _enemiesSpawnedThisWave = 0;
         _currentWaveMaxEnemies = _oldWaveMaxEnemies;
         _spawnCoroutine = StartCoroutine(SpawnEnemyLoop());
-
     }
 
     public void Deactivate()
@@ -60,22 +54,27 @@ public class EnemySpawner : MonoBehaviour
     {
         while (true)
         {
-            if (_enemiesSpawnedThisWave <= _currentWaveMaxEnemies)
+            Debug.Log($"ENEMY COUNT {enemies.Count*3}");
+            if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies && enemies.Count>=0)
             {
+                Debug.Log($"Spawning enemies: {_currentWaveMaxEnemies*3}");
                 yield return new WaitForSeconds(enemySpawnInterval);
                 SpawnEnemy();
+                
             }
             else
             {
-                Debug.Log("Wave cleared. Entering to next wave...");
+                Debug.Log($"WAVE CLEARED. Entering to next wave {_currentWave}.");
                 _enemiesSpawnedThisWave = 0;
                 _currentWave++;
+                _increasePerWave = _oldWaveMaxEnemies * 3/10;
                 _oldWaveMaxEnemies = _currentWaveMaxEnemies;
-                _currentWaveMaxEnemies = _oldWaveMaxEnemies + (_increasePerWave * (_currentWave - 1));
+                Debug.Log($"Old Wave Max Enemies: {_oldWaveMaxEnemies}");
 
-        
-                yield return new WaitForSeconds(7);
-                SpawnEnemy();
+                _currentWaveMaxEnemies = _oldWaveMaxEnemies + (_increasePerWave * (_currentWave - 1));
+                Debug.Log($"New Wave Max Enemies: {_currentWaveMaxEnemies}");
+                
+                yield return new WaitForSeconds(10);
             }
         }
     }
@@ -91,12 +90,11 @@ public class EnemySpawner : MonoBehaviour
         newEnemy.transform.SetParent(transform);
         enemies.Add(newEnemy.gameObject);
         
-        Debug.Log($"Enemies spawned this wave {_enemiesSpawnedThisWave}");
-        Debug.Log($"Current wave max enemies {_currentWaveMaxEnemies}");
         
-        newEnemy.Initialize(_playerTransform);
         _enemiesSpawnedThisWave++;
+        Debug.Log($"Enemies spawned this wave {_enemiesSpawnedThisWave*3}");
 
+        newEnemy.Initialize(_playerTransform);
         EnemySpawned?.Invoke(newEnemy);
     }
 

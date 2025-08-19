@@ -12,7 +12,7 @@ public class ProjectileShooter : MonoBehaviour {
     public Projectile projectilePrefab;
     
     [Header("****Shooting****")]
-    public float projectileSpeed = 3;
+    public float projectileSpeed = 40;
     public float fireRate = 1f;
     public AudioSource gunShot;
     

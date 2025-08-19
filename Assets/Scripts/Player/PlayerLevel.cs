@@ -20,7 +20,7 @@ public class PlayerLevel : MonoBehaviour
     
     [SerializeField] public int currentLevel = 0;
 
-    public int oldLevel;
+    private int _oldLevel;
 
     public event Action<int> PlayerCurrentLevelChanged;
     public event Action<float> CurrentPlayerXpChanged;
@@ -32,10 +32,9 @@ public class PlayerLevel : MonoBehaviour
         projectileShooter = GetComponent<ProjectileShooter>();
         playerManager = FindObjectOfType<PlayerManager>();
 
-        baseLevelUpThreshold = 40;
         currentLevel = 1;
         currentXP = 0;
-        currentLevelUpThreshold = baseLevelUpThreshold;
+        currentLevelUpThreshold = 100;
     }
 
     public void CollectGem(Gem gem)
@@ -48,6 +47,11 @@ public class PlayerLevel : MonoBehaviour
         {
             LevelUp();
             //levelUpSound.Play();
+            if (currentLevel % 4 == 0)
+            {
+                projectileShooter.projectileSpeed += projectileShooter.projectileSpeed % 10;
+                Debug.Log("Projectile Speed Increased by 10%: " + projectileShooter.projectileSpeed);
+            }
         }
 
         Destroy(gem.gameObject);
@@ -56,14 +60,14 @@ public class PlayerLevel : MonoBehaviour
     public void LevelUp()
     {
         Debug.Log("You got the level up! Fire rate upgraded.");
-        projectileShooter.fireRate -= 0.1f;
-        oldLevel = currentLevel;
+        projectileShooter.fireRate -= 0.07f;
+        _oldLevel = currentLevel;
 
         currentLevel++;
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
         playerManager.RenewHealth();
         
-        currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.17f);
+        currentLevelUpThreshold += currentLevelUpThreshold + (currentLevelUpThreshold * 0.14f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
     }
 }

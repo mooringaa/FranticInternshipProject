@@ -11,7 +11,7 @@ public class EnemyManager : MonoBehaviour
     private List<Enemy> _enemies;
     private PlayerManager _playerManager;
     public int killedEnemyCount;
-
+    
     public event Action<int> EnemyDied;
     public event Action<Gem> GemSpawned;
 
@@ -47,6 +47,7 @@ public class EnemyManager : MonoBehaviour
         for (int i = _enemies.Count - 1; i >= 0; i--)
         {
             Destroy(_enemies[i]);
+            
         }
     }
 
@@ -95,7 +96,6 @@ public class EnemyManager : MonoBehaviour
 
         _enemies.Remove(diedEnemy);
         enemies.Remove(diedEnemy.gameObject);
-
         
         Destroy(diedEnemy.gameObject);
 
@@ -109,6 +109,7 @@ public class EnemyManager : MonoBehaviour
 
     public int GetKillCount()
     {
+        
         return killedEnemyCount;
     }
 
