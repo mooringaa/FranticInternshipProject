@@ -21,6 +21,9 @@ public class ProjectileShooter : MonoBehaviour {
     
     private Enemy _enemy;
     
+    public GameObject projectileParticlePrefab;
+    private GameObject _activeParticleInstance;
+    
     void Awake()
     {
         if (!muzzle)
@@ -49,6 +52,7 @@ public class ProjectileShooter : MonoBehaviour {
             {
                 gunShot.Play();
                 Fire(target.transform.position);
+
                 // TODO playerManager.playerRigidbody.MoveRotation(Quaternion.LookRotation(target.transform.rotation));
 
             }
@@ -71,9 +75,26 @@ public class ProjectileShooter : MonoBehaviour {
         Vector3 projectileSpawnPosition = muzzle.position + Vector3.up * 1f;
         Vector3 direction = (targetPosition - projectileSpawnPosition).normalized;
 
-        // transform.forward = Vector3.Lerp(transform.forward, direction, 1f);
-
-        var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
+        // Spawn projectile
+        var projectile = Instantiate(projectilePrefab, transform.position, Quaternion.LookRotation(direction));
         projectile.Fire(projectileSpeed, direction);
+
+        // Spawn particle effect as child of the projectile
+         if (projectileParticlePrefab != null)
+         {
+             GameObject effect = Instantiate(projectileParticlePrefab, projectile.transform.position, Quaternion.identity, projectile.transform);
+        
+             // Optional: reset local position and rotation
+             effect.transform.localPosition = Vector3.zero;
+             effect.transform.localRotation = Quaternion.identity;
+        
+             // Optional: destroy effect after its lifetime (so it doesn't linger)
+             ParticleSystem ps = effect.GetComponent<ParticleSystem>();
+             if (ps != null)
+             {
+                 Destroy(effect, ps.main.duration + ps.main.startLifetime.constantMax);
+             }
+        }
     }
+
 }

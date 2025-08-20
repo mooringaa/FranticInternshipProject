@@ -431,6 +431,7 @@ MonoBehaviour:
   enemyManager: {fileID: 4453222118763704041}
   playerManager: {fileID: 2063187256145064901}
   GemFactory: {fileID: 7434894748670132115}
+  inputManager: {fileID: 1265167308462311432, guid: 18c411302e79b403f9a084648c662283, type: 3}
 --- !u!1 &5322868301056373968
 GameObject:
   m_ObjectHideFlags: 0
@@ -670,6 +671,7 @@ MonoBehaviour:
   projectileSpeed: 40
   fireRate: 1
   gunShot: {fileID: 316148719016170565}
+  projectileParticlePrefab: {fileID: 0}
 --- !u!4 &7003423178879761302 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8912065943675826506, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}

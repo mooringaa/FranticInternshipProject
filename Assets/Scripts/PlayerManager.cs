@@ -19,7 +19,6 @@ public class PlayerManager : MonoBehaviour
     public AudioSource takeDamageSound;
     public MusicPlayer musicPlayer;
     
-    private int maxDistance = 50; 
     private bool _isActive;
     private Animator _animator;
     
@@ -131,15 +130,13 @@ public class PlayerManager : MonoBehaviour
         if (canvasGroup != null)
         {
             canvasGroup.alpha = 1;
-            
                 canvasGroup.DOFade(1, 0.5f).OnComplete(() =>
                 {
                     canvasGroup.DOFade(0, 0.5f).SetDelay(1.5f).OnComplete(() =>
                     {
-                        canvasGroup.transform.DOScale(0.1f, 0.8f).OnComplete(() =>
+                        canvasGroup.transform.DOScale(0.1f, 0.4f).OnComplete(() =>
                         {
                             Destroy(_activeParticleInstance);
-
                         });
                     });
                 });

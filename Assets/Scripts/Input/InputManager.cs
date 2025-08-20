@@ -9,19 +9,18 @@ public class InputManager : MonoBehaviour
 
     public void Initialize()
     {
-        joystick.enabled = true;
     }
 
     public void StartGameplay()
     {
-        Initialize();
+        joystick.enabled = true;
     }
 
     public void FinishGameplay()
     {
         joystick.enabled = false;
     }
-
+    
     public void EndGameplayCompletely()
     {
         joystick.enabled = false;

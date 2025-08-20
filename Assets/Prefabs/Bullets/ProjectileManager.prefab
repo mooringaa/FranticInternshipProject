@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7276559424664496640}
-  - component: {fileID: 4853083749953679758}
   m_Layer: 0
   m_Name: ProjectileManager
   m_TagString: Untagged
@@ -33,20 +32,6 @@ Transform:
   - {fileID: 88124737293490959}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4853083749953679758
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3310853380642591865}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c00ea21b71194a448635b2828331c2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _projectiles:
-  - {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
 --- !u!1001 &1840989573350638397
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55,6 +40,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7276559424664496640}
     m_Modifications:
+    - target: {fileID: -7035529286644702101, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
+      propertyPath: projectileParticlePrefab
+      value: 
+      objectReference: {fileID: 186486204542367197}
     - target: {fileID: 1780494945192171570, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
       propertyPath: m_LocalPosition.x
       value: 52.92372
@@ -111,5 +100,10 @@ PrefabInstance:
 --- !u!4 &88124737293490959 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1780494945192171570, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
+  m_PrefabInstance: {fileID: 1840989573350638397}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &186486204542367197 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1952884883286226656, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
   m_PrefabInstance: {fileID: 1840989573350638397}
   m_PrefabAsset: {fileID: 0}

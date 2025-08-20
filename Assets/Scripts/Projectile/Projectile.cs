@@ -15,6 +15,9 @@ public class Projectile : MonoBehaviour
     private bool _isActive;
     private static int order = 0;
 
+    public GameObject projectileParticlePrefab; // Assign from ProjectileShooter
+
+    
     // public event Action<Enemy> ProjectileCollidedWithEnemy;
     public void Initialize()
     {
@@ -37,6 +40,31 @@ public class Projectile : MonoBehaviour
         
         gameObject.name = $"Projectile_{order}";
         order++;
+        PlayProjectileEffect();
+    }
+
+    private void PlayProjectileEffect()
+    {
+        if (projectileParticlePrefab == null) return;
+
+        // Instantiate particle as a child so it follows the projectile
+        GameObject effect = Instantiate(projectileParticlePrefab, transform.position, Quaternion.identity, transform);
+
+        // Reset local position and rotation
+        effect.transform.localPosition = Vector3.zero;
+        effect.transform.localRotation = Quaternion.identity;
+
+        // Destroy the particle after its duration
+        ParticleSystem ps = effect.GetComponent<ParticleSystem>();
+        if (ps != null)
+        {
+            Destroy(effect, ps.main.duration + ps.main.startLifetime.constantMax);
+        }
+        else
+        {
+            // Optional: if prefab has multiple particle systems
+            Destroy(effect, 2f); // fallback
+        }
     }
 
     public void Deactive()
@@ -63,7 +91,8 @@ public class Projectile : MonoBehaviour
         {
             Debug.Log("ProjectileCollidedWithEnemy");
             
-            collidedEnemy.transform.DOScale(0, 0.045f).OnComplete(() =>
+            
+            collidedEnemy.transform.DOScale(0, 0.06f).OnComplete(() =>
             {
                 collidedEnemy.Die();
                 Deactive();
