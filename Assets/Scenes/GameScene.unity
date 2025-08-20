@@ -123,51 +123,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &120857469 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4806973635025583769, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
-  m_PrefabInstance: {fileID: 6311716361680802194}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &120857473
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 120857469}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IgnoreReversedGraphics: 1
-  m_BlockingObjects: 0
-  m_BlockingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
---- !u!223 &120857474
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 120857469}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 0
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 25
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
-  m_TargetDisplay: 0
 --- !u!1 &127250476
 GameObject:
   m_ObjectHideFlags: 0
@@ -1379,12 +1334,6 @@ PrefabInstance:
     - {fileID: 2347458116517001357, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4806973635025583769, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 120857474}
-    - targetCorrespondingSourceObject: {fileID: 4806973635025583769, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 120857473}
     - targetCorrespondingSourceObject: {fileID: 2722840429685525221, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       insertIndex: -1
       addedObject: {fileID: 328806764}

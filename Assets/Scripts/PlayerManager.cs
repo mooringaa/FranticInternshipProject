@@ -27,8 +27,9 @@ public class PlayerManager : MonoBehaviour
     public event Action<int> PlayerRenewedHealth;
     public event Action<Enemy> CollidedWithEnemy;
     public event Action PlayerDied;
-    
-    
+
+    public GameObject levelUpParticleEffectPrefab;
+    private GameObject _activeParticleInstance;
     private void Awake()
     {
         playerLevel = FindObjectOfType<PlayerLevel>();
@@ -114,10 +115,36 @@ public class PlayerManager : MonoBehaviour
 
     public void RenewHealth()
     {
+        PlayLevelUpEffect();
+
         heartCount++;
         PlayerRenewedHealth?.Invoke(heartCount);
     }
 
+    public void PlayLevelUpEffect()
+    {
+        if (levelUpParticleEffectPrefab == null) return;
+        _activeParticleInstance = Instantiate(levelUpParticleEffectPrefab, transform.position, Quaternion.identity, transform );
+        CanvasGroup canvasGroup = _activeParticleInstance.GetComponent<CanvasGroup>();
+        _activeParticleInstance.transform.localPosition = new Vector3(0, 1f, 0);
+        _activeParticleInstance.transform.localScale = new Vector3(0.3f,0.3f , 0.3f);
+        if (canvasGroup != null)
+        {
+            canvasGroup.alpha = 1;
+            
+                canvasGroup.DOFade(1, 0.5f).OnComplete(() =>
+                {
+                    canvasGroup.DOFade(0, 0.5f).SetDelay(1.5f).OnComplete(() =>
+                    {
+                        canvasGroup.transform.DOScale(0.1f, 0.8f).OnComplete(() =>
+                        {
+                            Destroy(_activeParticleInstance);
+
+                        });
+                    });
+                });
+        }
+    }
     private void Die()
     {
 

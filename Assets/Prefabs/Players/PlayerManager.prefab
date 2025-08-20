@@ -104,6 +104,8 @@ MonoBehaviour:
   projectileShooter: {fileID: 6352283910016731576}
   playerLevel: {fileID: -2272718869216519852}
   takeDamageSound: {fileID: 2232662894508334745}
+  musicPlayer: {fileID: 0}
+  levelUpParticleEffectPrefab: {fileID: 6331275906715107345, guid: 690951f4781b19649bc5c7892414ff37, type: 3}
 --- !u!82 &2232662894508334745
 AudioSource:
   m_ObjectHideFlags: 0
@@ -303,6 +305,7 @@ MonoBehaviour:
   currentLevelUpThreshold: 0
   currentXP: 0
   currentLevel: 0
+  oldLevelUpThreshold: 0
   levelUpSound: {fileID: 6136071645581329712}
 --- !u!82 &6136071645581329712
 AudioSource:
