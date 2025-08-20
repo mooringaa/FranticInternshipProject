@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,11 +37,21 @@ public class HeartUIElement : MonoBehaviour
     private void ShowEmptyState()
     {
         heartImageComponent.sprite = emptyHeathSprite;
+
+        heartImageComponent.transform.DOShakeScale(0.3f, 1, 3).OnComplete(() =>
+        {
+
+        });
     }
 
     private void ShowFilledState()
     {
         heartImageComponent.sprite = filledHeathSprite;
+
+        heartImageComponent.transform.DOShakeScale(0.3f, 1, 3).OnComplete(() =>
+        {
+
+        });
     }
 }
 
