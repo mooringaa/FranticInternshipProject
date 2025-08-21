@@ -137,7 +137,7 @@ public class PlayerManager : MonoBehaviour
                 {
                     canvasGroup.DOFade(0, 0.5f).SetDelay(1.5f).OnComplete(() =>
                     {
-                        canvasGroup.transform.DOScale(0.1f, 0.4f).OnComplete(() =>
+                        canvasGroup.transform.DOScale(0.1f, 0.3f).OnComplete(() =>
                         {
                             Destroy(_activeParticleInstance);
                         });

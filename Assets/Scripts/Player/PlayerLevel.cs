@@ -77,7 +77,7 @@ public class PlayerLevel : MonoBehaviour
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
         playerManager.RenewHealth();
         
-        currentLevelUpThreshold += oldLevelUpThreshold + (currentLevelUpThreshold * 0.14f);
+        currentLevelUpThreshold += oldLevelUpThreshold + (currentLevelUpThreshold * 0.11f);
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
     }
 }

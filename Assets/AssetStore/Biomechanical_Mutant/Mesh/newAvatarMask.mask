@@ -22,9 +22,9 @@ AvatarMask:
   - m_Path: root/ik_foot_root/ik_foot_r
     m_Weight: 1
   - m_Path: root/ik_hand_root
-    m_Weight: 0
+    m_Weight: 1
   - m_Path: root/ik_hand_root/ik_hand_gun
-    m_Weight: 0
+    m_Weight: 1
   - m_Path: root/ik_hand_root/ik_hand_gun/ik_hand_l
     m_Weight: 1
   - m_Path: root/ik_hand_root/ik_hand_gun/ik_hand_r
