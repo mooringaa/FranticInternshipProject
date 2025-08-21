@@ -14,7 +14,6 @@ public class ProjectileShooter : MonoBehaviour {
     [Header("****Shooting****")]
     public float projectileSpeed = 40;
     public float fireRate = 1f;
-    public AudioSource gunShot;
     
     private Coroutine _loop;
     private bool _active;
@@ -53,7 +52,6 @@ public class ProjectileShooter : MonoBehaviour {
             var target = targetingSystem ? targetingSystem.CurrentTarget : null;
             if (target != null)
             {
-                gunShot.Play();
                 Fire(target.transform.position);
                 SetPlayerShootAnimation();
                 // TODO playerManager.playerRigidbody.MoveRotation(Quaternion.LookRotation(target.transform.rotation));
@@ -80,25 +78,14 @@ public class ProjectileShooter : MonoBehaviour {
 
         // Spawn projectile
         var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
-        projectile.Fire(projectileSpeed, direction);
 
-        // Spawn particle effect as child of the projectile
-         if (projectileParticlePrefab != null)
-         {
-             GameObject effect = Instantiate(projectileParticlePrefab, projectile.transform.position, Quaternion.identity, projectile.transform);
-        
-             // Optional: reset local position and rotation
-             effect.transform.localPosition = Vector3.zero;
-             effect.transform.localRotation = Quaternion.identity;
-        
-             // Optional: destroy effect after its lifetime (so it doesn't linger)
-             ParticleSystem ps = effect.GetComponent<ParticleSystem>();
-             if (ps != null)
-             {
-                 Destroy(effect, ps.main.duration + ps.main.startLifetime.constantMax);
-             }
-        }
+        // Pass particle prefab reference into the projectile
+        projectile.projectileParticlePrefab = projectileParticlePrefab;
+
+        // Fire the projectile
+        projectile.Fire(projectileSpeed, direction);
     }
+
     
     private void SetPlayerShootAnimation()
     {

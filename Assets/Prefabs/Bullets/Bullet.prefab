@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectileParticlePrefab: {fileID: 3840776613414493237, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
+  projectileParticlePrefab: {fileID: 1662336637517464660}
 --- !u!54 &-4388816550798864692
 Rigidbody:
   m_ObjectHideFlags: 0
