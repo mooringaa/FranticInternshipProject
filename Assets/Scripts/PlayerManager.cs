@@ -20,7 +20,7 @@ public class PlayerManager : MonoBehaviour
     public MusicPlayer musicPlayer;
     
     private bool _isActive;
-    private Animator _animator;
+    public Animator animator;
     
     public event Action<int> PlayerTookDamage;
     public event Action<int> PlayerRenewedHealth;
@@ -29,10 +29,12 @@ public class PlayerManager : MonoBehaviour
 
     public GameObject levelUpParticleEffectPrefab;
     private GameObject _activeParticleInstance;
+    
+    
     private void Awake()
     {
         playerLevel = FindObjectOfType<PlayerLevel>();
-        _animator =  GetComponent<Animator>();
+        animator =  GetComponent<Animator>();
         
         NullChecking();
         
@@ -84,16 +86,17 @@ public class PlayerManager : MonoBehaviour
         var verticalInput = GameManager.Instance.inputManager.GetVerticalInput();
 
         var input = new Vector3(horizontalInput, 0, verticalInput);
-        SetPlayerWalkAnimation();
         playerRigidbody.MovePosition(transform.position + input * (movementSpeed * Time.fixedDeltaTime));
 
         if (input.sqrMagnitude > 0.00001f)
         {
             playerRigidbody.MoveRotation(Quaternion.LookRotation(input)); //rotation with JUST input nothing else
+            SetPlayerWalkAnimation();
+
         }
         else
         {
-            ResetPlayerWalkAnimation();
+            SetPlayerIdleAnimation();
         }
     }
 
@@ -172,7 +175,7 @@ public class PlayerManager : MonoBehaviour
     
     private void NullChecking()
     {
-        if (_animator == null)
+        if (animator == null)
         {
             Debug.LogError("_animator is null. Assign the animation.");
         }
@@ -180,15 +183,16 @@ public class PlayerManager : MonoBehaviour
     
     private void SetPlayerWalkAnimation()
     {
-        _animator.ResetTrigger("Stay");
-        _animator.SetTrigger("Walk");
+        animator.SetTrigger("Walk");
     }
     
-    private void ResetPlayerWalkAnimation()
+    private void SetPlayerIdleAnimation()
     {
-        
-        _animator.ResetTrigger("Walk");
-        _animator.SetTrigger("Stay");
 
+        animator.SetTrigger("Idle");
+            
     }
+
+    
+
 }

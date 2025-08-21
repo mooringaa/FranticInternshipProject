@@ -621,6 +621,11 @@ AudioSource:
   m_CorrespondingSourceObject: {fileID: 2232662894508334745, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
   m_PrefabInstance: {fileID: 1918300926619814620}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &703450693121360567 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 1394994566770870379, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+  m_PrefabInstance: {fileID: 1918300926619814620}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2063187256145064901 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 450014061721663769, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
@@ -672,6 +677,7 @@ MonoBehaviour:
   fireRate: 1
   gunShot: {fileID: 316148719016170565}
   projectileParticlePrefab: {fileID: 0}
+  animator: {fileID: 703450693121360567}
 --- !u!4 &7003423178879761302 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8912065943675826506, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}

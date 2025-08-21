@@ -21,8 +21,11 @@ public class ProjectileShooter : MonoBehaviour {
     
     private Enemy _enemy;
     
+    
     public GameObject projectileParticlePrefab;
     private GameObject _activeParticleInstance;
+    
+    public Animator animator;
     
     void Awake()
     {
@@ -52,7 +55,7 @@ public class ProjectileShooter : MonoBehaviour {
             {
                 gunShot.Play();
                 Fire(target.transform.position);
-
+                SetPlayerShootAnimation();
                 // TODO playerManager.playerRigidbody.MoveRotation(Quaternion.LookRotation(target.transform.rotation));
 
             }
@@ -96,5 +99,13 @@ public class ProjectileShooter : MonoBehaviour {
              }
         }
     }
+    
+    private void SetPlayerShootAnimation()
+    {
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.animator.ResetTrigger("Idle");
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.animator.ResetTrigger("Walk");
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.animator.SetTrigger("Shoot");
+    }
+
 
 }

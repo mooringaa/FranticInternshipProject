@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: -7035529286644702101}
   - component: {fileID: 3522808298478826131}
   - component: {fileID: 3917626721922872924}
+  - component: {fileID: 7022437337227693583}
   m_Layer: 6
   m_Name: ProjectileShooter
   m_TagString: Bullet
@@ -54,6 +55,7 @@ MonoBehaviour:
   fireRate: 1
   gunShot: {fileID: 3522808298478826131}
   projectileParticlePrefab: {fileID: 1537593200154216, guid: 25093a0593dc83043a7bc17ebba0e95d, type: 3}
+  animator: {fileID: 8589538020646069336, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
 --- !u!82 &3522808298478826131
 AudioSource:
   m_ObjectHideFlags: 0
@@ -275,6 +277,27 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 0
+--- !u!95 &7022437337227693583
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3840776613414493237}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 655a837a2979acd49b85d1a0401fc0aa, type: 3}
+  m_Controller: {fileID: 9100000, guid: 6fba621dbd5a84bbb9c25a89e7b6a70a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &5997408649320086761
 PrefabInstance:
   m_ObjectHideFlags: 0
