@@ -174,7 +174,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 6311716361680802194}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 45977bbae16431c46a013576a1aea384, type: 3}
   m_Name: 
@@ -454,6 +454,17 @@ Transform:
   - {fileID: 2028858599}
   m_Father: {fileID: 127250477}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1450019531 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8409064995878714296, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+  m_PrefabInstance: {fileID: 6311716361680802194}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1616577547
 GameObject:
   m_ObjectHideFlags: 0
@@ -774,8 +785,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 461620107855452709, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 461620107855452709, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 461620107855452709, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 467626696750706318, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_Volume
@@ -1098,8 +1117,12 @@ PrefabInstance:
       value: -61.200005
       objectReference: {fileID: 0}
     - target: {fileID: 2415607737532541311, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2415607737532541311, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2722840429685525221, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_IsActive
@@ -1483,8 +1506,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6815746236712169556, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6927825570217758388, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: pauseButton
+      value: 
+      objectReference: {fileID: 1450019531}
     - target: {fileID: 6927825570217758388, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: currentPlayerXpTextComponent
       value: 
@@ -1550,8 +1577,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: -7035529286644702101, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
     - target: {fileID: 7486587081382494483, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7486587081382494483, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7486587081382494483, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7625495980780177388, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_HorizontalAlignment
@@ -1594,8 +1629,12 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7944101517361192808, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7944101517361192808, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8117040586798910402, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchorMax.y

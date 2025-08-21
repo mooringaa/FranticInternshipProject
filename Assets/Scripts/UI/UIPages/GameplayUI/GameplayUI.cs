@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
@@ -30,12 +31,17 @@ public class GameplayUI : UIPage
     private float _elapsedTime;
     private bool _isTimerRunning;
 
+    public Button pauseButton;
+    public event Action OnPauseButtonClicked;
+    
     private void Awake()
     {
         playerLevel = GetComponent<PlayerLevel>();
     }
     private void SubscribeEvents()
     {
+        pauseButton.onClick.AddListener(PauseButtonClicked);
+        
         GameManager.Instance.GameStateChanged += OnGameStateChanged;
         
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied += OnEnemyDied;
@@ -70,7 +76,11 @@ public class GameplayUI : UIPage
         _elapsedTime = 0f;
         _isTimerRunning = true;
     }
-
+    private void PauseButtonClicked()
+    {
+        OnPauseButtonClicked?.Invoke();
+    }
+    
     private void Update()
     {
         if (_isTimerRunning)
@@ -147,16 +157,12 @@ public class GameplayUI : UIPage
         textObj.SetActive(true);
         playerLevelUpNoticeTextComponent.SetText(message);
 
-        // Reset scale
         textObj.transform.localScale = Vector3.zero;
 
-        // Scale up nicely
         textObj.transform.DOScale(Vector3.one, 0.6f).SetEase(Ease.OutBack);
 
-        // Wait while visible
         yield return new WaitForSeconds(duration);
 
-        // Scale down
         textObj.transform.DOScale(Vector3.zero, 0.4f).SetEase(Ease.InBack)
             .OnComplete(() => textObj.SetActive(false));
     }
@@ -165,7 +171,6 @@ public class GameplayUI : UIPage
     {
         currentPlayerXpTextComponent.SetText("Current XP: "+currentPlayerXp);
         float progress = currentPlayerXp % GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.currentLevelUpThreshold;
-        /*xpBar.value = progress;*/
 
         xpBar.DOValue(progress, 0.65f);
     }
@@ -183,6 +188,7 @@ public class GameplayUI : UIPage
 
     private void UnsubscribeEvents()
         { 
+            
             GameManager.Instance.GameStateChanged -= OnGameStateChanged;
         
             GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied -= OnEnemyDied;

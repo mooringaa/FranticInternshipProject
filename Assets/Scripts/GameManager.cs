@@ -45,7 +45,7 @@ public class GameManager : MonoBehaviour
     {
         levelManager.StartGameplay();
         inputManager.StartGameplay();
-
+        
         ChangeGameState(GameState.Gameplay);
     }
 
@@ -93,6 +93,7 @@ public enum GameState
     None,
     Menu,
     Gameplay,
+    PauseMenu,
     Success,
     Fail
 }

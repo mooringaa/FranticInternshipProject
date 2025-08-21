@@ -9,6 +9,7 @@ public class UIManager : MonoBehaviour
 
     [Header("****UserInterface References****")]
     public GameplayUI gameplayUI;
+    public PauseMenuUI pauseMenuUI;
     public MenuUI menuUI;
     public SuccessUI successUI;
     public FailUI failUI;
@@ -21,6 +22,9 @@ public class UIManager : MonoBehaviour
     private void SubscribeEvents()
     {
         menuUI.OnPlayButtonClicked += OnPlayButtonClicked;
+        gameplayUI.OnPauseButtonClicked += OnPauseButtonClicked;
+        pauseMenuUI.OnContinueButtonClicked += OnContinueButtonClicked;
+        pauseMenuUI.OnRestartButtonClicked += OnRestartButtonClicked;
         gameManager.GameStateChanged += OnGameStateChanged;
     }
 
@@ -29,6 +33,26 @@ public class UIManager : MonoBehaviour
         gameManager.StartGameplay();
     }
 
+    private void OnPauseButtonClicked()
+    {
+        Time.timeScale = 0;
+        pauseMenuUI.Show();
+    }
+    
+    //PAUSE MENU UI
+    private void OnContinueButtonClicked()
+    {
+        Time.timeScale = 1;
+        pauseMenuUI.Hide();
+    }
+
+    private void OnRestartButtonClicked()
+    {
+        pauseMenuUI.Hide();
+        gameManager.EndGameplayCompletely();
+        Time.timeScale = 1;
+    }
+    
     private void OnGameStateChanged(GameState oldGameState, GameState newGameState)
     {
         HideAllUI();
@@ -42,6 +66,9 @@ public class UIManager : MonoBehaviour
                 break;
             case GameState.Gameplay:
                 gameplayUI.Show();
+                break;
+            case GameState.PauseMenu:
+                pauseMenuUI.Show();
                 break;
             case GameState.Success:
                 successUI.Show();
@@ -58,6 +85,7 @@ public class UIManager : MonoBehaviour
     {
         menuUI.Hide();
         gameplayUI.Hide();
+        pauseMenuUI.Hide();
         successUI.Hide();
         failUI.Hide();
     }

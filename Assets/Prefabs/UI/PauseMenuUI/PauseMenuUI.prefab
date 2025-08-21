@@ -173,7 +173,7 @@ GameObject:
   - component: {fileID: 6378333587258321211}
   - component: {fileID: 6409119149628226057}
   m_Layer: 5
-  m_Name: Game Paused Txt
+  m_Name: Game Paused Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -477,6 +477,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4494524563475610988}
+  - component: {fileID: 1368550723134996323}
+  - component: {fileID: 1141210275784640137}
   m_Layer: 5
   m_Name: PauseMenuUI
   m_TagString: Untagged
@@ -506,6 +508,36 @@ Transform:
   - {fileID: 479276551842864568}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!225 &1368550723134996323
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040580834934002229}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1141210275784640137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2040580834934002229}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a727a14660a64f52a7c4e8c53e19710, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  canvasGroup: {fileID: 1368550723134996323}
+  continueButton: {fileID: 1594258874106538008}
+  restartButton: {fileID: 5745142499188746182}
+  godModeToggle: {fileID: 4272163514740086006}
+  soundVolumeSlider: {fileID: 1551385021026500675}
+  musicVolumeSlider: {fileID: 6992893503850336734}
 --- !u!1 &2051534584096525104
 GameObject:
   m_ObjectHideFlags: 0
@@ -665,7 +697,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2099,7 +2131,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
