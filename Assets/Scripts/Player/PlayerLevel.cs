@@ -46,6 +46,7 @@ public class PlayerLevel : MonoBehaviour
     {
 
         Debug.Log("Gem collected!");
+        SoundManager.PlaySound(SoundType.PlayerCollectGem);
         currentXP += gem.gemXpValue;
         CurrentPlayerXpChanged?.Invoke(currentXP);
 
@@ -72,7 +73,9 @@ public class PlayerLevel : MonoBehaviour
         projectileShooter.fireRate -= 0.07f;
         oldLevelUpThreshold = currentLevelUpThreshold;
         _oldLevel = currentLevel;
-
+        bool success = true; 
+        SoundManager.PlaySound(SoundType.PlayerLevelUp);
+        
         currentLevel++;
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
         playerManager.RenewHealth();

@@ -40,6 +40,7 @@ public class Projectile : MonoBehaviour
         
         gameObject.name = $"Projectile_{order}";
         order++;
+        SoundManager.PlaySound(SoundType.ProjectileShoot);
         PlayProjectileEffect();
     }
 

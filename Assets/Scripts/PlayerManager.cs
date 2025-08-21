@@ -104,8 +104,8 @@ public class PlayerManager : MonoBehaviour
     {
         if (!_isActive)
             return;
-        
-        takeDamageSound.Play();
+
+        SoundManager.PlaySound(SoundType.PlayerTakeDamage);
         heartCount--;
         PlayerTookDamage?.Invoke(heartCount);
 
@@ -118,7 +118,8 @@ public class PlayerManager : MonoBehaviour
     public void RenewHealth()
     {
         PlayLevelUpEffect();
-
+        SoundManager.PlaySound(SoundType.PlayerHeal);
+        
         heartCount++;
         PlayerRenewedHealth?.Invoke(heartCount);
     }
@@ -147,7 +148,7 @@ public class PlayerManager : MonoBehaviour
     }
     private void Die()
     {
-
+        SoundManager.PlaySound(SoundType.PlayerDeath);
         PlayerDied?.Invoke();
     }
 
@@ -169,7 +170,6 @@ public class PlayerManager : MonoBehaviour
             {
                 playerLevel.CollectGem(collidedGem);
             });
-
         }
     }
     
@@ -188,11 +188,6 @@ public class PlayerManager : MonoBehaviour
     
     private void SetPlayerIdleAnimation()
     {
-
         animator.SetTrigger("Idle");
-            
     }
-
-    
-
 }

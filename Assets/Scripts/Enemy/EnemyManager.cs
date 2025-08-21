@@ -97,6 +97,8 @@ public class EnemyManager : MonoBehaviour
         _enemies.Remove(diedEnemy);
         enemies.Remove(diedEnemy.gameObject);
         
+        //SoundManager.PlaySound(SoundType.EnemyTakeDamage);
+        SoundManager.PlaySound(SoundType.EnemyDeath);
         Destroy(diedEnemy.gameObject);
 
         EnemyDied?.Invoke(++killedEnemyCount);

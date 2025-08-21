@@ -28,11 +28,13 @@ public class PauseMenuUI : UIPage
 
     private void ContinueButtonClicked()
     {
+        SoundManager.PlaySound(SoundType.ClickButton);
         OnContinueButtonClicked?.Invoke();
     }
 
     private void RestartButtonClicked()
     {
+        SoundManager.PlaySound(SoundType.ClickButton);
         OnRestartButtonClicked?.Invoke();
     }
 

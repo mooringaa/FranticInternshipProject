@@ -22,6 +22,7 @@ public class MenuUI : UIPage
 
     private void PlayButtonClicked()
     {
+        SoundManager.PlaySound(SoundType.ClickBigButton);
         OnPlayButtonClicked?.Invoke();
     }
 

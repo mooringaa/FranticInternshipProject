@@ -16,6 +16,7 @@ public class FailUI : UIPage
 
     private void HomeButtonClicked()
     {
+        SoundManager.PlaySound(SoundType.ClickBigButton);
         GameManager.Instance.EndGameplayCompletely();
     }
 

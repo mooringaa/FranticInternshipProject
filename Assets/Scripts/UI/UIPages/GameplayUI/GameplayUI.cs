@@ -78,6 +78,7 @@ public class GameplayUI : UIPage
     }
     private void PauseButtonClicked()
     {
+        SoundManager.PlaySound(SoundType.ClickButton);
         OnPauseButtonClicked?.Invoke();
     }
     
