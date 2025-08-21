@@ -4,16 +4,22 @@ using UnityEngine;
 
 public enum SoundType
 {
+    [Header("Enemy Sounds")]
     /*00*/EnemyDeath, 
     /*01*/EnemyTakeDamage,
+    [Header("Player Sounds")]
     /*02*/PlayerTakeDamage,
     /*03*/PlayerLevelUp,
     /*04*/PlayerCollectGem,
     /*05*/PlayerHeal,
     /*06*/PlayerDeath, 
     /*07*/ProjectileShoot,
+    [Header("UI Button Sounds")]
     /*08*/ClickButton,
-    /*09*/ClickBigButton
+    /*09*/ClickBigButton,
+    /*10*/ClickButton2,
+    /*11*/ClickButton3,
+    /*12*/GameOver,
 }
 [RequireComponent(typeof(AudioSource))]
 public class SoundManager : MonoBehaviour

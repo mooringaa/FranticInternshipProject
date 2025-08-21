@@ -500,16 +500,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _soundList:
-  - {fileID: 8300000, guid: ac6034ade498bb94b87620cdf6eac48b, type: 3}
+  - {fileID: 8300000, guid: 6811042fa4fb4844aa5882ace7904589, type: 3}
   - {fileID: 8300000, guid: 8ebcb6234d419344daa712ba65bb3798, type: 3}
-  - {fileID: 8300000, guid: d5799252a63954428bb39f05951b9ee0, type: 3}
-  - {fileID: 8300000, guid: 65b3207f91d67094e87be85dbe54c89d, type: 3}
+  - {fileID: 8300000, guid: 1d9cd8c6b727d4dbebafa83df3514a2c, type: 3}
+  - {fileID: 8300000, guid: 4d6d816408e48e7428e863203522508f, type: 3}
   - {fileID: 8300000, guid: 5fe4bc0609c03e24097e0cb3666a4fb5, type: 3}
   - {fileID: 8300000, guid: 26fbf6bb6963666478f6992bc53b9145, type: 3}
-  - {fileID: 8300000, guid: 1fd31868d68903d4f9e2c4a3b7ef98f3, type: 3}
-  - {fileID: 8300000, guid: 0bd05763df902854a80475577a26666a, type: 3}
-  - {fileID: 8300000, guid: 18a9ddb7bdf65284d918c199182fb045, type: 3}
-  - {fileID: 8300000, guid: 958408b32ccf3714ea02821877b0870c, type: 3}
+  - {fileID: 8300000, guid: 2bfc5ac48dbe346c79df1e48f3c27835, type: 3}
+  - {fileID: 8300000, guid: 1b145bcffd767854fb0c71c37678ebaa, type: 3}
+  - {fileID: 8300000, guid: 54d92a4271a65af49ae136e0448e1116, type: 3}
+  - {fileID: 8300000, guid: 4f6cb2ed239ca5341b8943726153f0c9, type: 3}
+  - {fileID: 8300000, guid: 9de7d988e4f1d86458b4fd01059111b7, type: 3}
+  - {fileID: 8300000, guid: deff2fb538f3b7a44aa556210c060408, type: 3}
+  - {fileID: 8300000, guid: 2b86eb851f9cd924eb16f2cf10ab6751, type: 3}
 --- !u!82 &1354549589
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1172,6 +1175,10 @@ PrefabInstance:
       propertyPath: gameManager
       value: 
       objectReference: {fileID: 824760417}
+    - target: {fileID: 1861879944497420638, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1866296502853506896, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -119.4
@@ -1559,6 +1566,10 @@ PrefabInstance:
     - target: {fileID: 5544667502399499475, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -14
+      objectReference: {fileID: 0}
+    - target: {fileID: 5745746132073050106, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
+      propertyPath: m_RaycastTarget
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5760697531777711038, guid: 38e5ecc41b8804c7bbb9c27cb74c2f86, type: 3}
       propertyPath: m_AnchorMax.x

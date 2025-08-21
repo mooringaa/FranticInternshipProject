@@ -58,6 +58,7 @@ public class Level : MonoBehaviour
 
     private void OnPlayerDied()
     {
+        SoundManager.PlaySound(SoundType.GameOver);
         LevelFailed?.Invoke();
     }
 

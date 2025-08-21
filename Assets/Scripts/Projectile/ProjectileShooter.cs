@@ -79,7 +79,7 @@ public class ProjectileShooter : MonoBehaviour {
         Vector3 direction = (targetPosition - projectileSpawnPosition).normalized;
 
         // Spawn projectile
-        var projectile = Instantiate(projectilePrefab, transform.position, Quaternion.LookRotation(direction));
+        var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
         projectile.Fire(projectileSpeed, direction);
 
         // Spawn particle effect as child of the projectile
