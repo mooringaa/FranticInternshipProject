@@ -22,6 +22,8 @@ public class GameplayUI : UIPage
     public TextMeshProUGUI playerLevelUpNoticeTextComponent;
     private Coroutine _levelUpNoticeCoroutine;
 
+    public TextMeshProUGUI gainedXpNoticeTextComponent;
+    
     
     public TextMeshProUGUI timerTextComponent;
     
@@ -174,8 +176,30 @@ public class GameplayUI : UIPage
         float progress = currentPlayerXp % GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.currentLevelUpThreshold;
 
         xpBar.DOValue(progress, 0.65f);
+        gainedXpNoticeTextComponent.SetText($"{GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.gainedXp}");
+        
+        //TODO Change text color to the color of the gem thats collected.
+        
+        ShowGainedXpNotice(GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.gainedXp);
+
     }
 
+    private void ShowGainedXpNotice(float gainedXp)
+    {
+        if (gainedXpNoticeTextComponent == null) return;
+
+        gainedXpNoticeTextComponent.gameObject.SetActive(true);
+        gainedXpNoticeTextComponent.alpha = 1f; // reset transparency
+        gainedXpNoticeTextComponent.transform.localPosition = new Vector2(400f, 10f);//Vector3.zero; // reset position
+        gainedXpNoticeTextComponent.text = $"+{gainedXp} XP";
+        gainedXpNoticeTextComponent.color = Color.green;
+        // Floating animation
+        Sequence seq = DOTween.Sequence();
+        seq.Append(gainedXpNoticeTextComponent.transform.DOLocalMoveY(40f, 1f).SetRelative(true).SetEase(Ease.OutQuad));
+        seq.Join(gainedXpNoticeTextComponent.DOFade(0f, 1f));
+        seq.OnComplete(() => gainedXpNoticeTextComponent.gameObject.SetActive(false));
+    }
+    
     private void OnCurrentLevelUpThresholdChanged(float currentLevelUpThreshold)
     {
         currentLevelUpThresholdTextComponent.SetText("/ "+currentLevelUpThreshold);

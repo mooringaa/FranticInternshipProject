@@ -20,8 +20,6 @@ public class ProjectileShooter : MonoBehaviour {
     
     private Enemy _enemy;
     
-    public Animator animator;
-    
     void Awake()
     {
         if (!muzzle)

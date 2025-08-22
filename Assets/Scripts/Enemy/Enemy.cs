@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(CapsuleCollider))]
 public class Enemy : MonoBehaviour
 {
     [Header("****Enemy Attributes****")] public float speed = 5f;
@@ -11,7 +13,6 @@ public class Enemy : MonoBehaviour
     public Transform target;
     public EnemyType enemyType;
 
-    [SerializeField] private AudioSource enemyDeathSound;
 
     private bool _isActive;
 
@@ -47,7 +48,6 @@ public class Enemy : MonoBehaviour
         // _isActive = false;
         DropGem();
 
-        // enemyDeathSound.Play();
         Died?.Invoke(this);
     }
 
@@ -77,6 +77,12 @@ public class Enemy : MonoBehaviour
                 scale = 1f;
                 xp = 40f;
                 break;
+            
+            case EnemyType.Type4:
+                gemColor = Color.blue;
+                scale = 0.5f;
+                xp = 12f;
+                break;
         }
 
 
@@ -96,7 +102,8 @@ public class Enemy : MonoBehaviour
     {
         Type1,
         Type2,
-        Type3
+        Type3,
+        Type4
     }
 
     public void FinishGameplay()

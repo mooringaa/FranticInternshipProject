@@ -11,10 +11,10 @@ public class EnemySpawner : MonoBehaviour
     public static int EnemyCount = 1;
 
     [SerializeField] private Enemy enemyPrefab;
-    private float enemySpawnInterval = 2f;
+    [SerializeField] private float enemySpawnInterval = 2f;
 
-    private float spawnRadiusMin = 30f;
-    private float spawnRadiusMax = 50f;
+    private float spawnRadiusMin = 40f;
+    private float spawnRadiusMax = 60f;
 
     private Transform _playerTransform;
 

@@ -13,13 +13,12 @@ public class PlayerLevel : MonoBehaviour
     [Header("****References****")]
     public ProjectileShooter projectileShooter;
     public static PlayerManager playerManager;
-    
-    
-    [Header("****PlayerLevel Attributes****")]
 
+    [Header("****PlayerLevel Attributes****")]
+    public float gainedXp;
     public float baseLevelUpThreshold;
     [SerializeField] public float currentLevelUpThreshold;
-    [SerializeField] public float currentXP;
+    [SerializeField] public float currentXp;
     
     [SerializeField] public int currentLevel = 0;
 
@@ -37,7 +36,7 @@ public class PlayerLevel : MonoBehaviour
         playerManager = FindObjectOfType<PlayerManager>();
 
         currentLevel = 1;
-        currentXP = 0;
+        currentXp = 0;
         currentLevelUpThreshold = 100;
     }
 
@@ -46,10 +45,13 @@ public class PlayerLevel : MonoBehaviour
 
         Debug.Log("Gem collected!");
         SoundManager.PlaySound(SoundType.PlayerCollectGem);
-        currentXP += gem.gemXpValue;
-        CurrentPlayerXpChanged?.Invoke(currentXP);
+        var oldTotalXp = currentXp;
+        currentXp += gem.gemXpValue;
+        gainedXp = currentXp - oldTotalXp;
+        
+        CurrentPlayerXpChanged?.Invoke(currentXp);
 
-        if (currentXP >= currentLevelUpThreshold)
+        if (currentXp >= currentLevelUpThreshold)
         {
             LevelUp();
             if (currentLevel % 4 == 0)
