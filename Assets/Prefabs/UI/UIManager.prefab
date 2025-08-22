@@ -144,7 +144,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 702dc7a5e5e1148749be9523685023c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameManager: {fileID: 0}
+  gameManager: {fileID: 3265031951692572145, guid: 1dfeadf8caf3e4d75951e9c1656453bb, type: 3}
   gameplayUI: {fileID: 6927825570217758388}
   pauseMenuUI: {fileID: 5553387840851829992}
   menuUI: {fileID: 2030180444356615108}

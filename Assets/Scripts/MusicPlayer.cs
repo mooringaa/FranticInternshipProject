@@ -1,11 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum MusicType{
+
+    /*00*/LinkinPark1,
+    /*01*/LambOfGod1,
+    /*02*/SoAD1,
+}
 [RequireComponent(typeof(AudioSource))]
 public class MusicPlayer : MonoBehaviour
 {
     [Header("Playlist Settings")]
-    public List<AudioClip> playlist;   // Drag & drop your songs in Inspector
+    public List<AudioClip> playlist;
     private AudioSource _audioSource;
     private int _currentTrack = 0;
     

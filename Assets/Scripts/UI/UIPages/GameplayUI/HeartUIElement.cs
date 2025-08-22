@@ -37,21 +37,11 @@ public class HeartUIElement : MonoBehaviour
     private void ShowEmptyState()
     {
         heartImageComponent.sprite = emptyHeathSprite;
-
-        heartImageComponent.transform.DOShakeScale(0.3f, 1, 3).OnComplete(() =>
-        {
-
-        });
     }
 
     private void ShowFilledState()
     {
         heartImageComponent.sprite = filledHeathSprite;
-
-        heartImageComponent.transform.DOShakeScale(0.3f, 1, 3).OnComplete(() =>
-        {
-
-        });
     }
 }
 

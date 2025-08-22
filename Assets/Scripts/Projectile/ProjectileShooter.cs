@@ -20,10 +20,6 @@ public class ProjectileShooter : MonoBehaviour {
     
     private Enemy _enemy;
     
-    
-    public GameObject projectileParticlePrefab;
-    private GameObject _activeParticleInstance;
-    
     public Animator animator;
     
     void Awake()
@@ -80,7 +76,6 @@ public class ProjectileShooter : MonoBehaviour {
         var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
 
         // Pass particle prefab reference into the projectile
-        projectile.projectileParticlePrefab = projectileParticlePrefab;
 
         // Fire the projectile
         projectile.Fire(projectileSpeed, direction);

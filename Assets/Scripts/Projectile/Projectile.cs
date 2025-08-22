@@ -38,10 +38,14 @@ public class Projectile : MonoBehaviour
         _currentLifetime = 0;
         _isActive = true;
         
+        // GameObject effect = Instantiate(projectileParticlePrefab, transform.position, Quaternion.identity, transform);
+        //
+        // effect.transform.localPosition = new Vector3(0, 0, -0.2f);
+        
         gameObject.name = $"Projectile_{order}";
         order++;
-        SoundManager.PlaySound(SoundType.ProjectileShoot);
-        PlayProjectileEffect();
+        SoundManager.PlaySound(SoundType.ProjectileShoot, 0.3f); 
+        //PlayProjectileEffect();
     }
 
     private void PlayProjectileEffect()
@@ -73,6 +77,12 @@ public class Projectile : MonoBehaviour
         _isActive = false;
         _currentLifetime = 0;
 
+        TrailRenderer trail = GetComponent<TrailRenderer>();
+        if (trail != null)
+        {
+            trail.transform.SetParent(null); // detach so it can finish
+            trail.autodestruct = true;
+        }
         Destroy(gameObject);
     }
 
@@ -93,7 +103,7 @@ public class Projectile : MonoBehaviour
             Debug.Log("ProjectileCollidedWithEnemy");
             
             
-            collidedEnemy.transform.DOScale(0, 0.06f).OnComplete(() =>
+            collidedEnemy.transform.DOScale(0, 0.075f).OnComplete(() =>
             {
                 collidedEnemy.Die();
                 Deactive();
