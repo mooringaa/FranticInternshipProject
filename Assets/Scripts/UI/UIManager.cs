@@ -63,19 +63,28 @@ public class UIManager : MonoBehaviour
                 break;
             case GameState.Menu:
                 menuUI.Show();
+                // MusicManager.PlayTrack(MusicType.SoAD1);
                 break;
+            
             case GameState.Gameplay:
                 gameplayUI.Show();
+                MusicManager.PlayTrack(MusicType.LambOfGod1);
                 break;
+            
             case GameState.PauseMenu:
                 pauseMenuUI.Show();
                 break;
+            
             case GameState.Success:
                 successUI.Show();
+                MusicManager.PlayTrack(MusicType.LinkinPark1);
                 break;
+            
             case GameState.Fail:
                 failUI.Show();
+                MusicManager.PlayTrack(MusicType.LinkinPark1);
                 break;
+            
             default:
                 throw new ArgumentOutOfRangeException(nameof(newGameState), newGameState, null);
         }

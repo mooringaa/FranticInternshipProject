@@ -25,7 +25,6 @@ public class PlayerLevel : MonoBehaviour
 
     private int _oldLevel;
     public float oldLevelUpThreshold;
-    public AudioSource levelUpSound;
 
     public event Action<int> PlayerCurrentLevelChanged;
     public event Action<float> CurrentPlayerXpChanged;
@@ -53,13 +52,10 @@ public class PlayerLevel : MonoBehaviour
         if (currentXP >= currentLevelUpThreshold)
         {
             LevelUp();
-            levelUpSound.Play();
             if (currentLevel % 4 == 0)
             {
                 projectileShooter.projectileSpeed += projectileShooter.projectileSpeed % 10;
                 Debug.Log("Projectile Speed Increased by 10%: " + projectileShooter.projectileSpeed);
-                playerManager.musicPlayer.NextTrack();
-                
             }
         }
 

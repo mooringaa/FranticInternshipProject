@@ -12,7 +12,7 @@ public class ProjectileShooter : MonoBehaviour {
     public Projectile projectilePrefab;
     
     [Header("****Shooting****")]
-    public float projectileSpeed = 40;
+    public float projectileSpeed = 50;
     public float fireRate = 1f;
     
     private Coroutine _loop;
@@ -50,8 +50,12 @@ public class ProjectileShooter : MonoBehaviour {
             {
                 Fire(target.transform.position);
                 SetPlayerShootAnimation();
-                // TODO playerManager.playerRigidbody.MoveRotation(Quaternion.LookRotation(target.transform.rotation));
 
+                // Tell upper body script where to aim
+                var upperBodyAim = GameManager.Instance.levelManager.CurrentLevel.playerManager
+                    .GetComponent<PlayerUpperBodyAim>();
+                upperBodyAim.target = target.transform;
+                
             }
             yield return new WaitForSeconds(fireRate);
         }

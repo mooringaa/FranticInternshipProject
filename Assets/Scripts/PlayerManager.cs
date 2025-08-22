@@ -15,10 +15,6 @@ public class PlayerManager : MonoBehaviour
     public ProjectileShooter projectileShooter;
     public PlayerLevel playerLevel;
     
-    [Header("****Audio****")]
-    public AudioSource takeDamageSound;
-    public MusicPlayer musicPlayer;
-    
     private bool _isActive;
     public Animator animator;
     
@@ -104,7 +100,8 @@ public class PlayerManager : MonoBehaviour
     {
         if (!_isActive)
             return;
-
+        
+        SetPlayerTakeDamageAnimation();
         SoundManager.PlaySound(SoundType.PlayerTakeDamage);
         heartCount--;
         PlayerTookDamage?.Invoke(heartCount);
@@ -145,6 +142,7 @@ public class PlayerManager : MonoBehaviour
                     });
                 });
         }
+        SetPlayerLevelUpAnimation();
     }
     private void Die()
     {
@@ -189,5 +187,15 @@ public class PlayerManager : MonoBehaviour
     private void SetPlayerIdleAnimation()
     {
         animator.SetTrigger("Idle");
+    }
+
+    private void SetPlayerTakeDamageAnimation()
+    {
+        animator.SetTrigger("TakeDamage");
+    }
+
+    private void SetPlayerLevelUpAnimation()
+    {
+        animator.SetTrigger("LevelUp");
     }
 }

@@ -105,6 +105,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d9b46f435b15430f943c3a21f054d14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  target: {fileID: 0}
+  target: {fileID: 6107032722196159768, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
   smoothSpeed: 5
   offset: {x: 0, y: 40, z: -17}

@@ -101,13 +101,20 @@ public class Projectile : MonoBehaviour
         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
         {
             Debug.Log("ProjectileCollidedWithEnemy");
-            
-            
-            collidedEnemy.transform.DOScale(0, 0.075f).OnComplete(() =>
+
+            collidedEnemy.transform.DOScale(1.05f,0.01f).OnComplete(() =>
             {
-                collidedEnemy.Die();
                 Deactive();
+                collidedEnemy.transform.DOScale(1.05f, 0.01f).OnComplete(() =>
+                {
+                    collidedEnemy.transform.DOScale(0, 0.075f).OnComplete(() =>
+                    {
+                        collidedEnemy.Die();
+                    });
+                });
             });
+
+
         }
     }
 }
