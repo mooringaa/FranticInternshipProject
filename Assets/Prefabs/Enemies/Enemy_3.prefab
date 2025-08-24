@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2089722942908573590}
   - component: {fileID: 3953973522484058734}
   m_Layer: 8
-  m_Name: Enemy_Golem
+  m_Name: Enemy_3
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

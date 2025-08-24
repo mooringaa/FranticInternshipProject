@@ -1,0 +1,31 @@
+using UnityEngine;
+
+
+[CreateAssetMenu(fileName = "EnemyData", menuName = "Enemies/EnemyData", order = 0)]
+public class EnemyData : ScriptableObject
+{
+    public EnemyType enemyType;
+    
+    [Header("General Settings")]
+    public string enemyName;
+    public float speed = 5f;
+
+    [Header("Spawn Settings")]
+    public float spawnInterval = 2f;
+    
+    [Header("Gem Drop Settings")]
+    public Color gemColor = Color.yellow;
+    public float gemScale = 1f;
+    public float xp = 5f;
+
+    [Header("Visuals & Prefab")]
+    public GameObject prefab;
+}
+
+public enum EnemyType
+{
+    Type1,
+    Type2,
+    Type3,
+    Type4
+}

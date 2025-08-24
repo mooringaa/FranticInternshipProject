@@ -13,6 +13,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private Enemy enemyPrefab;
     [SerializeField] private float enemySpawnInterval = 2f;
 
+    [SerializeField] private List<EnemyData> enemyData; 
+    
     private float spawnRadiusMin = 40f;
     private float spawnRadiusMax = 60f;
 
@@ -87,8 +89,8 @@ public class EnemySpawner : MonoBehaviour
         var newEnemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
-        enemies.Add(newEnemy.gameObject);
         
+        enemies.Add(newEnemy.gameObject);
         
         _enemiesSpawnedThisWave++;
         Debug.Log($"Enemies spawned this wave {_enemiesSpawnedThisWave*3}");
