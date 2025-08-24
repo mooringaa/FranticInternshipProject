@@ -8,6 +8,7 @@ public class FailUI : UIPage
 {
     public TextMeshProUGUI killCountTextComponent;
     public Button homeButton;
+    public TextMeshProUGUI gameOverTextComponent;
 
     private void Awake()
     {
@@ -23,7 +24,8 @@ public class FailUI : UIPage
     protected override void OnShow()
     {
         var killCount = GameManager.Instance.levelManager.CurrentLevel.enemyManager.GetKillCount();
-        killCountTextComponent.SetText(killCount.ToString());
+        killCountTextComponent.SetText($"TotalKills: {killCount}");
+        gameOverTextComponent.SetText("Game Over");
     }
 
     protected override void OnHide()
