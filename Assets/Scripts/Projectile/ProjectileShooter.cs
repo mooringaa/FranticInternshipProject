@@ -19,6 +19,8 @@ public class ProjectileShooter : MonoBehaviour {
     private bool _active;
     private Enemy _enemy;
     
+    public bool IsDead { get; private set; }
+
     void Awake()
     {
         if (!muzzle)
@@ -43,16 +45,14 @@ public class ProjectileShooter : MonoBehaviour {
         while (_active)
         {
             var target = targetingSystem ? targetingSystem.CurrentTarget : null;
-            if (target != null)
+            if (target !=null && !target.IsDead)
             {
                 Fire(target.transform.position);
                 SetPlayerShootAnimation();
 
-                // Tell upper body script where to aim
                 var upperBodyAim = GameManager.Instance.levelManager.CurrentLevel.playerManager
                     .GetComponent<PlayerUpperBodyAim>();
                 upperBodyAim.target = target.transform;
-                
             }
             yield return new WaitForSeconds(fireRate);
         }
@@ -73,12 +73,8 @@ public class ProjectileShooter : MonoBehaviour {
         Vector3 projectileSpawnPosition = muzzle.position + Vector3.up * 1f;
         Vector3 direction = (targetPosition - projectileSpawnPosition).normalized;
 
-        // Spawn projectile
         var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
-
-        // Pass particle prefab reference into the projectile
-
-        // Fire the projectile
+        projectile.projectileDamage = 45;
         projectile.Fire(projectileSpeed, direction);
     }
 

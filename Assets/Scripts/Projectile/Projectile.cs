@@ -25,7 +25,6 @@ public class Projectile : MonoBehaviour
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
-        projectileDamage = 45;
     }
     
     public void Fire(float speed, Vector3 direction)

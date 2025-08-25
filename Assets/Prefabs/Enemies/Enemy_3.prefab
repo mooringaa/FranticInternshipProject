@@ -9,9 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 621372501155215640}
+  - component: {fileID: 3987216670571945700}
   - component: {fileID: 450173917917432058}
   - component: {fileID: 6063495618018801803}
-  - component: {fileID: 3987216670571945700}
   m_Layer: 8
   m_Name: Enemy_3
   m_TagString: Enemy
@@ -35,6 +35,24 @@ Transform:
   - {fileID: 8774365529633421895}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3987216670571945700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5643301195077914491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d98915f25ecd74dbaba77534652d70b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  speed: 5
+  Rigidbody: {fileID: 450173917917432058}
+  enemyType: 2
+  enemyData: {fileID: 11400000, guid: 7a278a70e25cc44bfaf25a164f6c053a, type: 2}
+  enemyRenderer: {fileID: 5371308102244389173}
+  damageTextPrefab: {fileID: 2725542954485794415, guid: 34970aca199b14a28acce41a24ea6a18, type: 3}
 --- !u!54 &450173917917432058
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -60,7 +78,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 116
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!136 &6063495618018801803
 CapsuleCollider:
@@ -81,28 +99,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.95
-  m_Height: 3.2148817
+  m_Radius: 1.0783932
+  m_Height: 2.9203243
   m_Direction: 1
-  m_Center: {x: 0, y: 1.441595, z: 0}
---- !u!114 &3987216670571945700
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5643301195077914491}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d98915f25ecd74dbaba77534652d70b6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  speed: 5
-  Rigidbody: {fileID: 450173917917432058}
-  enemyType: 2
-  enemyData: {fileID: 11400000, guid: 7a278a70e25cc44bfaf25a164f6c053a, type: 2}
-  enemyRenderer: {fileID: 5371308102244389173}
-  damageTextPrefab: {fileID: 2725542954485794415, guid: 34970aca199b14a28acce41a24ea6a18, type: 3}
+  m_Center: {x: 0, y: 1.2943163, z: 0.12839317}
 --- !u!1001 &9101343325470203308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -113,15 +113,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 94e21a93246244bb99e993a679c09fc0, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.9
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 94e21a93246244bb99e993a679c09fc0, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.9
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 94e21a93246244bb99e993a679c09fc0, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.9
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 94e21a93246244bb99e993a679c09fc0, type: 3}
       propertyPath: m_LocalPosition.x

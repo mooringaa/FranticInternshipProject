@@ -51,9 +51,10 @@ public class TargetingSystem : MonoBehaviour
             }
 
             var enemy = gameObj.GetComponent<Enemy>();
-            if (enemy == null)
+            if (enemy == null || enemy.IsDead)
             {
                 enemyManager.enemies.RemoveAt(i);
+                continue;
             }
             
             Vector3 distanceToEnemy = enemy.transform.position - transform.position;

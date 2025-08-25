@@ -124,7 +124,7 @@ public class EnemyManager : MonoBehaviour
         
         //SoundManager.PlaySound(SoundType.EnemyTakeDamage);
         SoundManager.PlaySound(SoundType.EnemyDeath);
-        Destroy(diedEnemy.gameObject);
+        // Destroy(diedEnemy.gameObject);
 
         EnemyDied?.Invoke(++killedEnemyCount);
     }

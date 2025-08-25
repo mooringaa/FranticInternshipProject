@@ -15,8 +15,9 @@ public class Enemy : MonoBehaviour
     public EnemyType enemyType;
 
     public EnemyData enemyData;
-
     [SerializeField] private Renderer enemyRenderer;
+    private Animator _animator;
+    
     private Color originalColor;
     
     private bool _isActive;
@@ -25,6 +26,7 @@ public class Enemy : MonoBehaviour
     public event Action<Gem> GemSpawned;
     [SerializeField] private FloatingDamageText damageTextPrefab;
 
+    public bool IsDead { get; private set; }
 
     private void Awake()
     {
@@ -32,6 +34,7 @@ public class Enemy : MonoBehaviour
             enemyRenderer = GetComponentInChildren<Renderer>();
 
         originalColor = enemyRenderer.material.color;
+        _animator = GetComponentInChildren<Animator>();
     }
     
     public void Initialize(Transform playerTransform, EnemyData data)
@@ -107,14 +110,53 @@ public class Enemy : MonoBehaviour
         if (!_isActive) return;
         _isActive = false;
         
+        IsDead = true;
+        
         Rigidbody.velocity = Vector3.zero;
         Rigidbody.isKinematic = true;
         
-        DropGem();
-        Died?.Invoke(this);
+        var enemyCollider = GetComponent<Collider>();
+        if (enemyCollider) enemyCollider.enabled = false;
         
+        DropGem();
+        
+        if (_animator != null)
+        {
+            _animator.SetTrigger("Die");
+        }
+
+        StartCoroutine(HandleDeath());
         enabled = false;
     }
+    
+    private IEnumerator HandleDeath()
+    {
+        yield return new WaitForSeconds(1.19f);
+
+        if (enemyRenderer != null)
+        {
+            foreach (var mat in enemyRenderer.materials)
+            {
+                if (mat.HasProperty("_Color"))
+                {
+                    Color startColor = mat.color;
+                    Color targetColor = startColor;
+                    targetColor.a = 0f;
+
+                    mat.DOColor(targetColor, 1f).OnComplete(() => {
+                        });
+                }
+
+            }
+        }
+        Died?.Invoke(this);
+
+       
+        yield return new WaitForSeconds(1f);
+
+        Destroy(gameObject);
+    }
+    
 
     public void DropGem()
     {

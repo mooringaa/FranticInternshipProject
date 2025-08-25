@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7456196180154361106}
   - component: {fileID: 3687076948151342579}
+  - component: {fileID: 3159210208085692967}
   m_Layer: 5
   m_Name: UICamera
   m_TagString: Untagged
@@ -87,6 +88,14 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!81 &3159210208085692967
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 787429807883763267}
+  m_Enabled: 1
 --- !u!1 &5501915483800319313
 GameObject:
   m_ObjectHideFlags: 0

@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 3695083868582875737}
   - component: {fileID: 4457675292690454467}
   - component: {fileID: 1523276460032851081}
-  - component: {fileID: 4287853911883149183}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -100,11 +99,3 @@ MonoBehaviour:
   target: {fileID: 6107032722196159768, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
   smoothSpeed: 5
   offset: {x: 0, y: 40, z: -17}
---- !u!81 &4287853911883149183
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5006568602199716458}
-  m_Enabled: 1
