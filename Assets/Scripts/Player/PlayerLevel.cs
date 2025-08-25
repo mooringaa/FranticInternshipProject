@@ -29,6 +29,8 @@ public class PlayerLevel : MonoBehaviour
     public event Action<float> CurrentPlayerXpChanged;
     public event Action<float> CurrentLevelUpThresholdChanged;
 
+    public event Action<float> ProjectileSpeedChanged;
+    public event Action<float> ProjectileDamageChanged;
     
     private void Start()
     {
@@ -56,13 +58,15 @@ public class PlayerLevel : MonoBehaviour
             LevelUp();
             if (currentLevel % 4 == 0)
             {
-                projectileShooter.projectileSpeed += projectileShooter.projectileSpeed % 10;
+                projectileShooter.projectileSpeed += projectileShooter.projectileSpeed / 10;
                 Debug.Log("Projectile Speed Increased by 10%: " + projectileShooter.projectileSpeed);
+                ProjectileSpeedChanged?.Invoke(projectileShooter.projectileSpeed/10);
             }
             
             if (currentLevel % 2 == 0)
             {
                 projectileShooter.projectilePrefab.projectileDamage += 10f;
+                ProjectileDamageChanged?.Invoke(10f);
             }
         }
 

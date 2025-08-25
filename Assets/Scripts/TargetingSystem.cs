@@ -10,12 +10,9 @@ public class TargetingSystem : MonoBehaviour
     
     [Header("****Update Sequence****")]
     private float _scanInterval = 0.08f;
+    private float _scanTimer;
     
     public Enemy CurrentTarget { get; private set; }
-
-    private float _scanTimer;
-
-    
     
     void Awake()
     {

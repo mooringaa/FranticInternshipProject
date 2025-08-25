@@ -165,9 +165,11 @@ public class PlayerManager : MonoBehaviour
     {
         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
         {
-            CollidedWithEnemy?.Invoke(collidedEnemy);
-
-            TakeDamage();
+            collidedEnemy.transform.DOScale(0, 0.02f).OnComplete(() =>
+            {
+                CollidedWithEnemy?.Invoke(collidedEnemy);
+                TakeDamage();
+            });
         }
     }
 

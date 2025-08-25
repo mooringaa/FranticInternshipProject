@@ -10,30 +10,26 @@ using UnityEngine.UI;
 public class GameplayUI : UIPage
 {
     public PlayerLevel playerLevel;
-    
     public Slider xpBar; 
     
     public TextMeshProUGUI killCountTextComponent;
-
     public TextMeshProUGUI playerCurrentLevelTextComponent;
     public TextMeshProUGUI currentPlayerXpTextComponent;
     public TextMeshProUGUI currentLevelUpThresholdTextComponent;
-    
     public TextMeshProUGUI playerLevelUpNoticeTextComponent;
-    private Coroutine _levelUpNoticeCoroutine;
-
     public TextMeshProUGUI upcomingWaveNoticeTextComponent;
-    
     public TextMeshProUGUI gainedXpNoticeTextComponent;
-    
-    
     public TextMeshProUGUI timerTextComponent;
-    
+    public TextMeshProUGUI projectileSpeedGainedNoticeTextComponent;
+    public TextMeshProUGUI projectileDamageGainNoticeTextComponent;
     
     public PlayerHealthUI playerHealthUI;
     
+    
+    private Coroutine _levelUpNoticeCoroutine;
     private float _elapsedTime;
     private bool _isTimerRunning;
+
 
     public Button pauseButton;
     public event Action OnPauseButtonClicked;
@@ -61,6 +57,11 @@ public class GameplayUI : UIPage
         
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.WaveCleared += OnWaveCleared;
 
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.ProjectileDamageChanged +=
+            OnProjectileDamageChanged;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.ProjectileSpeedChanged +=
+            OnProjectileSpeedChanged;
+
 
     }
 
@@ -72,8 +73,11 @@ public class GameplayUI : UIPage
         playerCurrentLevelTextComponent.SetText("Current Level: 1");
         currentPlayerXpTextComponent.SetText("Xp: 0");
         currentLevelUpThresholdTextComponent.SetText("/ 100");
+        
         upcomingWaveNoticeTextComponent.SetText("");
-
+        projectileSpeedGainedNoticeTextComponent.SetText("");
+        projectileDamageGainNoticeTextComponent.SetText("");
+        
         var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
         playerHealthUI.Initialize(initialHp);
         
@@ -84,6 +88,7 @@ public class GameplayUI : UIPage
         _elapsedTime = 0f;
         _isTimerRunning = true;
     }
+    
     private void PauseButtonClicked()
     {
         SoundManager.PlaySound(SoundType.ClickButton);
@@ -240,6 +245,54 @@ public class GameplayUI : UIPage
         seq.OnComplete(() => textObj.SetActive(false));
     }
 
+    private void OnProjectileDamageChanged(float projectileDamage)
+    {
+        if (projectileDamageGainNoticeTextComponent == null) return;
+
+        projectileDamageGainNoticeTextComponent.gameObject.SetActive(true);
+        projectileDamageGainNoticeTextComponent.alpha = 1f; // reset transparency
+        projectileDamageGainNoticeTextComponent.transform.localPosition =  new Vector2(400f, 20f);
+        projectileDamageGainNoticeTextComponent.text = $"+{projectileDamage} Damage";
+        projectileDamageGainNoticeTextComponent.color = Color.red; // red for damage
+
+        // Add glow effect (simulate by using outline or just brighter color)
+        projectileDamageGainNoticeTextComponent.fontMaterial.SetColor("_OutlineColor", Color.black);
+        projectileDamageGainNoticeTextComponent.fontMaterial.SetFloat("_OutlineWidth", 0.3f);
+
+        Sequence seq = DOTween.Sequence();
+        seq.Append(projectileDamageGainNoticeTextComponent.transform.DOLocalMoveY(40f, 2f).SetRelative(true).SetEase(Ease.OutQuad));
+        seq.Join(projectileDamageGainNoticeTextComponent.DOFade(0f, 2f));
+        seq.OnComplete(() =>
+        {
+            projectileDamageGainNoticeTextComponent.gameObject.SetActive(false);
+            // reset outline after hiding
+            projectileDamageGainNoticeTextComponent.fontMaterial.SetFloat("_OutlineWidth", 0f);
+        });
+    }
+
+    private void OnProjectileSpeedChanged(float projectileSpeed)
+    {
+        if (projectileSpeedGainedNoticeTextComponent == null) return;
+
+        projectileSpeedGainedNoticeTextComponent.gameObject.SetActive(true);
+        projectileSpeedGainedNoticeTextComponent.alpha = 1f; // reset transparency
+        projectileSpeedGainedNoticeTextComponent.transform.localPosition =  new Vector2(400f, -20f);
+        projectileSpeedGainedNoticeTextComponent.text = $"+{projectileSpeed} Speed";
+        projectileSpeedGainedNoticeTextComponent.color = Color.cyan; // cyan for speed
+
+        // Glow effect
+        projectileSpeedGainedNoticeTextComponent.fontMaterial.SetColor("_OutlineColor", Color.black);
+        projectileSpeedGainedNoticeTextComponent.fontMaterial.SetFloat("_OutlineWidth", 0.3f);
+
+        Sequence seq = DOTween.Sequence();
+        seq.Append(projectileSpeedGainedNoticeTextComponent.transform.DOLocalMoveY(40f, 2f).SetRelative(true).SetEase(Ease.OutQuad));
+        seq.Join(projectileSpeedGainedNoticeTextComponent.DOFade(0f, 2f));
+        seq.OnComplete(() =>
+        {
+            projectileSpeedGainedNoticeTextComponent.gameObject.SetActive(false);
+            projectileSpeedGainedNoticeTextComponent.fontMaterial.SetFloat("_OutlineWidth", 0f);
+        });
+    }
     private void UnsubscribeEvents()
         { 
             
@@ -256,5 +309,9 @@ public class GameplayUI : UIPage
             
             GameManager.Instance.levelManager.CurrentLevel.enemyManager.WaveCleared -= OnWaveCleared;
 
+            GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.ProjectileDamageChanged -=
+                OnProjectileDamageChanged;
+            GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.ProjectileSpeedChanged -=
+                OnProjectileSpeedChanged;
     }
 }

@@ -11,10 +11,8 @@ public class EnemySpawner : MonoBehaviour
     public static int EnemyCount = 1;
     
 
-    [SerializeField] private EnemyData enemyData; 
-    
-    private float spawnRadiusMin = 40f;
-    private float spawnRadiusMax = 60f;
+    [SerializeField] private EnemyData enemyData;
+    private EnemyData _runTimeEnemyData;
 
     private Transform _playerTransform;
 
@@ -35,6 +33,7 @@ public class EnemySpawner : MonoBehaviour
     public void Initialize(Transform playerTransform)
     {
         _playerTransform = playerTransform;
+        _runTimeEnemyData = enemyData;
     }
 
 
@@ -59,7 +58,7 @@ public class EnemySpawner : MonoBehaviour
             if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies && enemies.Count>=0)
             {
                 Debug.Log($"Spawning enemies: {_currentWaveMaxEnemies*3}");
-                yield return new WaitForSeconds(enemyData.spawnInterval);
+                yield return new WaitForSeconds(_runTimeEnemyData.spawnInterval);
                 SpawnEnemy();
                 
             }
@@ -67,7 +66,7 @@ public class EnemySpawner : MonoBehaviour
             {
                 Debug.Log($"WAVE CLEARED. Entering to next wave {_currentWave}.");
                 WaveCleared?.Invoke(_currentWave);
-                enemyData.spawnInterval -= enemyData.spawnInterval / 10;
+                _runTimeEnemyData.spawnInterval -= _runTimeEnemyData.spawnInterval / 10;
                 _enemiesSpawnedThisWave = 0;
                 _currentWave++;
                 _increasePerWave = _oldWaveMaxEnemies * 3/10;
@@ -84,16 +83,16 @@ public class EnemySpawner : MonoBehaviour
     public void SpawnEnemy()
     {
         var dir2D = Random.insideUnitCircle.normalized;
-        var distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
+        var distance = Random.Range(_runTimeEnemyData.spawnRadiusMin, _runTimeEnemyData.spawnRadiusMax);
         
         Vector3 spawnPosition = _playerTransform.position + new Vector3(dir2D.x, 0f, dir2D.y) * distance;
-        var newEnemyGameObject = Instantiate(enemyData.prefab, spawnPosition, Quaternion.identity);
+        var newEnemyGameObject = Instantiate(_runTimeEnemyData.prefab, spawnPosition, Quaternion.identity);
         var newEnemy = newEnemyGameObject.GetComponent<Enemy>();
         
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
         
-        newEnemy.Initialize(_playerTransform, enemyData);
+        newEnemy.Initialize(_playerTransform, _runTimeEnemyData);
         
         enemies.Add(newEnemy.gameObject);
         _enemiesSpawnedThisWave++;

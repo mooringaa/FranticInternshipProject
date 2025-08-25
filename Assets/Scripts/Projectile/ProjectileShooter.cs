@@ -17,7 +17,6 @@ public class ProjectileShooter : MonoBehaviour {
     
     private Coroutine _loop;
     private bool _active;
-    
     private Enemy _enemy;
     
     void Awake()

@@ -12,6 +12,8 @@ public class EnemyData : ScriptableObject
 
     [Header("Spawn Settings")]
     public float spawnInterval = 2f;
+    public float spawnRadiusMin = 40f;
+    public float spawnRadiusMax = 60f;
     
     [Header("Gem Drop Settings")]
     public Color gemColor = Color.yellow;

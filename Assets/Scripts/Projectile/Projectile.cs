@@ -8,14 +8,13 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
+    public float projectileDamage;
+    
     private Rigidbody _rb;
-
     private float _currentLifetime;
     private float _totalLifetime = 0.81f;
     private bool _isActive;
     private static int order = 0;
-    public float projectileDamage;
-    public GameObject projectileParticlePrefab;
     
     public void Initialize()
     {
