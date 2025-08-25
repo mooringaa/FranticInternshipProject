@@ -18,6 +18,8 @@ public class EnemyManager : MonoBehaviour
     public event Action<Gem> GemSpawned;
 
     public event Action<int> WaveCleared;
+    private int _wavesCleared = 0;
+    public int WavesCleared => _wavesCleared;
 
     public void Initialize(PlayerManager playerManager)
     {
@@ -105,8 +107,10 @@ public class EnemyManager : MonoBehaviour
         if (_activeSpawnersFinished >= enemySpawners.Count)
         {
             _activeSpawnersFinished = 0;
+            _wavesCleared = waveNumber;
             WaveCleared?.Invoke(waveNumber);
-        }    }
+        }    
+    }
     
     private void OnEnemyDied(Enemy diedEnemy)
     {

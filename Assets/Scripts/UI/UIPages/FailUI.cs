@@ -9,7 +9,8 @@ public class FailUI : UIPage
     public TextMeshProUGUI killCountTextComponent;
     public Button homeButton;
     public TextMeshProUGUI gameOverTextComponent;
-
+    public TextMeshProUGUI clearedWaveCountTextComponent;
+    
     private void Awake()
     {
         homeButton.onClick.AddListener(HomeButtonClicked);
@@ -23,9 +24,13 @@ public class FailUI : UIPage
 
     protected override void OnShow()
     {
+        var enemyManager = GameManager.Instance.levelManager.CurrentLevel.enemyManager;
+        var clearedWaves = enemyManager.WavesCleared;
+
         var killCount = GameManager.Instance.levelManager.CurrentLevel.enemyManager.GetKillCount();
         killCountTextComponent.SetText($"TotalKills: {killCount}");
         gameOverTextComponent.SetText("Game Over");
+        clearedWaveCountTextComponent.SetText($"Waves Cleared:{clearedWaves}/10");
     }
 
     protected override void OnHide()
