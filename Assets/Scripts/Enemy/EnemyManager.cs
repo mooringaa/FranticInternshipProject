@@ -12,8 +12,12 @@ public class EnemyManager : MonoBehaviour
     private PlayerManager _playerManager;
     public int killedEnemyCount;
     
+    private int _activeSpawnersFinished = 0;
+
     public event Action<int> EnemyDied;
     public event Action<Gem> GemSpawned;
+
+    public event Action<int> WaveCleared;
 
     public void Initialize(PlayerManager playerManager)
     {
@@ -65,6 +69,9 @@ public class EnemyManager : MonoBehaviour
         {
             enemySpawner.Activate();
             enemySpawner.EnemySpawned += OnEnemySpawned;
+            
+            enemySpawner.WaveCleared += OnWaveCleared;
+
         }
     }
 
@@ -74,6 +81,8 @@ public class EnemyManager : MonoBehaviour
         {
             enemySpawner.Deactivate();
             enemySpawner.EnemySpawned -= OnEnemySpawned;
+            enemySpawner.WaveCleared -= OnWaveCleared;
+
         }
     }
 
@@ -88,6 +97,16 @@ public class EnemyManager : MonoBehaviour
         }
         // Debug.Log($"Spawned Enemy Name_Count : {spawnedEnemy.name}_{_enemies.Count}");
     }
+    
+    private void OnWaveCleared(int waveNumber)
+    {
+        _activeSpawnersFinished++;
+
+        if (_activeSpawnersFinished >= enemySpawners.Count)
+        {
+            _activeSpawnersFinished = 0;
+            WaveCleared?.Invoke(waveNumber);
+        }    }
     
     private void OnEnemyDied(Enemy diedEnemy)
     {

@@ -27,7 +27,7 @@ public class EnemySpawner : MonoBehaviour
     private int _oldWaveMaxEnemies = 6; //Enemy Count that is Spawned on previous wave FOR EVERY TYPE OF ENEMY
     private Coroutine _spawnCoroutine;
 
-    
+    public event Action<int> WaveCleared;
     
     public List<GameObject> enemies;
     public event Action<Enemy> EnemySpawned;
@@ -66,12 +66,13 @@ public class EnemySpawner : MonoBehaviour
             else
             {
                 Debug.Log($"WAVE CLEARED. Entering to next wave {_currentWave}.");
+                WaveCleared?.Invoke(_currentWave);
+
                 _enemiesSpawnedThisWave = 0;
                 _currentWave++;
                 _increasePerWave = _oldWaveMaxEnemies * 3/10;
                 _oldWaveMaxEnemies = _currentWaveMaxEnemies;
                 Debug.Log($"Old Wave Max Enemies: {_oldWaveMaxEnemies}");
-
                 _currentWaveMaxEnemies = _oldWaveMaxEnemies + (_increasePerWave * (_currentWave - 1));
                 Debug.Log($"New Wave Max Enemies: {_currentWaveMaxEnemies}");
                 

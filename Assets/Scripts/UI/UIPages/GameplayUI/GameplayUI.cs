@@ -22,6 +22,8 @@ public class GameplayUI : UIPage
     public TextMeshProUGUI playerLevelUpNoticeTextComponent;
     private Coroutine _levelUpNoticeCoroutine;
 
+    public TextMeshProUGUI upcomingWaveNoticeTextComponent;
+    
     public TextMeshProUGUI gainedXpNoticeTextComponent;
     
     
@@ -56,6 +58,9 @@ public class GameplayUI : UIPage
             OnCurrentPlayerXpChanged;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentLevelUpThresholdChanged +=
             OnCurrentLevelUpThresholdChanged;
+        
+        GameManager.Instance.levelManager.CurrentLevel.enemyManager.WaveCleared += OnWaveCleared;
+
 
     }
 
@@ -67,6 +72,7 @@ public class GameplayUI : UIPage
         playerCurrentLevelTextComponent.SetText("Current Level: 1");
         currentPlayerXpTextComponent.SetText("Xp: 0");
         currentLevelUpThresholdTextComponent.SetText("/ 100");
+        upcomingWaveNoticeTextComponent.SetText("");
 
         var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
         playerHealthUI.Initialize(initialHp);
@@ -98,7 +104,6 @@ public class GameplayUI : UIPage
         int minutes = Mathf.FloorToInt(_elapsedTime / 60f);
         int seconds = Mathf.FloorToInt(_elapsedTime % 60f);
         timerTextComponent.SetText($"{minutes:00}:{seconds:00}");
-        
     }
 
     private void OnGameStateChanged(GameState oldState, GameState newState)
@@ -136,7 +141,7 @@ public class GameplayUI : UIPage
         killCountTextComponent.SetText("Kills: "+killCount);
     }
 
-    public void OnPlayerCurrentLevelChanged(int currentLevel)
+    private void OnPlayerCurrentLevelChanged(int currentLevel)
     {
         playerCurrentLevelTextComponent.SetText("Current Level: " + currentLevel);
         playerHealthUI.Initialize(3);
@@ -210,6 +215,30 @@ public class GameplayUI : UIPage
         xpBar.maxValue = currentLevelUpThreshold;
         xpBar.value = xpBar.minValue;
     }
+    
+    private void OnWaveCleared(int waveNumber)
+    {
+        ShowUpcomingWaveNotice($"Wave {waveNumber} Cleared!\nNext Wave Incoming...");
+    }
+    
+    private void ShowUpcomingWaveNotice(string message, float duration = 3f)
+    {
+        if (upcomingWaveNoticeTextComponent == null) return;
+
+        var textObj = upcomingWaveNoticeTextComponent.gameObject;
+
+        textObj.SetActive(true);
+        upcomingWaveNoticeTextComponent.SetText(message);
+
+        textObj.transform.localScale = Vector3.zero;
+        upcomingWaveNoticeTextComponent.alpha = 1f;
+
+        Sequence seq = DOTween.Sequence();
+        seq.Append(textObj.transform.DOScale(Vector3.one, 0.6f).SetEase(Ease.OutBack));
+        seq.AppendInterval(duration);
+        seq.Append(upcomingWaveNoticeTextComponent.DOFade(0f, 0.8f));
+        seq.OnComplete(() => textObj.SetActive(false));
+    }
 
     private void UnsubscribeEvents()
         { 
@@ -224,5 +253,8 @@ public class GameplayUI : UIPage
             OnCurrentPlayerXpChanged;
             GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentLevelUpThresholdChanged -=
             OnCurrentLevelUpThresholdChanged;
+            
+            GameManager.Instance.levelManager.CurrentLevel.enemyManager.WaveCleared -= OnWaveCleared;
+
     }
 }
