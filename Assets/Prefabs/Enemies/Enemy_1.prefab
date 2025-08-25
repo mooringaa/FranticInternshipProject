@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 1028497408736577203}
   - component: {fileID: 2969529523783056377}
   - component: {fileID: 8381248818492787121}
-  - component: {fileID: 7013539645420319380}
   m_Layer: 8
   m_Name: Enemy_1
   m_TagString: Enemy
@@ -74,8 +73,8 @@ MonoBehaviour:
   Rigidbody: {fileID: 8381248818492787121}
   enemyType: 0
   enemyData: {fileID: 11400000, guid: d95b4269d358745a6a772caf59fb8562, type: 2}
-  enemyRenderer: {fileID: 3408457489499582700}
-  damageTextPrefab: {fileID: 0}
+  enemyRenderer: {fileID: 8070255387709834619}
+  damageTextPrefab: {fileID: 2725542954485794415, guid: 34970aca199b14a28acce41a24ea6a18, type: 3}
 --- !u!136 &2969529523783056377
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -126,19 +125,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
---- !u!114 &7013539645420319380
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1720813005351761270}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abf86e783f87148a9a5af845a58c73fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  textMesh: {fileID: 0}
 --- !u!1001 &8866387366869007920
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -498,60 +484,15 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7047464929666956578, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 3408457489499582700}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
 --- !u!4 &1264892447333210536 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7675946512515475352, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
   m_PrefabInstance: {fileID: 8866387366869007920}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1929260646888538898 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7047464929666956578, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
+--- !u!137 &8070255387709834619 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1510098758230899531, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
   m_PrefabInstance: {fileID: 8866387366869007920}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &3408457489499582700
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1929260646888538898}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: ff9442b924824034593822e767b78910, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}

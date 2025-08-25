@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyName: 
   enemyType: 0
-  maxHealth: 30
+  maxHealth: 50
   speed: 4
-  spawnInterval: 0.10466953
+  spawnInterval: 0.000000036984034
   spawnRadiusMin: 45
   spawnRadiusMax: 50
   gemColor: {r: 0.6784314, g: 0.50980395, b: 0.15686275, a: 1}

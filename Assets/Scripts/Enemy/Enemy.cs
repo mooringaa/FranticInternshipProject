@@ -64,16 +64,12 @@ public class Enemy : MonoBehaviour
         {
             if (mat.HasProperty("_EmissionColor"))
             {
-                // Orijinal emission rengini sakla
                 Color originalEmission = mat.GetColor("_EmissionColor");
 
-                // Emission aktif olsun
                 mat.EnableKeyword("_EMISSION");
 
-                // Beyaza flash at
                 mat.DOColor(Color.white, "_EmissionColor", 0.05f).OnComplete(() =>
                 {
-                    // Orijinal emission'a geri dön
                     mat.DOColor(originalEmission, "_EmissionColor", 0.1f);
                 });
             }
@@ -82,14 +78,13 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        FlashOnHit();
+        if (!_isActive) return;
 
-        
-        if (!_isActive) return; 
+        FlashOnHit();
         _currentHealth -= damage;
 
         ShowDamageText(damage);
-        
+
         if (_currentHealth <= 0)
         {
             Die();
@@ -101,6 +96,9 @@ public class Enemy : MonoBehaviour
         if (damageTextPrefab == null) return;
 
         var textObj = Instantiate(damageTextPrefab, transform.position + Vector3.up * 2f, Quaternion.identity);
+
+        textObj.transform.rotation = Quaternion.LookRotation(Camera.main.transform.forward);
+
         textObj.Initialize(damage, Color.red);
     }
     
