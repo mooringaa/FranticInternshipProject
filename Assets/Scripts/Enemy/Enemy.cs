@@ -10,25 +10,27 @@ public class Enemy : MonoBehaviour
     [Header("****Enemy Attributes****")] public float speed = 5f;
 
     [Header("****References****")] public Rigidbody Rigidbody;
-    public Transform target;
+    private Transform _target;
     public EnemyType enemyType;
 
+    public EnemyData enemyData;
 
     private bool _isActive;
-
+    private float _currentHealth;
     public event Action<Enemy> Died;
     public event Action<Gem> GemSpawned;
 
-    public void Initialize(Transform playerTransform)
+    public void Initialize(Transform playerTransform, EnemyData data)
     {
-        SetTarget(playerTransform);
-
+        enemyData = data;
+        _target = playerTransform;
+        _currentHealth = enemyData.maxHealth;
         _isActive = true;
-    }
-
-    private void SetTarget(Transform t)
-    {
-        target = t;
+        
+        speed = enemyData.speed;
+        
+        Rigidbody.isKinematic = false;
+        Rigidbody.velocity = Vector3.zero;
     }
 
     private void FixedUpdate()
@@ -36,74 +38,55 @@ public class Enemy : MonoBehaviour
         if (!_isActive)
             return;
 
-        var direction = (target.position - transform.position).normalized;
+        var direction = (_target.position - transform.position).normalized;
         var targetPosition = Rigidbody.position + direction * (speed * Time.deltaTime);
 
         Rigidbody.MovePosition(targetPosition);
-        transform.LookAt(new Vector3(target.position.x, transform.position.y, target.position.z));
+        transform.LookAt(new Vector3(_target.position.x, transform.position.y, _target.position.z));
     }
 
+    public void TakeDamage(float damage)
+    {
+        if (!_isActive) return; 
+        _currentHealth -= damage;
+
+        if (_currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+    
     public void Die()
     {
-        // _isActive = false;
+        if (!_isActive) return;
+        _isActive = false;
+        
+        Rigidbody.velocity = Vector3.zero;
+        Rigidbody.isKinematic = true;
+        
         DropGem();
-
         Died?.Invoke(this);
+        
+        enabled = false;
     }
 
     public void DropGem()
     {
-  
-        Color gemColor = Color.yellow;
-        float scale = 1f;
-        float xp = 5f;
-
-        switch (enemyType)
+        if (GemFactory.Instance == null)
         {
-            case EnemyType.Type1:
-                gemColor = Color.yellow;
-                scale = 0.34f;
-                xp = 8f;
-                break;
-            
-            case EnemyType.Type2:
-                gemColor = Color.green;
-                scale = 0.7f;
-                xp = 20f;
-                break;
-            
-            case EnemyType.Type3:
-                gemColor = Color.red;
-                scale = 1f;
-                xp = 40f;
-                break;
-            
-            case EnemyType.Type4:
-                gemColor = Color.blue;
-                scale = 0.5f;
-                xp = 12f;
-                break;
+            return;
         }
 
-
-        // var gem = Instantiate(gemPrefab, transform.position + Vector3.up * 1f, Quaternion.identity);
         var gem = GemFactory.Instance.GetGem();
-        
-        var gemTransform = gem.transform;
-        gemTransform.position = transform.position + Vector3.up * 1f;
-        gemTransform.rotation = Quaternion.identity;
-        
-        gem.Setup(gemColor, scale, xp);
+        gem.transform.position = transform.position + Vector3.up * 1f;
+        gem.transform.rotation = Quaternion.identity;
 
+        Color color = enemyData.gemColor;
+        float scale = enemyData.gemScale;
+        float xp = enemyData.gemXp;
+        
+        gem.Setup(color, scale, xp);
         GemSpawned?.Invoke(gem);
-    }
-
-    public enum EnemyType
-    {
-        Type1,
-        Type2,
-        Type3,
-        Type4
     }
 
     public void FinishGameplay()

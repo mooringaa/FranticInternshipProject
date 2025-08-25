@@ -8,6 +8,10 @@ public class EnemyManager : MonoBehaviour
     [Header("****Lists****")] public List<EnemySpawner> enemySpawners;
     public List<GameObject> enemies;
 
+    [Header("Enemy Types (Scriptable Objects)")]
+    [SerializeField] private List<EnemyData> enemyTypes;
+    
+    
     private List<Enemy> _enemies;
     private PlayerManager _playerManager;
     public int killedEnemyCount;
@@ -16,7 +20,6 @@ public class EnemyManager : MonoBehaviour
 
     public event Action<int> EnemyDied;
     public event Action<Gem> GemSpawned;
-
     public event Action<int> WaveCleared;
     private int _wavesCleared = 0;
     public int WavesCleared => _wavesCleared;
@@ -107,9 +110,8 @@ public class EnemyManager : MonoBehaviour
         if (_activeSpawnersFinished >= enemySpawners.Count)
         {
             _activeSpawnersFinished = 0;
-            _wavesCleared = waveNumber;
             WaveCleared?.Invoke(waveNumber);
-        }    
+        }
     }
     
     private void OnEnemyDied(Enemy diedEnemy)
@@ -134,7 +136,6 @@ public class EnemyManager : MonoBehaviour
 
     public int GetKillCount()
     {
-        
         return killedEnemyCount;
     }
 

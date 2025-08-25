@@ -16,7 +16,7 @@ public class EnemyData : ScriptableObject
     [Header("Gem Drop Settings")]
     public Color gemColor = Color.yellow;
     public float gemScale = 1f;
-    public float xp = 5f;
+    public float gemXp = 5f;
 
     [Header("Visuals & Prefab")]
     public GameObject prefab;

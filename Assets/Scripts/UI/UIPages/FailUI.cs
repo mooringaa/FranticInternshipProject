@@ -26,10 +26,9 @@ public class FailUI : UIPage
     {
         var enemyManager = GameManager.Instance.levelManager.CurrentLevel.enemyManager;
       
-        var clearedWaves = enemyManager.WavesCleared;
-        clearedWaveCountTextComponent.SetText($"Waves Cleared:{clearedWaves}/10");
+        clearedWaveCountTextComponent.SetText($"Waves Cleared:{enemyManager.WavesCleared}/10");
 
-        var killCount = enemyManager.KilledEnemyCount;
+        var killCount = enemyManager.GetKillCount();
         killCountTextComponent.SetText($"TotalKills: {killCount}");
         
         gameOverTextComponent.SetText("Game Over");

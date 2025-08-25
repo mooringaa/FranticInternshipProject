@@ -195,13 +195,13 @@ public class GameplayUI : UIPage
 
         gainedXpNoticeTextComponent.gameObject.SetActive(true);
         gainedXpNoticeTextComponent.alpha = 1f; // reset transparency
-        gainedXpNoticeTextComponent.transform.localPosition = new Vector2(400f, 10f);//Vector3.zero; // reset position
+        gainedXpNoticeTextComponent.transform.localPosition = new Vector2(400f, 10f);
         gainedXpNoticeTextComponent.text = $"+{gainedXp} XP";
         gainedXpNoticeTextComponent.color = Color.green;
-        // Floating animation
+        
         Sequence seq = DOTween.Sequence();
         seq.Append(gainedXpNoticeTextComponent.transform.DOLocalMoveY(40f, 1f).SetRelative(true).SetEase(Ease.OutQuad));
-        seq.Join(gainedXpNoticeTextComponent.DOFade(0f, 1f));
+        seq.Join(gainedXpNoticeTextComponent.DOFade(0f, 1.3f));
         seq.OnComplete(() => gainedXpNoticeTextComponent.gameObject.SetActive(false));
     }
     

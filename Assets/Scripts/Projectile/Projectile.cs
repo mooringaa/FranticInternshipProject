@@ -14,11 +14,9 @@ public class Projectile : MonoBehaviour
     private float _totalLifetime = 0.81f;
     private bool _isActive;
     private static int order = 0;
-    private float _projectileDamage;
-    public GameObject projectileParticlePrefab; // Assign from ProjectileShooter
-
+    public float projectileDamage;
+    public GameObject projectileParticlePrefab;
     
-    // public event Action<Enemy> ProjectileCollidedWithEnemy;
     public void Initialize()
     {
         _isActive = true;
@@ -28,6 +26,7 @@ public class Projectile : MonoBehaviour
     private void Start()
     {
         _rb = GetComponent<Rigidbody>();
+        projectileDamage = 45;
     }
     
     public void Fire(float speed, Vector3 direction)
@@ -37,11 +36,7 @@ public class Projectile : MonoBehaviour
 
         _currentLifetime = 0;
         _isActive = true;
-        
-        // GameObject effect = Instantiate(projectileParticlePrefab, transform.position, Quaternion.identity, transform);
-        //
-        // effect.transform.localPosition = new Vector3(0, 0, -0.2f);
-        
+  
         gameObject.name = $"Projectile_{order}";
         order++;
         SoundManager.PlaySound(SoundType.ProjectileShoot, 0.3f); 
@@ -79,19 +74,14 @@ public class Projectile : MonoBehaviour
         {
             Debug.Log("ProjectileCollidedWithEnemy");
 
-            collidedEnemy.transform.DOScale(1.05f,0.01f).OnComplete(() =>
+            collidedEnemy.transform.DOScale(0.8f,0.02f).OnComplete(() =>
             {
                 Deactive();
-                collidedEnemy.transform.DOScale(1.05f, 0.01f).OnComplete(() =>
-                {
-                    collidedEnemy.transform.DOScale(0, 0.075f).OnComplete(() =>
-                    {
-                        collidedEnemy.TakeDamage(_projectileDamage);
-                    });
+                collidedEnemy.transform.DOScale(1f, 0.02f).OnComplete(() =>
+                { 
+                    collidedEnemy.TakeDamage(projectileDamage);
                 });
             });
-
-
         }
     }
 }

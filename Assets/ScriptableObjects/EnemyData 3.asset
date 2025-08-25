@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 05e91b5f46e644fb0baf207715a1594d, type: 3}
   m_Name: EnemyData 3
   m_EditorClassIdentifier: 
-  enemyType: 0
   enemyName: 
-  maxHealth: 50
-  speed: 5
-  spawnInterval: 2
-  gemColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  gemScale: 1
-  xp: 5
+  enemyType: 3
+  maxHealth: 90
+  speed: 4
+  spawnInterval: 3.9366
+  gemColor: {r: 0.6132076, g: 0.2501972, b: 0.2285066, a: 1}
+  gemScale: 0.85
+  gemXp: 45
   prefab: {fileID: 5985505104300876053, guid: 81b4b5d411fc345f9bd8db1948e9404c, type: 3}

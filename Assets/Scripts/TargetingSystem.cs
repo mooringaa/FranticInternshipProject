@@ -9,7 +9,7 @@ public class TargetingSystem : MonoBehaviour
     public float maxRangeForDetectingEnemy = 50f;
     
     [Header("****Update Sequence****")]
-    public float scanInterval = 0.1f;
+    private float _scanInterval = 0.08f;
     
     public Enemy CurrentTarget { get; private set; }
 
@@ -30,7 +30,7 @@ public class TargetingSystem : MonoBehaviour
         _scanTimer -= Time.deltaTime;
         if (_scanTimer <= 0)
         {
-            _scanTimer = scanInterval;
+            _scanTimer = _scanInterval;
             CurrentTarget = FindClosestVisibleEnemy();
         }
     }

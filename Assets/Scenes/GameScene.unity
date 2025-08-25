@@ -318,13 +318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee90a4e91716a48459cd8c9e91c2f515, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyPrefab: {fileID: 0}
-  enemySpawnInterval: 2
-  enemyData:
-  - {fileID: 11400000, guid: 30b691c0c2cca46e7b36d3273bf67412, type: 2}
-  - {fileID: 11400000, guid: 713d5f18296a84b56b953b87d30aa612, type: 2}
-  - {fileID: 11400000, guid: 14b67b1a5091e4b95bbe2c521825d2ce, type: 2}
-  - {fileID: 11400000, guid: d39ee20f1862649dfa2be405b59dd901, type: 2}
+  enemyData: {fileID: 0}
   enemies: []
 --- !u!4 &874900410
 Transform:

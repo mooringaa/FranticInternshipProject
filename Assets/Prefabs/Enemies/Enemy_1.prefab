@@ -30,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -132.2, z: 0}
-  m_LocalScale: {x: 1.9, y: 1.9, z: 1.9}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1264892447333210536}
@@ -71,9 +71,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 5
   Rigidbody: {fileID: 8381248818492787121}
-  target: {fileID: 0}
   enemyType: 0
-  enemyDeathSound: {fileID: 0}
+  enemyData: {fileID: 11400000, guid: d95b4269d358745a6a772caf59fb8562, type: 2}
 --- !u!136 &2969529523783056377
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -93,10 +92,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.7375756
-  m_Height: 2.001549
+  m_Radius: 1.1765423
+  m_Height: 3.7198486
   m_Direction: 1
-  m_Center: {x: -0.009288639, y: 0.95617294, z: 1.1500001}
+  m_Center: {x: -0.05532646, y: 1.8153229, z: 1.1500001}
 --- !u!54 &8381248818492787121
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -391,6 +390,18 @@ PrefabInstance:
     - target: {fileID: 7622696969326826644, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
       propertyPath: m_Layer
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 7675946512515475352, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7675946512515475352, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7675946512515475352, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.9
       objectReference: {fileID: 0}
     - target: {fileID: 7675946512515475352, guid: 24813ffca58290549b7220dbab2719f1, type: 3}
       propertyPath: m_LocalPosition.x

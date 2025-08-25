@@ -22,7 +22,7 @@ public class SuccessUI : UIPage
 
         if (enemyManager != null)
         {
-            var killCount = enemyManager.KilledEnemyCount;
+            var killCount = enemyManager.GetKillCount();
             killCountTextComponent.text = killCount.ToString();
         }
     }

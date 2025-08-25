@@ -9,11 +9,9 @@ using Random = UnityEngine.Random;
 public class EnemySpawner : MonoBehaviour
 {
     public static int EnemyCount = 1;
+    
 
-    [SerializeField] private Enemy enemyPrefab;
-    [SerializeField] private float enemySpawnInterval = 2f;
-
-    [SerializeField] private List<EnemyData> enemyData; 
+    [SerializeField] private EnemyData enemyData; 
     
     private float spawnRadiusMin = 40f;
     private float spawnRadiusMax = 60f;
@@ -24,14 +22,16 @@ public class EnemySpawner : MonoBehaviour
     private int _currentWave;
     private int _currentWaveMaxEnemies; //Max Enemy Count that will be spawned this wave FOR EVERY TYPE OF ENEMY
     private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave FOR EVERY TYPE OF ENEMY
-    private int _oldWaveMaxEnemies = 6; //Enemy Count that is Spawned on previous wave FOR EVERY TYPE OF ENEMY
+    private int _oldWaveMaxEnemies = 3; //Enemy Count that is Spawned on previous wave FOR EVERY TYPE OF ENEMY
     private Coroutine _spawnCoroutine;
 
-    public event Action<int> WaveCleared;
     
     public List<GameObject> enemies;
     public event Action<Enemy> EnemySpawned;
+    public event Action<int> WaveCleared;
     
+    public int WavesCleared => _currentWave - 1; 
+
     public void Initialize(Transform playerTransform)
     {
         _playerTransform = playerTransform;
@@ -59,7 +59,7 @@ public class EnemySpawner : MonoBehaviour
             if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies && enemies.Count>=0)
             {
                 Debug.Log($"Spawning enemies: {_currentWaveMaxEnemies*3}");
-                yield return new WaitForSeconds(enemySpawnInterval);
+                yield return new WaitForSeconds(enemyData.spawnInterval);
                 SpawnEnemy();
                 
             }
@@ -67,7 +67,7 @@ public class EnemySpawner : MonoBehaviour
             {
                 Debug.Log($"WAVE CLEARED. Entering to next wave {_currentWave}.");
                 WaveCleared?.Invoke(_currentWave);
-
+                enemyData.spawnInterval -= enemyData.spawnInterval / 10;
                 _enemiesSpawnedThisWave = 0;
                 _currentWave++;
                 _increasePerWave = _oldWaveMaxEnemies * 3/10;
@@ -87,16 +87,19 @@ public class EnemySpawner : MonoBehaviour
         var distance = Random.Range(spawnRadiusMin, spawnRadiusMax);
         
         Vector3 spawnPosition = _playerTransform.position + new Vector3(dir2D.x, 0f, dir2D.y) * distance;
-        var newEnemy = Instantiate(enemyPrefab, spawnPosition, Quaternion.identity);
+        var newEnemyGameObject = Instantiate(enemyData.prefab, spawnPosition, Quaternion.identity);
+        var newEnemy = newEnemyGameObject.GetComponent<Enemy>();
+        
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
         
-        enemies.Add(newEnemy.gameObject);
+        newEnemy.Initialize(_playerTransform, enemyData);
         
+        enemies.Add(newEnemy.gameObject);
         _enemiesSpawnedThisWave++;
+        
         Debug.Log($"Enemies spawned this wave {_enemiesSpawnedThisWave*3}");
 
-        newEnemy.Initialize(_playerTransform);
         EnemySpawned?.Invoke(newEnemy);
     }
 

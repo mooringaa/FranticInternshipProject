@@ -88,7 +88,6 @@ public class PlayerManager : MonoBehaviour
         {
             playerRigidbody.MoveRotation(Quaternion.LookRotation(input)); //rotation with JUST input nothing else
             SetPlayerWalkAnimation();
-
         }
         else
         {
@@ -124,26 +123,38 @@ public class PlayerManager : MonoBehaviour
     public void PlayLevelUpEffect()
     {
         if (levelUpParticleEffectPrefab == null) return;
-        _activeParticleInstance = Instantiate(levelUpParticleEffectPrefab, transform.position, Quaternion.identity, transform );
-        CanvasGroup canvasGroup = _activeParticleInstance.GetComponent<CanvasGroup>();
+
+        // Destroy previous effect if still active
+        if (_activeParticleInstance != null)
+        {
+            Destroy(_activeParticleInstance);
+            _activeParticleInstance = null;
+        }
+
+        _activeParticleInstance = Instantiate(levelUpParticleEffectPrefab, transform.position, Quaternion.identity, transform);
         _activeParticleInstance.transform.localPosition = new Vector3(0, 1f, 0);
-        _activeParticleInstance.transform.localScale = new Vector3(0.3f,0.3f , 0.3f);
+        _activeParticleInstance.transform.localScale = new Vector3(0.27f, 0.27f, 0.27f);
+
+        CanvasGroup canvasGroup = _activeParticleInstance.GetComponent<CanvasGroup>();
         if (canvasGroup != null)
         {
             canvasGroup.alpha = 1;
-                canvasGroup.DOFade(1, 0.5f).OnComplete(() =>
+            canvasGroup.DOFade(1, 0.5f).OnComplete(() =>
+            {
+                canvasGroup.DOFade(0, 0.5f).SetDelay(1.5f).OnComplete(() =>
                 {
-                    canvasGroup.DOFade(0, 0.5f).SetDelay(1.5f).OnComplete(() =>
+                    canvasGroup.transform.DOScale(0.1f, 0.3f).OnComplete(() =>
                     {
-                        canvasGroup.transform.DOScale(0.1f, 0.3f).OnComplete(() =>
-                        {
-                            Destroy(_activeParticleInstance);
-                        });
+                        Destroy(_activeParticleInstance);
+                        _activeParticleInstance = null;
                     });
                 });
+            });
         }
+
         SetPlayerLevelUpAnimation();
     }
+
     private void Die()
     {
         SoundManager.PlaySound(SoundType.PlayerDeath);
