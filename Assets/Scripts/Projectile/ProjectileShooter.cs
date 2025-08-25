@@ -13,7 +13,7 @@ public class ProjectileShooter : MonoBehaviour {
     
     [Header("****Shooting****")]
     public float projectileSpeed = 50;
-    public float fireRate = 1f;
+    public float fireRate = 0.5f;
     
     private Coroutine _loop;
     private bool _active;
@@ -39,7 +39,7 @@ public class ProjectileShooter : MonoBehaviour {
 
     private IEnumerator FireLoop()
     {
-        float delay = 1f / Mathf.Max(0.01f, fireRate);
+        float delay = fireRate / Mathf.Max(0.01f, fireRate);
         while (_active)
         {
             var target = targetingSystem ? targetingSystem.CurrentTarget : null;

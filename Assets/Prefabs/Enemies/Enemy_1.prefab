@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1028497408736577203}
   - component: {fileID: 2969529523783056377}
   - component: {fileID: 8381248818492787121}
+  - component: {fileID: 7013539645420319380}
   m_Layer: 8
   m_Name: Enemy_1
   m_TagString: Enemy
@@ -73,6 +74,8 @@ MonoBehaviour:
   Rigidbody: {fileID: 8381248818492787121}
   enemyType: 0
   enemyData: {fileID: 11400000, guid: d95b4269d358745a6a772caf59fb8562, type: 2}
+  enemyRenderer: {fileID: 3408457489499582700}
+  damageTextPrefab: {fileID: 0}
 --- !u!136 &2969529523783056377
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -123,6 +126,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
+--- !u!114 &7013539645420319380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1720813005351761270}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf86e783f87148a9a5af845a58c73fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMesh: {fileID: 0}
 --- !u!1001 &8866387366869007920
 PrefabInstance:
   m_ObjectHideFlags: 0

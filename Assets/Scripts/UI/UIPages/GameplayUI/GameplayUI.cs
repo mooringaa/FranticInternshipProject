@@ -255,7 +255,7 @@ public class GameplayUI : UIPage
         projectileDamageGainNoticeTextComponent.text = $"+{projectileDamage} Damage";
         projectileDamageGainNoticeTextComponent.color = Color.red; // red for damage
 
-        // Add glow effect (simulate by using outline or just brighter color)
+        //Glow effect
         projectileDamageGainNoticeTextComponent.fontMaterial.SetColor("_OutlineColor", Color.black);
         projectileDamageGainNoticeTextComponent.fontMaterial.SetFloat("_OutlineWidth", 0.3f);
 
@@ -265,7 +265,7 @@ public class GameplayUI : UIPage
         seq.OnComplete(() =>
         {
             projectileDamageGainNoticeTextComponent.gameObject.SetActive(false);
-            // reset outline after hiding
+            
             projectileDamageGainNoticeTextComponent.fontMaterial.SetFloat("_OutlineWidth", 0f);
         });
     }
@@ -280,7 +280,7 @@ public class GameplayUI : UIPage
         projectileSpeedGainedNoticeTextComponent.text = $"+{projectileSpeed} Speed";
         projectileSpeedGainedNoticeTextComponent.color = Color.cyan; // cyan for speed
 
-        // Glow effect
+        //Glow effect
         projectileSpeedGainedNoticeTextComponent.fontMaterial.SetColor("_OutlineColor", Color.black);
         projectileSpeedGainedNoticeTextComponent.fontMaterial.SetFloat("_OutlineWidth", 0.3f);
 

@@ -50,9 +50,7 @@ MonoBehaviour:
   muzzle: {fileID: 6107032722196159768, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
   projectilePrefab: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
   projectileSpeed: 1
-  fireRate: 1
-  projectileParticlePrefab: {fileID: 1537593200154216, guid: 25093a0593dc83043a7bc17ebba0e95d, type: 3}
-  animator: {fileID: 8589538020646069336, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+  fireRate: 0.5
 --- !u!95 &7022437337227693583
 Animator:
   serializedVersion: 5

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8133229295085603335}
   - component: {fileID: 3097725865883115966}
   - component: {fileID: 3029206345523401972}
+  - component: {fileID: 480086115410575909}
   m_Layer: 8
   m_Name: Enemy_4
   m_TagString: Enemy
@@ -71,8 +72,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed: 3
   Rigidbody: {fileID: 3029206345523401972}
-  target: {fileID: 0}
   enemyType: 2
+  enemyData: {fileID: 11400000, guid: 2918792dce7334ff6b371b8a5641a537, type: 2}
+  enemyRenderer: {fileID: 1900976262682187685}
+  damageTextPrefab: {fileID: 0}
 --- !u!136 &3097725865883115966
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -123,6 +126,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
+--- !u!114 &480086115410575909
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5985505104300876053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf86e783f87148a9a5af845a58c73fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMesh: {fileID: 0}
 --- !u!1001 &1900976262676880387
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -339,5 +355,10 @@ PrefabInstance:
 --- !u!4 &1900976262676481671 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400004, guid: 3de438e70702ebf428d028c739828f43, type: 3}
+  m_PrefabInstance: {fileID: 1900976262676880387}
+  m_PrefabAsset: {fileID: 0}
+--- !u!137 &1900976262682187685 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 13700006, guid: 3de438e70702ebf428d028c739828f43, type: 3}
   m_PrefabInstance: {fileID: 1900976262676880387}
   m_PrefabAsset: {fileID: 0}

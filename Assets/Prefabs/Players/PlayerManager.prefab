@@ -86,8 +86,7 @@ MonoBehaviour:
   muzzle: {fileID: 8912065943675826506}
   projectilePrefab: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
   projectileSpeed: 40
-  fireRate: 1
-  animator: {fileID: 8589538020646069336}
+  fireRate: 0.7
 --- !u!114 &2678777944208626800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,7 +102,6 @@ MonoBehaviour:
   enemyManager: {fileID: 4418348109557362730, guid: 0ba180c141e3e49b5ad1886454150733, type: 3}
   playerFollowCamera: {fileID: 0}
   maxRangeForDetectingEnemy: 50
-  scanInterval: 0.15
 --- !u!95 &8589538020646069336
 Animator:
   serializedVersion: 5
@@ -143,7 +141,6 @@ MonoBehaviour:
   inputManager: {fileID: 1265167308462311432, guid: 18c411302e79b403f9a084648c662283, type: 3}
   projectileShooter: {fileID: 6352283910016731576}
   playerLevel: {fileID: -2272718869216519852}
-  musicPlayer: {fileID: 0}
   animator: {fileID: 8589538020646069336}
   levelUpParticleEffectPrefab: {fileID: 6331275906715107345, guid: 690951f4781b19649bc5c7892414ff37, type: 3}
 --- !u!136 &5601741200285826176
@@ -182,9 +179,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   projectileShooter: {fileID: 6352283910016731576}
+  gainedXp: 0
   baseLevelUpThreshold: 0
   currentLevelUpThreshold: 0
-  currentXP: 0
+  currentXp: 0
   currentLevel: 0
   oldLevelUpThreshold: 0
 --- !u!114 &4265938093376433928
@@ -218,7 +216,6 @@ MonoBehaviour:
   projectilePrefab: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
   projectileSpeed: 1
   fireRate: 1
-  animator: {fileID: 8589538020646069336}
 --- !u!1001 &5973621890545318796
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 450173917917432058}
   - component: {fileID: 6063495618018801803}
   - component: {fileID: 3987216670571945700}
+  - component: {fileID: 8822159790032648649}
   m_Layer: 8
   m_Name: Enemy_3
   m_TagString: Enemy
@@ -101,6 +102,21 @@ MonoBehaviour:
   Rigidbody: {fileID: 450173917917432058}
   enemyType: 2
   enemyData: {fileID: 11400000, guid: 7a278a70e25cc44bfaf25a164f6c053a, type: 2}
+  enemyRenderer: {fileID: 5371308102244389173}
+  damageTextPrefab: {fileID: 0}
+--- !u!114 &8822159790032648649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5643301195077914491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abf86e783f87148a9a5af845a58c73fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  textMesh: {fileID: 0}
 --- !u!1001 &9101343325470203308
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178,6 +194,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 94e21a93246244bb99e993a679c09fc0, type: 3}
+--- !u!137 &5371308102244389173 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3802392452450634905, guid: 94e21a93246244bb99e993a679c09fc0, type: 3}
+  m_PrefabInstance: {fileID: 9101343325470203308}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8774365529633421895 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 94e21a93246244bb99e993a679c09fc0, type: 3}
