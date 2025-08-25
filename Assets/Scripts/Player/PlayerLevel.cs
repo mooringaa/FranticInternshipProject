@@ -59,8 +59,17 @@ public class PlayerLevel : MonoBehaviour
                 projectileShooter.projectileSpeed += projectileShooter.projectileSpeed % 10;
                 Debug.Log("Projectile Speed Increased by 10%: " + projectileShooter.projectileSpeed);
             }
+
+            // if (currentLevel % 2 == 0)
+            // {
+            //      //TODO Increase projectile damage by calling_projectileDamage from projectile. 
+                    //TODO projectile shooter has to know projectile (projectile prefab)
+                    //TODO projectile class has damage get set
+                    //TODO projectile shooter class has base damage and bonus damage.
+            // }
         }
 
+        
 
         Destroy(gem.gameObject);
     }

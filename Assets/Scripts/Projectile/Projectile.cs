@@ -14,7 +14,7 @@ public class Projectile : MonoBehaviour
     private float _totalLifetime = 0.81f;
     private bool _isActive;
     private static int order = 0;
-
+    private float _projectileDamage;
     public GameObject projectileParticlePrefab; // Assign from ProjectileShooter
 
     
@@ -47,30 +47,7 @@ public class Projectile : MonoBehaviour
         SoundManager.PlaySound(SoundType.ProjectileShoot, 0.3f); 
         //PlayProjectileEffect();
     }
-
-    private void PlayProjectileEffect()
-    {
-        if (projectileParticlePrefab == null) return;
-
-        // Instantiate particle as a child so it follows the projectile
-        GameObject effect = Instantiate(projectileParticlePrefab, transform.position, Quaternion.identity, transform);
-
-        // Reset local position and rotation
-        effect.transform.localPosition = Vector3.zero;
-        effect.transform.localRotation = Quaternion.identity;
-
-        // Destroy the particle after its duration
-        ParticleSystem ps = effect.GetComponent<ParticleSystem>();
-        if (ps != null)
-        {
-            Destroy(effect, ps.main.duration + ps.main.startLifetime.constantMax);
-        }
-        else
-        {
-            // Optional: if prefab has multiple particle systems
-            Destroy(effect, 2f); // fallback
-        }
-    }
+    
 
     public void Deactive()
     {
@@ -109,7 +86,7 @@ public class Projectile : MonoBehaviour
                 {
                     collidedEnemy.transform.DOScale(0, 0.075f).OnComplete(() =>
                     {
-                        collidedEnemy.Die();
+                        collidedEnemy.TakeDamage(_projectileDamage);
                     });
                 });
             });

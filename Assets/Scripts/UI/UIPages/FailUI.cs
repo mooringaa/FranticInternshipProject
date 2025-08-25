@@ -25,12 +25,14 @@ public class FailUI : UIPage
     protected override void OnShow()
     {
         var enemyManager = GameManager.Instance.levelManager.CurrentLevel.enemyManager;
+      
         var clearedWaves = enemyManager.WavesCleared;
-
-        var killCount = GameManager.Instance.levelManager.CurrentLevel.enemyManager.GetKillCount();
-        killCountTextComponent.SetText($"TotalKills: {killCount}");
-        gameOverTextComponent.SetText("Game Over");
         clearedWaveCountTextComponent.SetText($"Waves Cleared:{clearedWaves}/10");
+
+        var killCount = enemyManager.KilledEnemyCount;
+        killCountTextComponent.SetText($"TotalKills: {killCount}");
+        
+        gameOverTextComponent.SetText("Game Over");
     }
 
     protected override void OnHide()

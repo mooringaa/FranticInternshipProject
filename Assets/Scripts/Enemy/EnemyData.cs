@@ -4,10 +4,10 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "EnemyData", menuName = "Enemies/EnemyData", order = 0)]
 public class EnemyData : ScriptableObject
 {
-    public EnemyType enemyType;
-    
     [Header("General Settings")]
     public string enemyName;
+    public EnemyType enemyType;
+    public float maxHealth = 50f;
     public float speed = 5f;
 
     [Header("Spawn Settings")]

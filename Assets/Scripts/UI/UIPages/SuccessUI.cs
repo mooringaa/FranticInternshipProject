@@ -18,8 +18,13 @@ public class SuccessUI : UIPage
 
     protected override void OnShow()
     {
-        var killCount = GameManager.Instance.levelManager.CurrentLevel.enemyManager.GetKillCount();
-        killCountTextComponent.SetText(killCount.ToString());
+        var enemyManager = GameManager.Instance.levelManager.CurrentLevel.enemyManager;
+
+        if (enemyManager != null)
+        {
+            var killCount = enemyManager.KilledEnemyCount;
+            killCountTextComponent.text = killCount.ToString();
+        }
     }
 
     protected override void OnHide()

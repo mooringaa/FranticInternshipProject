@@ -10,13 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 05e91b5f46e644fb0baf207715a1594d, type: 3}
-  m_Name: EnemyType1_Data
+  m_Name: EnemyData
   m_EditorClassIdentifier: 
   enemyType: 0
-  enemyName: Enemy_1
+  enemyName: 
+  maxHealth: 50
   speed: 5
   spawnInterval: 2
   gemColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
-  gemScale: 0.34
+  gemScale: 1
   xp: 5
   prefab: {fileID: 1720813005351761270, guid: 2065fc2e10645432f872b2a760ec5068, type: 3}
