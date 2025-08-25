@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: EnemyData 2
   m_EditorClassIdentifier: 
   enemyName: 
-  enemyType: 2
-  maxHealth: 70
+  enemyType: 1
+  maxHealth: 51
   speed: 4
-  spawnInterval: 0.35451752
+  spawnInterval: 0.0000000760988
   spawnRadiusMin: 45
-  spawnRadiusMax: 70
-  gemColor: {r: 0.2627451, g: 0.16470589, b: 0.6901961, a: 1}
-  gemScale: 0.7
-  gemXp: 30
-  prefab: {fileID: 5643301195077914491, guid: 5a8eb17b0199e4975bea943a62a99efa, type: 3}
+  spawnRadiusMax: 60
+  gemColor: {r: 0.27058825, g: 0.6313726, b: 0.1764706, a: 1}
+  gemScale: 0.55
+  gemXp: 18
+  prefab: {fileID: 7612720961069050325, guid: b4a2831d9181e494b8731b871202ac08, type: 3}
