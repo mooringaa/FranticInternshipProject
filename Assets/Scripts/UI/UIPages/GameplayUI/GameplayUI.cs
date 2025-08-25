@@ -9,6 +9,10 @@ using UnityEngine.UI;
 
 public class GameplayUI : UIPage
 {
+    
+    [Header("Damage Effect")]
+    [SerializeField] private Image damageOverlay;
+    
     public PlayerLevel playerLevel;
     public Slider xpBar; 
     
@@ -134,8 +138,21 @@ public class GameplayUI : UIPage
     private void OnPlayerTookDamage(int remainingPlayerHealth)
     {
         playerHealthUI.UpdateHealthUI(remainingPlayerHealth);
+        ShowDamageEffect();
     }
     
+    private void ShowDamageEffect()
+    {
+        if (damageOverlay == null) return;
+
+        damageOverlay.gameObject.SetActive(true);
+        damageOverlay.color = new Color(1f, 0f, 0f, 0f); // start transparent
+
+        Sequence seq = DOTween.Sequence();
+        seq.Append(damageOverlay.DOFade(0.4f, 0.1f)); // quick flash to 40% alpha
+        seq.Append(damageOverlay.DOFade(0f, 0.5f));   // fade back out
+        seq.OnComplete(() => damageOverlay.gameObject.SetActive(false));
+    }
     protected override void OnHide()
     {
         UnsubscribeEvents();
