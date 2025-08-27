@@ -22,6 +22,8 @@ public class Enemy : MonoBehaviour
     
     private bool _isActive;
     private float _currentHealth;
+    private float _maxHealth;
+    private float _speed;
     public event Action<Enemy> Died;
     public event Action<Gem> GemSpawned;
     [SerializeField] private FloatingDamageText damageTextPrefab;
@@ -35,6 +37,9 @@ public class Enemy : MonoBehaviour
 
         originalColor = enemyRenderer.material.color;
         _animator = GetComponentInChildren<Animator>();
+        
+        _maxHealth = enemyData.maxHealth;
+        _speed = enemyData.speed;
     }
     
     public void Initialize(Transform playerTransform, EnemyData data)

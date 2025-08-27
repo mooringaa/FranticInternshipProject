@@ -100,7 +100,6 @@ public class EnemyManager : MonoBehaviour
         {
             enemies.Add(spawnedEnemy.gameObject);
         }
-        // Debug.Log($"Spawned Enemy Name_Count : {spawnedEnemy.name}_{_enemies.Count}");
     }
     
     private void OnWaveCleared(int waveNumber)
@@ -116,17 +115,16 @@ public class EnemyManager : MonoBehaviour
     
     private void OnEnemyDied(Enemy diedEnemy)
     {
+        EnemyDied?.Invoke(++killedEnemyCount);
+
         diedEnemy.Died -= OnEnemyDied;
         diedEnemy.GemSpawned -= OnEnemySpawnedGem;
 
         _enemies.Remove(diedEnemy);
         enemies.Remove(diedEnemy.gameObject);
         
-        //SoundManager.PlaySound(SoundType.EnemyTakeDamage);
         SoundManager.PlaySound(SoundType.EnemyDeath);
-        // Destroy(diedEnemy.gameObject);
 
-        EnemyDied?.Invoke(++killedEnemyCount);
     }
 
     private void OnEnemySpawnedGem(Gem spawnedGem)

@@ -16,8 +16,8 @@ MonoBehaviour:
   enemyType: 1
   maxHealth: 51
   speed: 4
-  spawnInterval: 0.0000000760988
-  spawnRadiusMin: 45
+  spawnInterval: 3
+  spawnRadiusMin: 48
   spawnRadiusMax: 60
   gemColor: {r: 0.27058825, g: 0.6313726, b: 0.1764706, a: 1}
   gemScale: 0.55

@@ -7,6 +7,7 @@ public class Level : MonoBehaviour
     public PlayerManager playerManager;
     public GemFactory GemFactory;
     public InputManager inputManager;
+
     public event Action LevelFailed;
 
     public void Initialize()

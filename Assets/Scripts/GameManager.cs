@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     [Header("****References****")]
     public LevelManager levelManager;
     public InputManager inputManager;
-
+    
     
     public GameState CurrentGameState { private set; get; }
     public event Action<GameState /*Old GameState*/, GameState /*New GameState*/> GameStateChanged;
@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+
     }
     
     private void SubscribeEvents()

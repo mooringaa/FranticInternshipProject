@@ -8,18 +8,19 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public float projectileDamage;
-    
+    public float baseProjectileDamage = 45;
+    private float _currentDamage; //runtime damage
+
     private Rigidbody _rb;
     private float _currentLifetime;
     private float _totalLifetime = 0.81f;
     private bool _isActive;
     private static int order = 0;
     
-    public void Initialize()
+    public void Initialize(float damage)
     {
         _isActive = true;
-
+        _currentDamage = damage;
     }
     
     private void Start()
@@ -71,7 +72,7 @@ public class Projectile : MonoBehaviour
         {
             Debug.Log("ProjectileCollidedWithEnemy");
             Deactive();
-            collidedEnemy.TakeDamage(projectileDamage);
+            collidedEnemy.TakeDamage(_currentDamage);
         }
     }
 }

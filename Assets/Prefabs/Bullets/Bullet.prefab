@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 4971585533655959644}
   - component: {fileID: 8027332554897644137}
   - component: {fileID: 2603438268068733887}
-  - component: {fileID: 1776883543802462477}
   - component: {fileID: -4388816550798864692}
+  - component: {fileID: 6567041003687074919}
   m_Layer: 0
   m_Name: Bullet
   m_TagString: Bullet
@@ -108,19 +108,6 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.41
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1776883543802462477
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1662336637517464660}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  projectileParticlePrefab: {fileID: 1537593200154216, guid: 25093a0593dc83043a7bc17ebba0e95d, type: 3}
 --- !u!54 &-4388816550798864692
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -148,6 +135,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 116
   m_CollisionDetection: 0
+--- !u!114 &6567041003687074919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662336637517464660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16a7f531135ac4e27b8e3603d6e3554f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectileDamage: 45
 --- !u!1001 &5193270293580281730
 PrefabInstance:
   m_ObjectHideFlags: 0

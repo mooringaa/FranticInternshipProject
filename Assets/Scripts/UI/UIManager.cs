@@ -13,9 +13,11 @@ public class UIManager : MonoBehaviour
     public MenuUI menuUI;
     public SuccessUI successUI;
     public FailUI failUI;
+    public LevelUpUI levelUpUI;
 
     private void Awake()
     {
+        levelUpUI.Hide();
         SubscribeEvents();
     }
 

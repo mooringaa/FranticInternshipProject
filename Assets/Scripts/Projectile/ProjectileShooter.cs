@@ -14,6 +14,7 @@ public class ProjectileShooter : MonoBehaviour {
     [Header("****Shooting****")]
     public float projectileSpeed = 50;
     public float fireRate = 0.5f;
+    public float projectileDamage;
     
     private Coroutine _loop;
     private bool _active;
@@ -27,6 +28,8 @@ public class ProjectileShooter : MonoBehaviour {
         {
             muzzle = transform;
         }
+
+        projectileDamage = projectilePrefab.baseProjectileDamage;
     }
 
     public void StartShooting()
@@ -73,8 +76,9 @@ public class ProjectileShooter : MonoBehaviour {
         Vector3 projectileSpawnPosition = muzzle.position + Vector3.up * 1f;
         Vector3 direction = (targetPosition - projectileSpawnPosition).normalized;
 
+        
         var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
-        projectile.projectileDamage = 45;
+        projectile.Initialize(projectileDamage);
         projectile.Fire(projectileSpeed, direction);
     }
 

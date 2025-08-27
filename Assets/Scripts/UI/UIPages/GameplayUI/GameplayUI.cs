@@ -170,7 +170,7 @@ public class GameplayUI : UIPage
         
         ShowLevelUpNotice("LEVEL UP!");
     }
-    
+
     private void ShowLevelUpNotice(string message, float duration = 2.5f)
     {
         if (_levelUpNoticeCoroutine != null)
@@ -205,8 +205,6 @@ public class GameplayUI : UIPage
         xpBar.DOValue(progress, 0.65f);
         gainedXpNoticeTextComponent.SetText($"{GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.gainedXp}");
         
-        //TODO Change text color to the color of the gem thats collected.
-        
         ShowGainedXpNotice(GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.gainedXp);
 
     }
@@ -216,7 +214,7 @@ public class GameplayUI : UIPage
         if (gainedXpNoticeTextComponent == null) return;
 
         gainedXpNoticeTextComponent.gameObject.SetActive(true);
-        gainedXpNoticeTextComponent.alpha = 1f; // reset transparency
+        gainedXpNoticeTextComponent.alpha = 1f;
         gainedXpNoticeTextComponent.transform.localPosition = new Vector2(400f, 10f);
         gainedXpNoticeTextComponent.text = $"+{gainedXp} XP";
         gainedXpNoticeTextComponent.color = Color.green;

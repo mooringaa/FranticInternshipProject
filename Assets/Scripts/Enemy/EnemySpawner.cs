@@ -12,7 +12,7 @@ public class EnemySpawner : MonoBehaviour
     
 
     [SerializeField] private EnemyData enemyData;
-    private EnemyData _runTimeEnemyData;
+    
 
     private Transform _playerTransform;
 
@@ -22,8 +22,10 @@ public class EnemySpawner : MonoBehaviour
     private int _enemiesSpawnedThisWave; //Enemy Count spawned this wave FOR EVERY TYPE OF ENEMY
     private int _oldWaveMaxEnemies = 3; //Enemy Count that is Spawned on previous wave FOR EVERY TYPE OF ENEMY
     private Coroutine _spawnCoroutine;
-
+    private float _enemySpawnInterval;
     
+    public List<Enemy> aliveEnemies = new List<Enemy>();
+
     public List<GameObject> enemies;
     public event Action<Enemy> EnemySpawned;
     public event Action<int> WaveCleared;
@@ -33,7 +35,7 @@ public class EnemySpawner : MonoBehaviour
     public void Initialize(Transform playerTransform)
     {
         _playerTransform = playerTransform;
-        _runTimeEnemyData = enemyData;
+        _enemySpawnInterval = enemyData.spawnInterval;
     }
 
 
@@ -54,28 +56,29 @@ public class EnemySpawner : MonoBehaviour
     {
         while (true)
         {
-            Debug.Log($"ENEMY COUNT {enemies.Count*3}");
-            if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies && enemies.Count>=0)
+            if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies)
             {
-                Debug.Log($"Spawning enemies: {_currentWaveMaxEnemies*3}");
-                yield return new WaitForSeconds(_runTimeEnemyData.spawnInterval);
+                yield return new WaitForSeconds(_enemySpawnInterval);
                 SpawnEnemy();
                 
             }
             else
             {
-                Debug.Log($"WAVE CLEARED. Entering to next wave {_currentWave}.");
+                while (aliveEnemies.Count > 0)
+                {
+                    yield return null;
+                }
                 WaveCleared?.Invoke(_currentWave);
-                _runTimeEnemyData.spawnInterval -= _runTimeEnemyData.spawnInterval / 10;
+
+                _enemySpawnInterval *= 0.9f;
                 _enemiesSpawnedThisWave = 0;
                 _currentWave++;
-                _increasePerWave = _oldWaveMaxEnemies * 3/10;
+                _increasePerWave = 2;
                 _oldWaveMaxEnemies = _currentWaveMaxEnemies;
-                Debug.Log($"Old Wave Max Enemies: {_oldWaveMaxEnemies}");
-                _currentWaveMaxEnemies = _oldWaveMaxEnemies + (_increasePerWave * (_currentWave - 1));
-                Debug.Log($"New Wave Max Enemies: {_currentWaveMaxEnemies}");
                 
-                yield return new WaitForSeconds(10);
+                _currentWaveMaxEnemies = _oldWaveMaxEnemies + (_increasePerWave * (_currentWave - 1));
+                
+                yield return new WaitForSeconds(5f);
             }
         }
     }
@@ -83,23 +86,29 @@ public class EnemySpawner : MonoBehaviour
     public void SpawnEnemy()
     {
         var dir2D = Random.insideUnitCircle.normalized;
-        var distance = Random.Range(_runTimeEnemyData.spawnRadiusMin, _runTimeEnemyData.spawnRadiusMax);
+        var distance = Random.Range(enemyData.spawnRadiusMin, enemyData.spawnRadiusMax);
         
         Vector3 spawnPosition = _playerTransform.position + new Vector3(dir2D.x, 0f, dir2D.y) * distance;
-        var newEnemyGameObject = Instantiate(_runTimeEnemyData.prefab, spawnPosition, Quaternion.identity);
+        var newEnemyGameObject = Instantiate(enemyData.prefab, spawnPosition, Quaternion.identity);
         var newEnemy = newEnemyGameObject.GetComponent<Enemy>();
         
         newEnemy.name = $"Enemy_{EnemyCount++}";
         newEnemy.transform.SetParent(transform);
         
-        newEnemy.Initialize(_playerTransform, _runTimeEnemyData);
+        newEnemy.Initialize(_playerTransform, enemyData);
         
-        enemies.Add(newEnemy.gameObject);
+        aliveEnemies.Add(newEnemy);
+        newEnemy.Died += OnEnemyDied;
         _enemiesSpawnedThisWave++;
         
-        Debug.Log($"Enemies spawned this wave {_enemiesSpawnedThisWave*3}");
 
         EnemySpawned?.Invoke(newEnemy);
+    }
+    
+    private void OnEnemyDied(Enemy deadEnemy)
+    {
+        deadEnemy.Died -= OnEnemyDied;
+        aliveEnemies.Remove(deadEnemy);
     }
 
 }

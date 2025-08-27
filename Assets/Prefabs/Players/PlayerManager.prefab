@@ -17,7 +17,6 @@ GameObject:
   - component: {fileID: 5601741200285826176}
   - component: {fileID: -2272718869216519852}
   - component: {fileID: 4265938093376433928}
-  - component: {fileID: 6352283910016731576}
   m_Layer: 7
   m_Name: PlayerManager
   m_TagString: Player
@@ -81,8 +80,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetingSystem: {fileID: 2678777944208626800}
-  muzzle: {fileID: 0}
-  projectilePrefab: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
+  muzzle: {fileID: 6107032722196159768}
+  projectilePrefab: {fileID: 6567041003687074919, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
   projectileSpeed: 40
   fireRate: 0.7
 --- !u!114 &2678777944208626800
@@ -133,11 +132,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40cbcfd97adb4e2ea9d67dbfd22597ce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  movementSpeed: 15
+  movementSpeed: 20
   heartCount: 3
   playerRigidbody: {fileID: 6244836724152162293}
   inputManager: {fileID: 1265167308462311432, guid: 18c411302e79b403f9a084648c662283, type: 3}
-  projectileShooter: {fileID: 6352283910016731576}
+  projectileShooter: {fileID: 774516014209900212}
   playerLevel: {fileID: -2272718869216519852}
   animator: {fileID: 8589538020646069336}
   levelUpParticleEffectPrefab: {fileID: 6331275906715107345, guid: 690951f4781b19649bc5c7892414ff37, type: 3}
@@ -176,7 +175,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12fb3a7381e954fabad03c4fd65f0e27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectileShooter: {fileID: 6352283910016731576}
+  projectileShooter: {fileID: -7035529286644702101, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
+  levelUpUI: {fileID: 3156596664864617078, guid: 6bf58510bd078452ab29e4be26ec167e, type: 3}
   gainedXp: 0
   baseLevelUpThreshold: 0
   currentLevelUpThreshold: 0
@@ -197,23 +197,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 8589538020646069336}
   target: {fileID: 1780494945192171570, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
---- !u!114 &6352283910016731576
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5206124789583443187}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9af2bcda3dd34b57a4aa9c96147f2f9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetingSystem: {fileID: 2678777944208626800}
-  muzzle: {fileID: 0}
-  projectilePrefab: {fileID: 1776883543802462477, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
-  projectileSpeed: 1
-  fireRate: 1
 --- !u!1001 &8273062757188575754
 PrefabInstance:
   m_ObjectHideFlags: 0

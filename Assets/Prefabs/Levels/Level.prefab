@@ -286,6 +286,7 @@ MonoBehaviour:
   playerManager: {fileID: 2063187256145064901}
   GemFactory: {fileID: 7434894748670132115}
   inputManager: {fileID: 1265167308462311432, guid: 18c411302e79b403f9a084648c662283, type: 3}
+  upgradeManager: {fileID: 8149361698864009255, guid: 762078c3cdc4a4f638576eb123d2809c, type: 3}
 --- !u!1 &5322868301056373968
 GameObject:
   m_ObjectHideFlags: 0

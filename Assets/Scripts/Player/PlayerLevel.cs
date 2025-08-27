@@ -13,6 +13,8 @@ public class PlayerLevel : MonoBehaviour
     [Header("****References****")]
     public ProjectileShooter projectileShooter;
     public static PlayerManager playerManager;
+    public LevelUpUI levelUpUI;
+    public Projectile projectile;
 
     [Header("****PlayerLevel Attributes****")]
     public float gainedXp;
@@ -36,12 +38,14 @@ public class PlayerLevel : MonoBehaviour
     {
         projectileShooter = GetComponent<ProjectileShooter>();
         playerManager = FindObjectOfType<PlayerManager>();
+        levelUpUI = FindObjectOfType<LevelUpUI>();
 
         currentLevel = 1;
         currentXp = 0;
         currentLevelUpThreshold = 100;
     }
 
+    
     public void CollectGem(Gem gem)
     {
 
@@ -56,18 +60,6 @@ public class PlayerLevel : MonoBehaviour
         if (currentXp >= currentLevelUpThreshold)
         {
             LevelUp();
-            if (currentLevel % 4 == 0)
-            {
-                projectileShooter.projectileSpeed += projectileShooter.projectileSpeed / 10;
-                Debug.Log("Projectile Speed Increased by 10%: " + projectileShooter.projectileSpeed);
-                ProjectileSpeedChanged?.Invoke(projectileShooter.projectileSpeed/10);
-            }
-            
-            if (currentLevel % 2 == 0)
-            {
-                projectileShooter.projectilePrefab.projectileDamage += 10f;
-                ProjectileDamageChanged?.Invoke(10f);
-            }
         }
 
         Destroy(gem.gameObject);
@@ -76,11 +68,12 @@ public class PlayerLevel : MonoBehaviour
     public void LevelUp()
     {
         Debug.Log("You got the level up! Fire rate upgraded.");
-        projectileShooter.fireRate -= 0.07f;
         oldLevelUpThreshold = currentLevelUpThreshold;
         _oldLevel = currentLevel;
+        
         bool success = true; 
         SoundManager.PlaySound(SoundType.PlayerLevelUp);
+        
         
         currentLevel++;
         PlayerCurrentLevelChanged?.Invoke(currentLevel);
@@ -90,10 +83,63 @@ public class PlayerLevel : MonoBehaviour
         {
             currentLevelUpThreshold += oldLevelUpThreshold + (currentLevelUpThreshold * 0.11f);
         }
+        
         else
         {
             currentLevelUpThreshold += oldLevelUpThreshold + (currentLevelUpThreshold * 0.06f);;
         }
+        
         CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
+        
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.enabled = false;
+        GameManager.Instance.levelManager.CurrentLevel.enemyManager.enabled = false;
+
+        levelUpUI.Show();
+        var upgrades = GetRandomUpgrades(3);
+        FindObjectOfType<LevelUpUI>().Show(upgrades, ApplyUpgrade);
+
+    }
+    private List<UpgradeType> GetRandomUpgrades(int count)
+    {
+        var all = new List<UpgradeType>
+        {
+            UpgradeType.ProjectileSpeed,
+            UpgradeType.FireRate,
+            UpgradeType.PlayerSpeed,
+            UpgradeType.ProjectileDamage
+        };
+
+        var result = new List<UpgradeType>();
+        for (int i = 0; i < count; i++)
+        {
+            int index = UnityEngine.Random.Range(0, all.Count);
+            result.Add(all[index]);
+            all.RemoveAt(index); 
+        }
+        return result;
+    }
+
+    private void ApplyUpgrade(UpgradeType upgrade)
+    {
+        switch (upgrade)
+        {
+            case UpgradeType.ProjectileSpeed:
+                projectileShooter.projectileSpeed += 10f;
+                ProjectileSpeedChanged?.Invoke(10f);
+                break;
+
+            case UpgradeType.FireRate:
+                projectileShooter.fireRate = Mathf.Max(0.1f, projectileShooter.fireRate - 0.07f);
+                break;
+
+            case UpgradeType.PlayerSpeed:
+                playerManager.movementSpeed += 3f;
+                break;
+
+            case UpgradeType.ProjectileDamage:
+                projectileShooter.projectileDamage += 10f;
+                ProjectileDamageChanged?.Invoke(10f);
+                break;
+        }
     }
 }
