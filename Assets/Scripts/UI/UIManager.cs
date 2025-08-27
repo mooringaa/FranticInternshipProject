@@ -68,7 +68,7 @@ public class UIManager : MonoBehaviour
             
             case GameState.Gameplay:
                 gameplayUI.Show();
-                MusicManager.PlayTrack(MusicType.LambOfGod1);
+                MusicManager.PlayTrack(MusicType.KnifeParty1);
                 break;
             
             case GameState.PauseMenu:

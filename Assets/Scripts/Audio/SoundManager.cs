@@ -28,6 +28,8 @@ public class SoundManager : MonoBehaviour
     private static SoundManager _instance;
     private AudioSource _audioSource;
     
+    private float _soundVolume = 1f; 
+    
     private void Awake()
     {
         _instance = this;
@@ -38,8 +40,17 @@ public class SoundManager : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
     }
     
-    public static void PlaySound(SoundType sound, float volume = 1)
+    public static void PlaySound(SoundType sound, float volumeOverride = -1f)
     {
+        if (_instance == null) return;
+
+        float volume = (volumeOverride >= 0) ? volumeOverride : _instance._soundVolume;
         _instance._audioSource.PlayOneShot(_instance._soundList[(int)sound], volume);
+    }
+
+    public static void SetVolume(float volume)
+    {
+        if (_instance == null) return;
+        _instance._soundVolume = Mathf.Clamp01(volume);
     }
 }

@@ -16,10 +16,10 @@ MonoBehaviour:
   enemyType: 3
   maxHealth: 90
   speed: 4
-  spawnInterval: 0.60788345
+  spawnInterval: 0.000645035
   spawnRadiusMin: 50
   spawnRadiusMax: 80
   gemColor: {r: 0.6132076, g: 0.2501972, b: 0.2285066, a: 1}
   gemScale: 0.85
   gemXp: 45
-  prefab: {fileID: 5985505104300876053, guid: 81b4b5d411fc345f9bd8db1948e9404c, type: 3}
+  prefab: {fileID: 6887337768151743208, guid: 9d4a366132e154c6085b940763eff9fc, type: 3}

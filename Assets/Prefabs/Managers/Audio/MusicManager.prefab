@@ -48,7 +48,7 @@ MonoBehaviour:
   _musicList:
   - {fileID: 8300000, guid: 230e720b219894f698b00763bf0ffe1e, type: 3}
   - {fileID: 8300000, guid: c08c18f2b9eca496d854cf0034dea7b5, type: 3}
-  - {fileID: 8300000, guid: 0db464adf37fb4a2cac90fa0b64a1d17, type: 3}
+  - {fileID: 8300000, guid: a98e0544356884afaa21d1d45c0f5e82, type: 3}
   - {fileID: 8300000, guid: 693d61956739443c89148228ceacddf8, type: 3}
 --- !u!82 &7652320350331508449
 AudioSource:

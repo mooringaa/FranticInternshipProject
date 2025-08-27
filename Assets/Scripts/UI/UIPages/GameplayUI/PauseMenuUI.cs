@@ -13,8 +13,12 @@ public class PauseMenuUI : UIPage
     public Slider soundVolumeSlider;
     public Slider musicVolumeSlider;
 
+    public Button nextTrackButton;
+    public Button previousTrackButton;
+
     public event Action OnContinueButtonClicked;
     public event Action OnRestartButtonClicked;
+
     private void Awake()
     {
         SubscribeEvents();
@@ -24,6 +28,18 @@ public class PauseMenuUI : UIPage
     {
         continueButton.onClick.AddListener(ContinueButtonClicked);
         restartButton.onClick.AddListener(RestartButtonClicked);
+
+        nextTrackButton.onClick.AddListener(() => MusicManager.NextTrack());
+        previousTrackButton.onClick.AddListener(() => MusicManager.PreviousTrack());
+
+        musicVolumeSlider.onValueChanged.AddListener((v) => MusicManager.SetVolume(v));
+        musicVolumeSlider.value = 1f;
+        
+        musicVolumeSlider.onValueChanged.AddListener((v) => MusicManager.SetVolume(v));
+        musicVolumeSlider.value = 1f;
+
+        soundVolumeSlider.onValueChanged.AddListener((v) => SoundManager.SetVolume(v));
+        soundVolumeSlider.value = 1f;
     }
 
     private void ContinueButtonClicked()
@@ -50,6 +66,12 @@ public class PauseMenuUI : UIPage
     {
         continueButton.onClick.RemoveListener(ContinueButtonClicked);
         restartButton.onClick.RemoveListener(RestartButtonClicked);
+
+        nextTrackButton.onClick.RemoveAllListeners();
+        previousTrackButton.onClick.RemoveAllListeners();
+        musicVolumeSlider.onValueChanged.RemoveAllListeners();
+        
+        soundVolumeSlider.onValueChanged.RemoveAllListeners();
     }
 
     private void Show()
