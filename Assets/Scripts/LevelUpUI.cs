@@ -25,7 +25,7 @@ public class LevelUpUI : UIPage
 
         float moveDistance = 200f; 
         float delayBetween = 0.1f; 
-        float animationDuration = 0.4f;
+        float animationDuration = 0.01f;
 
         Sequence seq = DOTween.Sequence();
 
@@ -43,7 +43,7 @@ public class LevelUpUI : UIPage
 
             RectTransform rt = btn.GetComponent<RectTransform>();
 
-            Vector3 targetPos = new Vector3(i * 250f, 0, 0); 
+            Vector3 targetPos = new Vector3(0, (i-1) * 500f, 0); 
             Vector3 startPos = targetPos + new Vector3(-moveDistance, 0, 0);
             rt.localPosition = startPos;
 
