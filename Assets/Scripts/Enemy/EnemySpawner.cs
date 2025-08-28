@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
-public class EnemySpawner : MonoBehaviour
+public class EnemySpawner : MonoBehaviour, IPausable
 {
     public static int EnemyCount = 1;
     
@@ -29,13 +29,15 @@ public class EnemySpawner : MonoBehaviour
     public List<GameObject> enemies;
     public event Action<Enemy> EnemySpawned;
     public event Action<int> WaveCleared;
-    
+    public bool IsPaused { get; set; }
+
     public int WavesCleared => _currentWave - 1; 
 
     public void Initialize(Transform playerTransform)
     {
         _playerTransform = playerTransform;
         _enemySpawnInterval = enemyData.spawnInterval;
+        RegisterToPauseManager();
     }
 
 
@@ -54,6 +56,7 @@ public class EnemySpawner : MonoBehaviour
 
     public IEnumerator SpawnEnemyLoop()
     {
+           
         while (true)
         {
             if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies)
@@ -111,4 +114,22 @@ public class EnemySpawner : MonoBehaviour
         aliveEnemies.Remove(deadEnemy);
     }
 
+    public void OnPause()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void OnResume()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void RegisterToPauseManager()
+    {
+    }
+
+    public void UnregisterToPauseManager()
+    {
+        throw new NotImplementedException();
+    }
 }

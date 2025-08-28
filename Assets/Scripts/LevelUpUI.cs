@@ -25,7 +25,7 @@ public class LevelUpUI : UIPage
 
         float moveDistance = 200f; 
         float delayBetween = 0.1f; 
-        float animationDuration = 0.01f;
+        float animationDuration = 0.2f;
 
         Sequence seq = DOTween.Sequence();
 
@@ -61,8 +61,8 @@ public class LevelUpUI : UIPage
 
             btnCanvas.DOFade(1f, animationDuration).SetUpdate(true);
         }
-        
         PauseManager.Pause();
+
     }
 
 

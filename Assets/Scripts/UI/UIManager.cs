@@ -43,7 +43,7 @@ public class UIManager : MonoBehaviour
     
     //PAUSE MENU UI
     private void OnContinueButtonClicked()
-    {
+    { 
         PauseManager.Resume();
         pauseMenuUI.Hide();
     }

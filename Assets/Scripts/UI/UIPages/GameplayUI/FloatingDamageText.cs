@@ -15,6 +15,9 @@ public class FloatingDamageText : MonoBehaviour
 
         Sequence seq = DOTween.Sequence();
         seq.Append(transform.DOMoveY(transform.position.y + 4f, 0.9f).SetEase(Ease.OutQuad));
-        seq.Join(floatingDamageTextComponent.DOFade(0f, 1.45f));
+        seq.Join(floatingDamageTextComponent.DOFade(0f, 1.45f)).OnComplete(() =>
+        {
+            Destroy(gameObject);
+        });
     }
 }
