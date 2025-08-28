@@ -253,8 +253,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Play
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8a2e2ad6c51f343b3812a97fe1e51c05, type: 2}
-  m_sharedMaterial: {fileID: 4596076232433771526, guid: 8a2e2ad6c51f343b3812a97fe1e51c05, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d30d0d1627dcf46ab83ed993c7983f54, type: 2}
+  m_sharedMaterial: {fileID: 6838375218204042942, guid: d30d0d1627dcf46ab83ed993c7983f54, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -278,8 +278,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 154.7
-  m_fontSizeBase: 154.7
+  m_fontSize: 110
+  m_fontSizeBase: 110
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

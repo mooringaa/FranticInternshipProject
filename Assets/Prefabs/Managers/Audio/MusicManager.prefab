@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1812682257213758537}
-  - component: {fileID: 2764694187503327425}
+  - component: {fileID: 4131646921837503205}
   - component: {fileID: 7652320350331508449}
   m_Layer: 0
   m_Name: MusicManager
@@ -33,7 +33,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2764694187503327425
+--- !u!114 &4131646921837503205
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

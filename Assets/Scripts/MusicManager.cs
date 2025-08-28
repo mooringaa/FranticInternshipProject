@@ -75,7 +75,6 @@ public class MusicManager : MonoBehaviour
         _instance._isPlaying = true;
     }
 
-    // --- Public Controls ---
     public static void Play() => _instance._isPlaying = true;
 
     public static void Stop()
@@ -99,14 +98,8 @@ public class MusicManager : MonoBehaviour
         _instance._isPlaying = true;
     }
 
-
     public static void SetVolume(float volume)
     {
         _instance._audioSource.volume = Mathf.Clamp01(volume);
     }
- 
-    //PlayTrack method should be SelectTrack but another method should select it.
-    //Panel Menu UI will know MusicManager and user should be able to pass between tracks
-    //and toggle the float volume
-    
 }

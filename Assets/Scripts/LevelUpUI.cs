@@ -61,7 +61,8 @@ public class LevelUpUI : UIPage
 
             btnCanvas.DOFade(1f, animationDuration).SetUpdate(true);
         }
-        Time.timeScale = 0f;
+        
+        PauseManager.Pause();
     }
 
 
@@ -85,12 +86,10 @@ public class LevelUpUI : UIPage
     private void Hide()
     {
         gameObject.SetActive(false);
-        Time.timeScale = 1f; 
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
         
-        GameManager.Instance.levelManager.CurrentLevel.playerManager.enabled = true;
-        GameManager.Instance.levelManager.CurrentLevel.enemyManager.enabled = true;
+        PauseManager.Resume();
     }
 }

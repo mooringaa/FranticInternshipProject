@@ -35,4 +35,9 @@ public class InputManager : MonoBehaviour
     {
         return joystick.Vertical;
     }
+
+    public void PauseGameplay()
+    {
+        
+    }
 }

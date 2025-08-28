@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
-public class PlayerManager : MonoBehaviour
+public class PlayerManager : MonoBehaviour, IPausable
 {
     [Header("****Player Attributes****")]
     public float movementSpeed = 20f;
@@ -15,6 +15,8 @@ public class PlayerManager : MonoBehaviour
     public ProjectileShooter projectileShooter;
     public PlayerLevel playerLevel;
     
+    public bool IsPaused { get; set; }
+    
     private bool _isActive;
     public Animator animator;
     
@@ -25,7 +27,8 @@ public class PlayerManager : MonoBehaviour
 
     public GameObject levelUpParticleEffectPrefab;
     private GameObject _activeParticleInstance;
-    
+
+    private float _speedBeforePause;
     
     private void Awake()
     {
@@ -47,34 +50,47 @@ public class PlayerManager : MonoBehaviour
     public void StartGameplay()
     {
         _isActive = true;
-        if (!projectileShooter)
-        {
-            projectileShooter = GetComponent<ProjectileShooter>();
-            if (!projectileShooter)
-            {
-                Debug.LogError("No projectile shooter assigned to player");
-            }
-        }
-        projectileShooter.StartShooting();
+        IsPaused = false;
+
+        RegisterToPauseManager();
     }
 
     public void FinishGameplay()
     {
         _isActive = false;
-        if (projectileShooter)
-        {
-            projectileShooter.StopShooting();
-        }
     }
-
+    
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            PauseManager.Pause();
+        }
+        
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            PauseManager.Resume();
+        }
+        
+        if(!_isActive)
+            return;
+        
+        if(IsPaused)
+            return;
+        
+        projectileShooter.UpdateTick();
+    }
+    
     private void FixedUpdate()
     {
         if (!_isActive)
             return;
-
+        
+        if(IsPaused)
+            return;
+        
         Move();
     }
-
     
     private void Move()
     {
@@ -98,6 +114,9 @@ public class PlayerManager : MonoBehaviour
     private void TakeDamage()
     {
         if (!_isActive)
+            return;
+        
+        if(IsPaused)
             return;
         
         SetPlayerTakeDamageAnimation();
@@ -165,11 +184,11 @@ public class PlayerManager : MonoBehaviour
     {
         if (other.gameObject.TryGetComponent<Enemy>(out var collidedEnemy))
         {
-            collidedEnemy.transform.DOScale(0, 0.02f).OnComplete(() =>
-            {
-                CollidedWithEnemy?.Invoke(collidedEnemy);
-                TakeDamage();
-            });
+            if(collidedEnemy.IsDead)
+                return;
+            
+            TakeDamage();
+            CollidedWithEnemy?.Invoke(collidedEnemy);
         }
     }
 
@@ -211,4 +230,35 @@ public class PlayerManager : MonoBehaviour
     {
         animator.SetTrigger("LevelUp");
     }
+
+    public void PauseGameplay()
+    {
+        
+    }
+
+    public void OnPause()
+    {
+        IsPaused = true;
+        
+        _speedBeforePause = animator.speed;
+        animator.speed = 0;
+    }
+
+    public void OnResume()
+    {
+        IsPaused = false;
+        
+        animator.speed = _speedBeforePause;
+    }
+
+    public void RegisterToPauseManager()
+    {
+        PauseManager.AddPausable(this);
+    }
+
+    public void UnregisterToPauseManager()
+    {
+        PauseManager.RemovePausable(this);
+    }
+
 }

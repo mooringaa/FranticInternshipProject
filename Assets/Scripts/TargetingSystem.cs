@@ -14,7 +14,7 @@ public class TargetingSystem : MonoBehaviour
     
     public Enemy CurrentTarget { get; private set; }
     
-    void Awake()
+    private void Awake()
     {
         if (!playerFollowCamera)
         {
@@ -22,7 +22,7 @@ public class TargetingSystem : MonoBehaviour
         }
     }
 
-    void Update()
+    public void UpdateTick()
     {
         _scanTimer -= Time.deltaTime;
         if (_scanTimer <= 0)
@@ -32,7 +32,7 @@ public class TargetingSystem : MonoBehaviour
         }
     }
 
-    Enemy FindClosestVisibleEnemy()
+    private Enemy FindClosestVisibleEnemy()
     {
         if (enemyManager == null || enemyManager.enemies == null || enemyManager.enemies.Count == 0)
         {

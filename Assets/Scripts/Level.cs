@@ -69,4 +69,10 @@ public class Level : MonoBehaviour
         playerManager.CollidedWithEnemy -= enemyManager.OnEnemyCollidedWithPlayer;
         playerManager.PlayerDied -= OnPlayerDied;
     }
+
+    public void PauseGameplay()
+    {
+        playerManager.PauseGameplay();
+        enemyManager.PauseGameplay();
+    }
 }

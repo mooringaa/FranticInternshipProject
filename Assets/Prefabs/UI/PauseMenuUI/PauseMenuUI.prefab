@@ -228,8 +228,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Game Paused
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
-  m_sharedMaterial: {fileID: -5276751202801978906, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: d30d0d1627dcf46ab83ed993c7983f54, type: 2}
+  m_sharedMaterial: {fileID: 6838375218204042942, guid: d30d0d1627dcf46ab83ed993c7983f54, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -968,8 +968,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
-  m_sharedMaterial: {fileID: -5276751202801978906, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b083353713a004667b46ae54c36ee442, type: 2}
+  m_sharedMaterial: {fileID: 9080349520676896648, guid: b083353713a004667b46ae54c36ee442, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1334,8 +1334,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Restart
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
-  m_sharedMaterial: {fileID: -5276751202801978906, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b083353713a004667b46ae54c36ee442, type: 2}
+  m_sharedMaterial: {fileID: 9080349520676896648, guid: b083353713a004667b46ae54c36ee442, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

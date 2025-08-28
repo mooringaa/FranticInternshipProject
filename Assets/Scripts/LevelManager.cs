@@ -54,4 +54,12 @@ public class LevelManager : MonoBehaviour
 
         Destroy(CurrentLevel.gameObject);
     }
+
+    public void PauseGameplay()
+    {
+        if (!CurrentLevel)
+            return;
+
+        CurrentLevel.PauseGameplay();
+    }
 }

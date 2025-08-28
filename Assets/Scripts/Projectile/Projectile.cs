@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 
 
-public class Projectile : MonoBehaviour
+public class Projectile : MonoBehaviour, IPausable
 {
     public float baseProjectileDamage = 45;
     private float _currentDamage; //runtime damage
@@ -17,10 +17,14 @@ public class Projectile : MonoBehaviour
     private bool _isActive;
     private static int order = 0;
     
+    private Vector3 _velocityBeforePause;
+    
     public void Initialize(float damage)
     {
         _isActive = true;
         _currentDamage = damage;
+        
+        RegisterToPauseManager();
     }
     
     private void Start()
@@ -50,15 +54,20 @@ public class Projectile : MonoBehaviour
         TrailRenderer trail = GetComponent<TrailRenderer>();
         if (trail != null)
         {
-            trail.transform.SetParent(null); // detach so it can finish
+            trail.transform.SetParent(null);
             trail.autodestruct = true;
         }
+        
+        UnregisterToPauseManager();
         Destroy(gameObject);
     }
 
     private void Update()
     {
         if (!_isActive)
+            return;
+        
+        if(IsPaused)
             return;
 
         _currentLifetime += Time.deltaTime;
@@ -74,5 +83,31 @@ public class Projectile : MonoBehaviour
             Deactive();
             collidedEnemy.TakeDamage(_currentDamage);
         }
+    }
+
+    public bool IsPaused { get; set; }
+    public void OnPause()
+    {
+        IsPaused = true;
+
+        _velocityBeforePause = _rb.velocity;
+        _rb.velocity = Vector3.zero;
+    }
+
+    public void OnResume()
+    {
+        IsPaused = false;
+        
+        _rb.velocity = _velocityBeforePause;
+    }
+
+    public void RegisterToPauseManager()
+    {
+        PauseManager.AddPausable(this);
+    }
+
+    public void UnregisterToPauseManager()
+    {
+        PauseManager.RemovePausable(this);
     }
 }

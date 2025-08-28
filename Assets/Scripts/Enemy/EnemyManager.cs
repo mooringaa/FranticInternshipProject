@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 
 public class EnemyManager : MonoBehaviour
@@ -140,5 +141,10 @@ public class EnemyManager : MonoBehaviour
     public void OnEnemyCollidedWithPlayer(Enemy enemyCollidedWithPlayer)
     {
         enemyCollidedWithPlayer.Die();
+    }
+
+    public void PauseGameplay()
+    {
+        
     }
 }

@@ -286,7 +286,6 @@ MonoBehaviour:
   playerManager: {fileID: 2063187256145064901}
   GemFactory: {fileID: 7434894748670132115}
   inputManager: {fileID: 1265167308462311432, guid: 18c411302e79b403f9a084648c662283, type: 3}
-  upgradeManager: {fileID: 8149361698864009255, guid: 762078c3cdc4a4f638576eb123d2809c, type: 3}
 --- !u!1 &5322868301056373968
 GameObject:
   m_ObjectHideFlags: 0
@@ -400,18 +399,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3391252482049602424}
     m_Modifications:
-    - target: {fileID: 450014061721663769, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-      propertyPath: projectileManager
-      value: 
-      objectReference: {fileID: 4853083749953679758, guid: 3c286741c526f4236bd48cf89e992fd3, type: 3}
-    - target: {fileID: 450014061721663769, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-      propertyPath: projectileShooter
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2678777944208626800, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-      propertyPath: cam
-      value: 
-      objectReference: {fileID: 7490637850222672390}
     - target: {fileID: 2678777944208626800, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
       propertyPath: enemyManager
       value: 
@@ -460,13 +447,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 0}
-    m_RemovedGameObjects:
-    - {fileID: 4445504679997458400, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-    - {fileID: 6076924767237414253, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-    - {fileID: 6969761679816041995, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
-    - {fileID: -3922174567088785682, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 79238dc2fd16442c99a85e7394ab7fcb, type: 3}
@@ -632,11 +614,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 44b8a11d61bd04055a2ac93cfad5f518, type: 3}
---- !u!20 &7490637850222672390 stripped
-Camera:
-  m_CorrespondingSourceObject: {fileID: 4457675292690454467, guid: 44b8a11d61bd04055a2ac93cfad5f518, type: 3}
-  m_PrefabInstance: {fileID: 6496670609320684997}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7597392581800968092 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3695083868582875737, guid: 44b8a11d61bd04055a2ac93cfad5f518, type: 3}

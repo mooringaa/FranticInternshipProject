@@ -37,14 +37,14 @@ public class UIManager : MonoBehaviour
 
     private void OnPauseButtonClicked()
     {
-        Time.timeScale = 0;
+        PauseManager.Pause();
         pauseMenuUI.Show();
     }
     
     //PAUSE MENU UI
     private void OnContinueButtonClicked()
     {
-        Time.timeScale = 1;
+        PauseManager.Resume();
         pauseMenuUI.Hide();
     }
 
@@ -52,7 +52,7 @@ public class UIManager : MonoBehaviour
     {
         pauseMenuUI.Hide();
         gameManager.EndGameplayCompletely();
-        Time.timeScale = 1;
+        PauseManager.Resume();
     }
     
     private void OnGameStateChanged(GameState oldGameState, GameState newGameState)

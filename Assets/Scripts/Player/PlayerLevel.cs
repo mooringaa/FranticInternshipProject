@@ -12,93 +12,84 @@ public class PlayerLevel : MonoBehaviour
     
     [Header("****References****")]
     public ProjectileShooter projectileShooter;
-    public static PlayerManager playerManager;
+    private static PlayerManager _playerManager;
     public LevelUpUI levelUpUI;
-    public Projectile projectile;
 
     [Header("****PlayerLevel Attributes****")]
-    public float gainedXp;
-    public float baseLevelUpThreshold;
     [SerializeField] public float currentLevelUpThreshold;
-    [SerializeField] public float currentXp;
+    [SerializeField] public float currentLevelXp;
     
     [SerializeField] public int currentLevel = 0;
-
-    private int _oldLevel;
-    public float oldLevelUpThreshold;
-
+    
     public event Action<int> PlayerCurrentLevelChanged;
-    public event Action<float> CurrentPlayerXpChanged;
-    public event Action<float> CurrentLevelUpThresholdChanged;
-
+    public event Action<float, float, bool> CurrentPlayerXpChanged;
     public event Action<float> ProjectileSpeedChanged;
     public event Action<float> ProjectileDamageChanged;
     
     private void Start()
     {
         projectileShooter = GetComponent<ProjectileShooter>();
-        playerManager = FindObjectOfType<PlayerManager>();
+        _playerManager = FindObjectOfType<PlayerManager>();
         levelUpUI = FindObjectOfType<LevelUpUI>();
 
         currentLevel = 1;
-        currentXp = 0;
+        currentLevelXp = 0;
         currentLevelUpThreshold = 100;
     }
-
     
     public void CollectGem(Gem gem)
     {
-
         Debug.Log("Gem collected!");
         SoundManager.PlaySound(SoundType.PlayerCollectGem);
-        var oldTotalXp = currentXp;
-        currentXp += gem.gemXpValue;
-        gainedXp = currentXp - oldTotalXp;
-        
-        CurrentPlayerXpChanged?.Invoke(currentXp);
 
-        if (currentXp >= currentLevelUpThreshold)
+        var gainedExp = gem.gemXpValue;
+        var isLevelUp = false;
+        
+        // Gonna level up
+        if (currentLevelXp + gainedExp >= currentLevelUpThreshold)
         {
-            LevelUp();
+            isLevelUp = true;
+            
+            var remainigExp = currentLevelXp + gainedExp - currentLevelUpThreshold;
+            
+            currentLevelXp = remainigExp;
+            
+            SoundManager.PlaySound(SoundType.PlayerLevelUp);
+        
+            currentLevel++;
+            
+            PlayerCurrentLevelChanged?.Invoke(currentLevel);
+            _playerManager.RenewHealth();
+
+            if (currentLevel < 5)
+            {
+                currentLevelUpThreshold += currentLevelUpThreshold * 0.11f;
+            }
+        
+            else
+            {
+                currentLevelUpThreshold += currentLevelUpThreshold * 0.06f;
+            }
+        
+            GameManager.Instance.PauseGameplay();
+        
+            levelUpUI.Show();
+            var upgrades = GetRandomUpgrades(3);
+            FindObjectOfType<LevelUpUI>().Show(upgrades, ApplyUpgrade);
         }
-
-        Destroy(gem.gameObject);
-    }
-
-    public void LevelUp()
-    {
-        Debug.Log("You got the level up! Fire rate upgraded.");
-        oldLevelUpThreshold = currentLevelUpThreshold;
-        _oldLevel = currentLevel;
-        
-        bool success = true; 
-        SoundManager.PlaySound(SoundType.PlayerLevelUp);
-        
-        
-        currentLevel++;
-        PlayerCurrentLevelChanged?.Invoke(currentLevel);
-        playerManager.RenewHealth();
-
-        if (currentLevel < 5)
-        {
-            currentLevelUpThreshold += oldLevelUpThreshold + (currentLevelUpThreshold * 0.11f);
-        }
-        
+        // Gonna stay at the same level
         else
         {
-            currentLevelUpThreshold += oldLevelUpThreshold + (currentLevelUpThreshold * 0.06f);;
+            currentLevelXp += gainedExp;
         }
-        
-        CurrentLevelUpThresholdChanged?.Invoke(currentLevelUpThreshold);
-        
-        GameManager.Instance.levelManager.CurrentLevel.playerManager.enabled = false;
-        GameManager.Instance.levelManager.CurrentLevel.enemyManager.enabled = false;
 
-        levelUpUI.Show();
-        var upgrades = GetRandomUpgrades(3);
-        FindObjectOfType<LevelUpUI>().Show(upgrades, ApplyUpgrade);
-
+        var progress = currentLevelXp / currentLevelUpThreshold;
+        
+        CurrentPlayerXpChanged?.Invoke(progress, gainedExp,isLevelUp);
+        
+        Destroy(gem.gameObject);
     }
+    
     private List<UpgradeType> GetRandomUpgrades(int count)
     {
         var all = new List<UpgradeType>
@@ -133,7 +124,7 @@ public class PlayerLevel : MonoBehaviour
                 break;
 
             case UpgradeType.PlayerSpeed:
-                playerManager.movementSpeed += 3f;
+                _playerManager.movementSpeed += 3f;
                 break;
 
             case UpgradeType.ProjectileDamage:

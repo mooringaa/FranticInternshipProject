@@ -44,6 +44,13 @@ public class GameManager : MonoBehaviour
 
     public void StartGameplay()
     {
+
+#if !UNITY_EDITOR
+         Application.targetFrameRate = 60;
+#else 
+        Application.targetFrameRate = 144;
+#endif
+        
         levelManager.StartGameplay();
         inputManager.StartGameplay();
         
@@ -63,6 +70,8 @@ public class GameManager : MonoBehaviour
 
     public void EndGameplayCompletely()
     {
+        PauseManager.Reseting();
+        
         levelManager.EndGameplayCompletely();
         inputManager.EndGameplayCompletely();
         
@@ -86,6 +95,12 @@ public class GameManager : MonoBehaviour
         CurrentGameState = newGameState;
 
         GameStateChanged?.Invoke(oldGameState, CurrentGameState);
+    }
+
+    public void PauseGameplay()
+    {
+        levelManager.PauseGameplay();
+        inputManager.PauseGameplay();
     }
 }
 

@@ -84,6 +84,7 @@ MonoBehaviour:
   projectilePrefab: {fileID: 6567041003687074919, guid: 94ecb93cdb94f4f9193c90c4a216c353, type: 3}
   projectileSpeed: 40
   fireRate: 0.7
+  projectileDamage: 0
 --- !u!114 &2678777944208626800
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96,7 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fd3b7593554b47b4b5562425180016c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyManager: {fileID: 4418348109557362730, guid: 0ba180c141e3e49b5ad1886454150733, type: 3}
+  enemyManager: {fileID: 0}
   playerFollowCamera: {fileID: 0}
   maxRangeForDetectingEnemy: 50
 --- !u!95 &8589538020646069336
@@ -177,6 +178,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   projectileShooter: {fileID: -7035529286644702101, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
   levelUpUI: {fileID: 3156596664864617078, guid: 6bf58510bd078452ab29e4be26ec167e, type: 3}
+  projectile: {fileID: 0}
   gainedXp: 0
   baseLevelUpThreshold: 0
   currentLevelUpThreshold: 0

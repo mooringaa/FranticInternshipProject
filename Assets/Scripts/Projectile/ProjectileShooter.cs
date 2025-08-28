@@ -16,12 +16,11 @@ public class ProjectileShooter : MonoBehaviour {
     public float fireRate = 0.5f;
     public float projectileDamage;
     
-    private Coroutine _loop;
     private bool _active;
     private Enemy _enemy;
     
-    public bool IsDead { get; private set; }
-
+    private float _fireCooldown;
+    
     void Awake()
     {
         if (!muzzle)
@@ -32,50 +31,34 @@ public class ProjectileShooter : MonoBehaviour {
         projectileDamage = projectilePrefab.baseProjectileDamage;
     }
 
-    public void StartShooting()
+    public void UpdateTick()
     {
-        if (_active)
-        {
-            return;
-        }
-        _active =  true;
-        _loop = StartCoroutine(FireLoop());
-    }
+        targetingSystem.UpdateTick();
+        
+        _fireCooldown -= Time.deltaTime;
 
-    private IEnumerator FireLoop()
-    {
-        float delay = fireRate / Mathf.Max(0.01f, fireRate);
-        while (_active)
+        var target = targetingSystem ? targetingSystem.CurrentTarget : null;
+        if (target != null && !target.IsDead)
         {
-            var target = targetingSystem ? targetingSystem.CurrentTarget : null;
-            if (target !=null && !target.IsDead)
+            if (_fireCooldown <= 0f)
             {
                 Fire(target.transform.position);
+                
                 SetPlayerShootAnimation();
 
                 var upperBodyAim = GameManager.Instance.levelManager.CurrentLevel.playerManager
                     .GetComponent<PlayerUpperBodyAim>();
                 upperBodyAim.target = target.transform;
+
+                _fireCooldown = fireRate; // reset cooldown
             }
-            yield return new WaitForSeconds(fireRate);
         }
-    }
-    
-    public void StopShooting()
-    {
-        _active  = false;
-        if (_loop != null)
-        {
-            StopCoroutine(_loop);
-        }
-        _loop = null;
     }
 
     void Fire(Vector3 targetPosition)
     {
         Vector3 projectileSpawnPosition = muzzle.position + Vector3.up * 1f;
         Vector3 direction = (targetPosition - projectileSpawnPosition).normalized;
-
         
         var projectile = Instantiate(projectilePrefab, projectileSpawnPosition, Quaternion.LookRotation(direction));
         projectile.Initialize(projectileDamage);

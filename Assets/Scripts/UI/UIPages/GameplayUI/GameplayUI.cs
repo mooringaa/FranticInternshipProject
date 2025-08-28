@@ -14,7 +14,7 @@ public class GameplayUI : UIPage
     [SerializeField] private Image damageOverlay;
     
     public PlayerLevel playerLevel;
-    public Slider xpBar; 
+    public Image fillImage; 
     
     public TextMeshProUGUI killCountTextComponent;
     public TextMeshProUGUI playerCurrentLevelTextComponent;
@@ -56,8 +56,6 @@ public class GameplayUI : UIPage
             OnPlayerCurrentLevelChanged;
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged +=
             OnCurrentPlayerXpChanged;
-        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentLevelUpThresholdChanged +=
-            OnCurrentLevelUpThresholdChanged;
         
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.WaveCleared += OnWaveCleared;
 
@@ -74,7 +72,7 @@ public class GameplayUI : UIPage
         SubscribeEvents();
 
         killCountTextComponent.SetText("Kills: 0");
-        playerCurrentLevelTextComponent.SetText("Current Level: 1");
+        playerCurrentLevelTextComponent.SetText("Level: 1");
         currentPlayerXpTextComponent.SetText("Xp: 0");
         currentLevelUpThresholdTextComponent.SetText("/ 100");
         
@@ -84,11 +82,8 @@ public class GameplayUI : UIPage
         
         var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
         playerHealthUI.Initialize(initialHp);
-        
-        xpBar.minValue = 0f;
-        xpBar.maxValue = 100f;
-        xpBar.value = 0f;
-        
+
+        fillImage.fillAmount = 0;
         _elapsedTime = 0f;
         _isTimerRunning = true;
     }
@@ -131,8 +126,7 @@ public class GameplayUI : UIPage
 
     private void OnPlayerRenewedHealth(int remainingPlayerHealth)
     {
-        playerHealthUI.Initialize(3);
-
+        playerHealthUI.UpdateHealthUI(3);
     }
     
     private void OnPlayerTookDamage(int remainingPlayerHealth)
@@ -165,8 +159,7 @@ public class GameplayUI : UIPage
 
     private void OnPlayerCurrentLevelChanged(int currentLevel)
     {
-        playerCurrentLevelTextComponent.SetText("Current Level: " + currentLevel);
-        playerHealthUI.Initialize(3);
+        playerCurrentLevelTextComponent.SetText("Level: " + currentLevel);
         
         ShowLevelUpNotice("LEVEL UP!");
     }
@@ -197,16 +190,15 @@ public class GameplayUI : UIPage
             .OnComplete(() => textObj.SetActive(false));
     }
     
-    private void OnCurrentPlayerXpChanged(float currentPlayerXp)
+    private void OnCurrentPlayerXpChanged(float progress, float gainedXp, bool isLevelUp)
     {
-        currentPlayerXpTextComponent.SetText("Current XP: "+currentPlayerXp);
-        float progress = currentPlayerXp % GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.currentLevelUpThreshold;
-
-        xpBar.DOValue(progress, 0.65f);
-        gainedXpNoticeTextComponent.SetText($"{GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.gainedXp}");
+        if (isLevelUp)
+            fillImage.fillAmount = 0;
         
-        ShowGainedXpNotice(GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.gainedXp);
-
+        fillImage.DOFillAmount(progress, 0.65f);
+        gainedXpNoticeTextComponent.SetText($"{gainedXp}");
+        
+        ShowGainedXpNotice(gainedXp);
     }
 
     private void ShowGainedXpNotice(float gainedXp)
@@ -223,17 +215,6 @@ public class GameplayUI : UIPage
         seq.Append(gainedXpNoticeTextComponent.transform.DOLocalMoveY(40f, 1f).SetRelative(true).SetEase(Ease.OutQuad));
         seq.Join(gainedXpNoticeTextComponent.DOFade(0f, 1.3f));
         seq.OnComplete(() => gainedXpNoticeTextComponent.gameObject.SetActive(false));
-    }
-    
-    private void OnCurrentLevelUpThresholdChanged(float currentLevelUpThreshold)
-    {
-        currentLevelUpThresholdTextComponent.SetText("/ "+currentLevelUpThreshold);
-        
-        var oldThreshold = xpBar.maxValue;
-        
-        xpBar.minValue = oldThreshold;      
-        xpBar.maxValue = currentLevelUpThreshold;
-        xpBar.value = xpBar.minValue;
     }
     
     private void OnWaveCleared(int waveNumber)
@@ -319,8 +300,6 @@ public class GameplayUI : UIPage
             GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged -= OnPlayerCurrentLevelChanged;
             GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged -=
             OnCurrentPlayerXpChanged;
-            GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentLevelUpThresholdChanged -=
-            OnCurrentLevelUpThresholdChanged;
             
             GameManager.Instance.levelManager.CurrentLevel.enemyManager.WaveCleared -= OnWaveCleared;
 

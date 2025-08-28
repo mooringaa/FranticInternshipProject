@@ -36,6 +36,8 @@ public class PlayerHealthUI : MonoBehaviour
 
     public void UpdateHealthUI(int remainingPlayerHealth)
     {
+        Debug.Log("Remaininng Health: " + remainingPlayerHealth);
+        
         var totalCount = heartUIElements.Count;
 
         for (int i = 0; i < totalCount; i++)

@@ -6,7 +6,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(CapsuleCollider))]
-public class Enemy : MonoBehaviour
+public class Enemy : MonoBehaviour, IPausable
 {
     [Header("****Enemy Attributes****")] public float speed = 5f;
 
@@ -20,6 +20,7 @@ public class Enemy : MonoBehaviour
     
     private Color originalColor;
     
+    public bool IsPaused { get; set; }
     private bool _isActive;
     private float _currentHealth;
     private float _maxHealth;
@@ -27,6 +28,8 @@ public class Enemy : MonoBehaviour
     public event Action<Enemy> Died;
     public event Action<Gem> GemSpawned;
     [SerializeField] private FloatingDamageText damageTextPrefab;
+
+    private float _animatorSpeedBeforePause;
 
     public bool IsDead { get; private set; }
 
@@ -44,6 +47,8 @@ public class Enemy : MonoBehaviour
     
     public void Initialize(Transform playerTransform, EnemyData data)
     {
+        IsPaused = false;
+        
         enemyData = data;
         _target = playerTransform;
         _currentHealth = enemyData.maxHealth;
@@ -53,11 +58,16 @@ public class Enemy : MonoBehaviour
         
         Rigidbody.isKinematic = false;
         Rigidbody.velocity = Vector3.zero;
+        
+        RegisterToPauseManager();
     }
 
     private void FixedUpdate()
     {
         if (!_isActive)
+            return;
+        
+        if(IsPaused)
             return;
 
         var direction = (_target.position - transform.position).normalized;
@@ -90,6 +100,10 @@ public class Enemy : MonoBehaviour
 
         FlashOnHit();
         _currentHealth -= damage;
+        gameObject.transform.DOScale(1.4f, 0.02f).OnComplete(() =>
+        {
+          gameObject.transform.DOScale(1f, 0.02f);  
+        });
 
         ShowDamageText(damage);
 
@@ -115,6 +129,10 @@ public class Enemy : MonoBehaviour
         if (!_isActive) return;
         _isActive = false;
         
+        Died?.Invoke(this);
+        
+        UnregisterToPauseManager();
+        
         IsDead = true;
         
         Rigidbody.velocity = Vector3.zero;
@@ -125,20 +143,9 @@ public class Enemy : MonoBehaviour
         
         DropGem();
         
-        if (_animator != null)
-        {
-            _animator.SetTrigger("Die");
-        }
-
-        StartCoroutine(HandleDeath());
-        enabled = false;
-    }
-    
-    private IEnumerator HandleDeath()
-    {
-        yield return new WaitForSeconds(1.19f);
-
-        if (enemyRenderer != null)
+        _animator.SetTrigger("Die");
+                
+        DOVirtual.DelayedCall(1f, () =>
         {
             foreach (var mat in enemyRenderer.materials)
             {
@@ -148,22 +155,16 @@ public class Enemy : MonoBehaviour
                     Color targetColor = startColor;
                     targetColor.a = 0f;
 
-                    mat.DOColor(targetColor, 1f).OnComplete(() => {
-                        });
+                    mat.DOColor(targetColor, 1f).OnComplete(() =>
+                    {
+                        Destroy(gameObject);    
+                    });
                 }
-
             }
-        }
-        Died?.Invoke(this);
-
-       
-        yield return new WaitForSeconds(1f);
-
-        Destroy(gameObject);
+        });
     }
-    
 
-    public void DropGem()
+    private void DropGem()
     {
         if (GemFactory.Instance == null)
         {
@@ -185,5 +186,29 @@ public class Enemy : MonoBehaviour
     public void FinishGameplay()
     {
         _isActive = false;
+    }
+
+    public void OnPause()
+    {
+        IsPaused = true;
+        _animatorSpeedBeforePause = _animator.speed;
+        _animator.speed = 0;
+    }
+
+    public void OnResume()
+    {
+        IsPaused  = false;
+
+        _animator.speed = _animatorSpeedBeforePause;
+    }
+
+    public void RegisterToPauseManager()
+    {
+      PauseManager.AddPausable(this);
+    }
+
+    public void UnregisterToPauseManager()
+    {
+        PauseManager.RemovePausable(this);
     }
 }

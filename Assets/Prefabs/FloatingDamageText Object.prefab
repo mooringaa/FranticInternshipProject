@@ -103,7 +103,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: -5276751202801978906, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
+  - {fileID: 9080349520676896648, guid: b083353713a004667b46ae54c36ee442, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -147,15 +147,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
-  m_sharedMaterial: {fileID: -5276751202801978906, guid: 6115fe92b88ee44e3933b07bd204c6a6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: b083353713a004667b46ae54c36ee442, type: 2}
+  m_sharedMaterial: {fileID: 9080349520676896648, guid: b083353713a004667b46ae54c36ee442, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0.6981132, g: 0.43796724, b: 0.43796724, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -178,7 +178,7 @@ MonoBehaviour:
   m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
