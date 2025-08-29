@@ -34,7 +34,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.52, z: 0}
-  m_LocalScale: {x: 3.39, y: 3.3899999, z: 3.3899999}
+  m_LocalScale: {x: 4.068, y: 4.068, z: 4.068}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8450278764314641889}
@@ -160,10 +160,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 1.06
-  m_Height: 2.0405018
+  m_Radius: 0.25
+  m_Height: 1.93
   m_Direction: 1
-  m_Center: {x: 0, y: 0.95232093, z: 0}
+  m_Center: {x: 0, y: 0.91, z: 0.04}
 --- !u!114 &-2272718869216519852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,13 +178,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   projectileShooter: {fileID: -7035529286644702101, guid: 82dd69b56ae98450b9ce9d0c99b9b669, type: 3}
   levelUpUI: {fileID: 3156596664864617078, guid: 6bf58510bd078452ab29e4be26ec167e, type: 3}
-  projectile: {fileID: 0}
-  gainedXp: 0
-  baseLevelUpThreshold: 0
   currentLevelUpThreshold: 0
-  currentXp: 0
+  currentLevelXp: 0
   currentLevel: 0
-  oldLevelUpThreshold: 0
 --- !u!114 &4265938093376433928
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -250,6 +246,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 9fdb82ab98cf04d9684191e9b5e34aab, type: 3}
       propertyPath: m_Name
       value: Running
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 9fdb82ab98cf04d9684191e9b5e34aab, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 9fdb82ab98cf04d9684191e9b5e34aab, type: 3}
       propertyPath: m_Controller
