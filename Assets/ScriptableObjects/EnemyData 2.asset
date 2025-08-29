@@ -15,7 +15,7 @@ MonoBehaviour:
   enemyName: 
   enemyType: 1
   maxHealth: 51
-  speed: 4
+  speed: 8
   spawnInterval: 5
   spawnRadiusMin: 60
   spawnRadiusMax: 78
