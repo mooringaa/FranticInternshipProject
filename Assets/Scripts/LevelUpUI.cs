@@ -39,8 +39,22 @@ public class LevelUpUI : UIPage
             btn.gameObject.SetActive(true);
 
             var btnText = btn.GetComponentInChildren<TMP_Text>();
-            btnText.text = upgrade.ToString();
-
+            switch (upgrade)
+            {
+                case UpgradeType.FireRate:
+                    btnText.text = "Fire Rate";
+                    break;
+                case UpgradeType.ProjectileDamage:
+                    btnText.text = "Projectile Damage";
+                    break;
+                case UpgradeType.ProjectileSpeed:
+                    btnText.text = "Projectile Speed";
+                    break;
+                case UpgradeType.PlayerSpeed:
+                    btnText.text = "Player Speed";
+                    break;
+            }
+            
             CanvasGroup btnCanvas = btn.gameObject.AddComponent<CanvasGroup>();
             btnCanvas.alpha = 0;
 
