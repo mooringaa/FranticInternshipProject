@@ -19,7 +19,7 @@ public class GemFactory : MonoBehaviour
         return Instantiate(gemPrefab);
     }
 
-    private void OnDestroy()
+    public void OnDestroy()
     {
         Instance = null;
     }

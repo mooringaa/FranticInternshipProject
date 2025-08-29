@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
-public class EnemyManager : MonoBehaviour
+public class EnemyManager : MonoBehaviour, IPausable
 {
     [Header("****Lists****")] public List<EnemySpawner> enemySpawners;
     public List<GameObject> enemies;
@@ -28,7 +28,6 @@ public class EnemyManager : MonoBehaviour
     public void Initialize(PlayerManager playerManager)
     {
         _playerManager = playerManager;
-
         InitializeEnemySpawners();
     }
 
@@ -38,6 +37,7 @@ public class EnemyManager : MonoBehaviour
         _enemies = new List<Enemy>();
 
         killedEnemyCount = 0;
+        ResumeGameplay();
 
         ActivateEnemySpawners();
     }
@@ -50,6 +50,7 @@ public class EnemyManager : MonoBehaviour
         }
 
         DeactivateEnemySpawners();
+        PauseGameplay();
     }
 
     public void EndTheGameplayCompletely()
@@ -110,6 +111,7 @@ public class EnemyManager : MonoBehaviour
         if (_activeSpawnersFinished >= enemySpawners.Count)
         {
             _activeSpawnersFinished = 0;
+            _wavesCleared++; 
             WaveCleared?.Invoke(waveNumber);
         }
     }
@@ -145,6 +147,32 @@ public class EnemyManager : MonoBehaviour
 
     public void PauseGameplay()
     {
-        
+        OnPause();
+    }
+
+    public void ResumeGameplay()
+    {
+        OnResume();
+    }
+    public bool IsPaused { get; set; }
+
+    public void OnPause()
+    {
+        IsPaused = true;
+    }
+
+    public void OnResume()
+    {
+        IsPaused = false;
+    }
+
+    public void RegisterToPauseManager()
+    {
+        PauseManager.AddPausable(this);
+    }
+
+    public void UnregisterToPauseManager()
+    {
+        PauseManager.RemovePausable(this);
     }
 }

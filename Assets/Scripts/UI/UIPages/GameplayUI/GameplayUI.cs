@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class GameplayUI : UIPage
+public class GameplayUI : UIPage, IPausable
 {
     
     [Header("Damage Effect")]
@@ -32,15 +32,18 @@ public class GameplayUI : UIPage
     
     private Coroutine _levelUpNoticeCoroutine;
     private float _elapsedTime;
-    private bool _isTimerRunning;
 
 
     public Button pauseButton;
+    
     public event Action OnPauseButtonClicked;
     
+    public bool IsPaused { get; set; }
     private void Awake()
     {
+        IsPaused = false;
         playerLevel = GetComponent<PlayerLevel>();
+        RegisterToPauseManager();
     }
     private void SubscribeEvents()
     {
@@ -85,18 +88,18 @@ public class GameplayUI : UIPage
 
         fillImage.fillAmount = 0;
         _elapsedTime = 0f;
-        _isTimerRunning = true;
     }
     
     private void PauseButtonClicked()
     {
+        OnPause();
         SoundManager.PlaySound(SoundType.ClickButton);
         OnPauseButtonClicked?.Invoke();
     }
     
     private void Update()
     {
-        if (_isTimerRunning)
+        if (!IsPaused)
         {
             _elapsedTime += Time.deltaTime;
             UpdateTimerUI();
@@ -115,11 +118,11 @@ public class GameplayUI : UIPage
         if (newState == GameState.Gameplay)
         {
             _elapsedTime = 0f;
-            _isTimerRunning = true;
+            IsPaused = false;
         }
         else
         {
-            _isTimerRunning = false;
+            IsPaused = true;
         }
     }
     
@@ -150,6 +153,7 @@ public class GameplayUI : UIPage
     protected override void OnHide()
     {
         UnsubscribeEvents();
+        UnregisterToPauseManager();
     }
 
     private void OnEnemyDied(int killCount)
@@ -307,5 +311,26 @@ public class GameplayUI : UIPage
                 OnProjectileDamageChanged;
             GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.ProjectileSpeedChanged -=
                 OnProjectileSpeedChanged;
+    }
+    
+    public void OnPause()
+    {
+        IsPaused = true;
+    }
+
+    public void OnResume()
+    { 
+        IsPaused = false;
+        
+    }
+
+    public void RegisterToPauseManager()
+    {
+        PauseManager.AddPausable(this);
+    }
+
+    public void UnregisterToPauseManager()
+    {
+        PauseManager.RemovePausable(this);
     }
 }

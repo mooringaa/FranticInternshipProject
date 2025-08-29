@@ -40,6 +40,7 @@ public class GameManager : MonoBehaviour
     {
         levelManager.Initialize();
         inputManager.Initialize();
+        ResumeGameplay();
     }
 
     public void StartGameplay()
@@ -99,8 +100,14 @@ public class GameManager : MonoBehaviour
 
     public void PauseGameplay()
     {
-        levelManager.PauseGameplay();
+        levelManager.PauseGameplay(); 
         inputManager.PauseGameplay();
+    }
+
+    public void ResumeGameplay()
+    {
+        levelManager.ResumeGameplay();
+        inputManager.ResumeGameplay();
     }
 }
 

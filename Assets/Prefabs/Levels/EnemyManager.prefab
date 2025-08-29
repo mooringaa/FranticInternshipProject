@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyData: {fileID: 11400000, guid: 30d12b87c5bfe4521b5eeaf08c096884, type: 2}
+  aliveEnemies: []
   enemies: []
 --- !u!1 &1912521678147252828
 GameObject:
@@ -91,6 +92,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyData: {fileID: 11400000, guid: 2918792dce7334ff6b371b8a5641a537, type: 2}
+  aliveEnemies: []
   enemies: []
 --- !u!1 &3121700708142552844
 GameObject:
@@ -137,6 +139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyData: {fileID: 11400000, guid: d95b4269d358745a6a772caf59fb8562, type: 2}
+  aliveEnemies: []
   enemies: []
 --- !u!1 &3158667081310454788
 GameObject:
@@ -243,4 +246,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyData: {fileID: 11400000, guid: 7a278a70e25cc44bfaf25a164f6c053a, type: 2}
+  aliveEnemies: []
   enemies: []

@@ -16,6 +16,9 @@ public class LevelUpUI : UIPage
     
     public void Show(List<UpgradeType> upgrades, Action<UpgradeType> onUpgradeSelected)
     {
+
+        Show();
+        
         gameObject.SetActive(true);
         _onUpgradeSelected = onUpgradeSelected;
 
@@ -61,7 +64,6 @@ public class LevelUpUI : UIPage
 
             btnCanvas.DOFade(1f, animationDuration).SetUpdate(true);
         }
-        PauseManager.Pause();
 
     }
 
@@ -81,6 +83,9 @@ public class LevelUpUI : UIPage
         canvasGroup.alpha = 1;
         canvasGroup.blocksRaycasts = true;
         canvasGroup.interactable = true;
+        
+        PauseManager.Pause();
+
     }
     
     private void Hide()
@@ -91,5 +96,6 @@ public class LevelUpUI : UIPage
         canvasGroup.blocksRaycasts = false;
         
         PauseManager.Resume();
+       
     }
 }

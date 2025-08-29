@@ -52,6 +52,8 @@ public class EnemySpawner : MonoBehaviour, IPausable
     public void Deactivate()
     {
         StopCoroutine(_spawnCoroutine);
+        
+        UnregisterToPauseManager();
     }
 
     public IEnumerator SpawnEnemyLoop()
@@ -59,11 +61,17 @@ public class EnemySpawner : MonoBehaviour, IPausable
            
         while (true)
         {
+            while (IsPaused)
+            {
+                yield return null;
+            }
             if (_enemiesSpawnedThisWave < _currentWaveMaxEnemies)
             {
                 yield return new WaitForSeconds(_enemySpawnInterval);
-                SpawnEnemy();
-                
+                if (!IsPaused)
+                {
+                    SpawnEnemy();
+                }
             }
             else
             {
@@ -116,20 +124,22 @@ public class EnemySpawner : MonoBehaviour, IPausable
 
     public void OnPause()
     {
-        throw new NotImplementedException();
+        IsPaused = true;
     }
+    
 
     public void OnResume()
     {
-        throw new NotImplementedException();
+        IsPaused = false;
     }
 
     public void RegisterToPauseManager()
     {
+        PauseManager.AddPausable(this);
     }
 
     public void UnregisterToPauseManager()
     {
-        throw new NotImplementedException();
+        PauseManager.RemovePausable(this);
     }
 }

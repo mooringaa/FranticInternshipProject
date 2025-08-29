@@ -119,7 +119,6 @@ public class PlayerManager : MonoBehaviour, IPausable
         if(IsPaused)
             return;
         
-        SetPlayerTakeDamageAnimation();
         SoundManager.PlaySound(SoundType.PlayerTakeDamage);
         heartCount--;
         PlayerTookDamage?.Invoke(heartCount);
@@ -139,8 +138,12 @@ public class PlayerManager : MonoBehaviour, IPausable
         PlayerRenewedHealth?.Invoke(heartCount);
     }
 
-    public void PlayLevelUpEffect()
-    {
+    private void PlayLevelUpEffect()
+    { 
+        SetPlayerIdleAnimation();
+
+        PauseGameplay();
+        
         if (levelUpParticleEffectPrefab == null) return;
 
         // Destroy previous effect if still active
@@ -171,7 +174,7 @@ public class PlayerManager : MonoBehaviour, IPausable
             });
         }
 
-        SetPlayerLevelUpAnimation();
+        
     }
 
     private void Die()
@@ -221,34 +224,38 @@ public class PlayerManager : MonoBehaviour, IPausable
         animator.SetTrigger("Idle");
     }
 
-    private void SetPlayerTakeDamageAnimation()
-    {
-        animator.SetTrigger("TakeDamage");
-    }
 
     private void SetPlayerLevelUpAnimation()
     {
         animator.SetTrigger("LevelUp");
     }
 
+ 
+
     public void PauseGameplay()
     {
-        
+        OnPause();
     }
 
+    public void ResumeGameplay()
+    {
+        OnResume();
+    }
+    
     public void OnPause()
     {
-        IsPaused = true;
-        
+        SetPlayerIdleAnimation();
+
         _speedBeforePause = animator.speed;
-        animator.speed = 0;
+        
+        IsPaused = true;
+
     }
 
     public void OnResume()
     {
-        IsPaused = false;
-        
         animator.speed = _speedBeforePause;
+        IsPaused = false;
     }
 
     public void RegisterToPauseManager()
@@ -260,5 +267,6 @@ public class PlayerManager : MonoBehaviour, IPausable
     {
         PauseManager.RemovePausable(this);
     }
+
 
 }

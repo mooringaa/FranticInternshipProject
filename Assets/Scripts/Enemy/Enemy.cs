@@ -186,6 +186,8 @@ public class Enemy : MonoBehaviour, IPausable
     public void FinishGameplay()
     {
         _isActive = false;
+        GemFactory.Instance = null;
+
     }
 
     public void OnPause()

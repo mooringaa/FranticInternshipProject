@@ -2,27 +2,33 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class InputManager : MonoBehaviour
+public class InputManager : MonoBehaviour, IPausable
 {
     [Header("****Joystick****")]
     public Joystick joystick;
 
+    private IPausable _pausableImplementation;
+
+    
+    public bool IsPaused { get; set; }
     public void Initialize()
     {
+        RegisterToPauseManager();
     }
 
     public void StartGameplay()
     {
-        joystick.enabled = true;
+        ResumeGameplay();
     }
-
+    
     public void FinishGameplay()
     {
-        joystick.enabled = false;
+        PauseGameplay();
     }
     
     public void EndGameplayCompletely()
     {
+        UnregisterToPauseManager();
         joystick.enabled = false;
     }
 
@@ -38,6 +44,39 @@ public class InputManager : MonoBehaviour
 
     public void PauseGameplay()
     {
-        
+        OnPause();
     }
+
+    public void ResumeGameplay()
+    {
+        OnResume();
+    }
+
+    public void OnPause()
+    {
+        IsPaused = true;
+        joystick.enabled = false;
+
+        //Reset joystick
+        joystick.OnPointerUp(null);
+    }
+
+    public void OnResume()
+    {
+        IsPaused = false;
+        joystick.enabled = true;
+
+    }
+
+    public void RegisterToPauseManager()
+    {
+        PauseManager.AddPausable(this);
+    }
+
+    public void UnregisterToPauseManager()
+    {
+        PauseManager.RemovePausable(this);
+    }
+
+
 }

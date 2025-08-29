@@ -62,4 +62,10 @@ public class LevelManager : MonoBehaviour
 
         CurrentLevel.PauseGameplay();
     }
+
+    public void ResumeGameplay()
+    {
+        if (!CurrentLevel) return;
+        CurrentLevel.ResumeGameplay();    
+    }
 }

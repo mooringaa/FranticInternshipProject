@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 
-public class PlayerLevel : MonoBehaviour
+public class PlayerLevel : MonoBehaviour //, IPausable
 {
     
     [Header("****References****")]
@@ -63,20 +63,23 @@ public class PlayerLevel : MonoBehaviour
 
             if (currentLevel < 5)
             {
-                currentLevelUpThreshold += currentLevelUpThreshold * 0.11f;
+                currentLevelUpThreshold += currentLevelUpThreshold * 1.5f;
             }
         
             else
             {
-                currentLevelUpThreshold += currentLevelUpThreshold * 0.06f;
+                currentLevelUpThreshold += currentLevelUpThreshold * 1.2f;
             }
         
+            
             GameManager.Instance.PauseGameplay();
         
+            GameManager.Instance.levelManager.CurrentLevel.playerManager.OnPause();
             levelUpUI.Show();
             var upgrades = GetRandomUpgrades(3);
             FindObjectOfType<LevelUpUI>().Show(upgrades, ApplyUpgrade);
         }
+        
         // Gonna stay at the same level
         else
         {
@@ -85,7 +88,7 @@ public class PlayerLevel : MonoBehaviour
 
         var progress = currentLevelXp / currentLevelUpThreshold;
         
-        CurrentPlayerXpChanged?.Invoke(progress, gainedExp,isLevelUp);
+        CurrentPlayerXpChanged?.Invoke(progress, gainedExp, isLevelUp);
         
         Destroy(gem.gameObject);
     }
@@ -132,5 +135,28 @@ public class PlayerLevel : MonoBehaviour
                 ProjectileDamageChanged?.Invoke(10f);
                 break;
         }
+        
     }
+
+    // public bool IsPaused { get; set; }
+    //
+    // public void OnPause()
+    // {
+    //     _playerManager.OnPause();
+    // }
+    //
+    // public void OnResume()
+    // {
+    //     _playerManager.OnResume();
+    // }
+    //
+    // public void RegisterToPauseManager()
+    // {
+    //     _playerManager.RegisterToPauseManager();
+    // }
+    //
+    // public void UnregisterToPauseManager()
+    // {
+    //     _playerManager.UnregisterToPauseManager();
+    // }
 }

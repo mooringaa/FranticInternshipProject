@@ -59,6 +59,9 @@ public class Level : MonoBehaviour
 
     private void OnPlayerDied()
     {
+        playerManager.gameObject.SetActive(false); //TODO BUNUN YERINE RAGDOLL ANIM after that background image alpha DOFade
+        enemyManager.gameObject.SetActive(false);
+        inputManager.gameObject.SetActive(false);
         SoundManager.PlaySound(SoundType.GameOver);
         LevelFailed?.Invoke();
     }
@@ -74,5 +77,13 @@ public class Level : MonoBehaviour
     {
         playerManager.PauseGameplay();
         enemyManager.PauseGameplay();
+        inputManager.PauseGameplay();
+    }
+
+    public void ResumeGameplay()
+    {
+        playerManager.ResumeGameplay();
+        enemyManager.ResumeGameplay();
+        inputManager.ResumeGameplay();
     }
 }
