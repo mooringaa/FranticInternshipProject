@@ -171,7 +171,8 @@ public class Enemy : MonoBehaviour, IPausable
             return;
         }
 
-        var gem = GemFactory.Instance.GetGem();
+        var gem = GemFactory.Instance.GetGem(GemFactory.Instance.transform);
+
         gem.transform.position = transform.position + Vector3.up * 1f;
         gem.transform.rotation = Quaternion.identity;
 

@@ -50,6 +50,8 @@ public class MusicManager : MonoBehaviour
             {
                 PlayTrack(_trackNum);
                 _trackNum = (_trackNum + 1) % _musicList.Length;
+
+                yield return new WaitForSeconds(_audioSource.clip.length);
             }
             yield return null;
         }
@@ -72,7 +74,13 @@ public class MusicManager : MonoBehaviour
         _instance._trackNum = index;
         _instance._audioSource.clip = _instance._musicList[index];
         _instance._audioSource.Play();
-        _instance._isPlaying = true;
+        _instance._isPlaying = false;
+    }
+    
+    public static bool IsPlaying(MusicType music)
+    {
+        if (_instance == null) return false;
+        return _instance._audioSource.isPlaying && _instance._trackNum == (int)music;
     }
 
     public static void Play() => _instance._isPlaying = true;

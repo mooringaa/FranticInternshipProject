@@ -70,7 +70,8 @@ public class UIManager : MonoBehaviour
             
             case GameState.Gameplay:
                 gameplayUI.Show();
-                MusicManager.PlayTrack(MusicType.KnifeParty1);
+                if (!MusicManager.IsPlaying(MusicType.KnifeParty1))
+                    MusicManager.PlayTrack(MusicType.KnifeParty1);
                 break;
             
             case GameState.PauseMenu:

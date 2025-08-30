@@ -14,9 +14,10 @@ public class GemFactory : MonoBehaviour
         Instance = this;
     }
 
-    public Gem GetGem()
+    public Gem GetGem(Transform parent = null)
     {
-        return Instantiate(gemPrefab);
+        var gem = Instantiate(gemPrefab, parent);
+        return gem;
     }
 
     public void OnDestroy()
