@@ -5,14 +5,15 @@ public class Level : MonoBehaviour
 {
     [Header("****References****")] public EnemyManager enemyManager;
     public PlayerManager playerManager;
-    public GemFactory GemFactory;
+    public GemFactory gemFactory;
     public InputManager inputManager;
-
+    public MedFactory medFactory;
     public event Action LevelFailed;
 
     public void Initialize()
     {
-        GemFactory.Initialize();
+        medFactory.Initialize();
+        gemFactory.Initialize();
         enemyManager.Initialize(playerManager);
         playerManager.Initialize();
         // gemManager.Initialize(playerManager);
@@ -21,6 +22,7 @@ public class Level : MonoBehaviour
 
     private void SubscribeEvents()
     {
+        enemyManager.MedSpawned += OnMedSpawned;
         enemyManager.GemSpawned += OnGemSpawned;
         playerManager.CollidedWithEnemy += enemyManager.OnEnemyCollidedWithPlayer;
         playerManager.PlayerDied += OnPlayerDied;
@@ -28,7 +30,12 @@ public class Level : MonoBehaviour
 
     private void OnGemSpawned(Gem spawnedGem)
     {
-        spawnedGem.transform.SetParent(GemFactory.transform);
+        spawnedGem.transform.SetParent(gemFactory.transform);
+    }
+
+    private void OnMedSpawned(Med spawnedMed)
+    {
+        spawnedMed.transform.SetParent(medFactory.transform);
     }
 
     public void StartGameplay()
@@ -68,6 +75,7 @@ public class Level : MonoBehaviour
 
     private void UnsubscribeEvents()
     {
+        enemyManager.MedSpawned -= OnMedSpawned;
         enemyManager.GemSpawned -= OnGemSpawned;
         playerManager.CollidedWithEnemy -= enemyManager.OnEnemyCollidedWithPlayer;
         playerManager.PlayerDied -= OnPlayerDied;

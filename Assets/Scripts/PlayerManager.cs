@@ -14,24 +14,24 @@ public class PlayerManager : MonoBehaviour, IPausable
     public InputManager inputManager;
     public ProjectileShooter projectileShooter;
     public PlayerLevel playerLevel;
+    public PlayerHealth playerHealth;
     
     public bool IsPaused { get; set; }
     
     private bool _isActive;
     public Animator animator;
     
-    public event Action<int> PlayerTookDamage;
-    public event Action<int> PlayerRenewedHealth;
     public event Action<Enemy> CollidedWithEnemy;
     public event Action PlayerDied;
 
     public GameObject levelUpParticleEffectPrefab;
     private GameObject _activeParticleInstance;
-
+    
     private float _speedBeforePause;
     
     private void Awake()
     {
+        playerHealth = FindObjectOfType<PlayerHealth>();
         playerLevel = FindObjectOfType<PlayerLevel>();
         animator =  GetComponent<Animator>();
         
@@ -111,31 +111,25 @@ public class PlayerManager : MonoBehaviour, IPausable
         }
     }
 
-    private void TakeDamage()
+    private void TakeDamage(Enemy enemyHittingPlayer)
     {
         if (!_isActive)
             return;
         
         if(IsPaused)
             return;
+
+        GameManager.Instance.levelManager.CurrentLevel.enemyManager.OnEnemyCollidedWithPlayer(enemyHittingPlayer);
         
         SoundManager.PlaySound(SoundType.PlayerTakeDamage);
-        heartCount--;
-        PlayerTookDamage?.Invoke(heartCount);
-
-        if (heartCount <= 0)
+            
+        // playerHealth.TakeDamage(GameManager.Instance.levelManager.CurrentLevel.enemyManager.enemies);
+        
+        if (playerHealth.playerCurrentHealth <= 0)
         {
             Die();
         }
-    }
-
-    public void RenewHealth()
-    {
-        PlayLevelUpEffect();
-        SoundManager.PlaySound(SoundType.PlayerHeal);
         
-        heartCount++;
-        PlayerRenewedHealth?.Invoke(heartCount);
     }
 
     private void PlayLevelUpEffect()
@@ -173,8 +167,6 @@ public class PlayerManager : MonoBehaviour, IPausable
                 });
             });
         }
-
-        
     }
 
     private void Die()
@@ -190,7 +182,7 @@ public class PlayerManager : MonoBehaviour, IPausable
             if(collidedEnemy.IsDead)
                 return;
             
-            TakeDamage();
+            TakeDamage(collidedEnemy);
             CollidedWithEnemy?.Invoke(collidedEnemy);
         }
     }
@@ -202,6 +194,14 @@ public class PlayerManager : MonoBehaviour, IPausable
             collidedGem.transform.DOScale(0, 0.05f).OnComplete(() =>
             {
                 playerLevel.CollectGem(collidedGem);
+            });
+        }
+
+        if (other.gameObject.TryGetComponent<Med>(out var collidedMed))
+        {
+            collidedMed.transform.DOScale(0,0.5f).OnComplete(() =>
+            {
+                playerHealth.CollectMed(collidedMed);
             });
         }
     }
@@ -223,14 +223,6 @@ public class PlayerManager : MonoBehaviour, IPausable
     {
         animator.SetTrigger("Idle");
     }
-
-
-    private void SetPlayerLevelUpAnimation()
-    {
-        animator.SetTrigger("LevelUp");
-    }
-
- 
 
     public void PauseGameplay()
     {

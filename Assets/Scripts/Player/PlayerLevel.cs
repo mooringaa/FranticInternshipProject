@@ -59,7 +59,6 @@ public class PlayerLevel : MonoBehaviour //, IPausable
             currentLevel++;
             
             PlayerCurrentLevelChanged?.Invoke(currentLevel);
-            _playerManager.RenewHealth();
 
             if (currentLevel < 5)
             {
@@ -137,26 +136,4 @@ public class PlayerLevel : MonoBehaviour //, IPausable
         }
         
     }
-
-    // public bool IsPaused { get; set; }
-    //
-    // public void OnPause()
-    // {
-    //     _playerManager.OnPause();
-    // }
-    //
-    // public void OnResume()
-    // {
-    //     _playerManager.OnResume();
-    // }
-    //
-    // public void RegisterToPauseManager()
-    // {
-    //     _playerManager.RegisterToPauseManager();
-    // }
-    //
-    // public void UnregisterToPauseManager()
-    // {
-    //     _playerManager.UnregisterToPauseManager();
-    // }
 }

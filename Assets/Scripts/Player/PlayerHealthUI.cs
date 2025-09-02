@@ -1,55 +1,74 @@
-using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class PlayerHealthUI : MonoBehaviour
+public class PlayerHealthUI : UIPage
 {
-    [Header("****References****")]
-    public HeartUIElement heartUIElementPrefab;
-    public Transform heartContainer;
+    [Header("*PlayerHealthUI Attributes*")]
+    public Slider healthSlider;
+    public Transform player;
+    public Vector3 offset = new Vector3(0, -2f, 0); // height offset above player
 
-    [Header("****List***")]
-    public List<HeartUIElement> heartUIElements;
+    [Header("*References*")]
+    public Canvas uiCanvas;
 
-    public void Initialize(int totalHealth)
+    private Camera mainCamera; 
+    private RectTransform _rectTransform;
+
+    private void Awake()
     {
-        for (int i = heartUIElements.Count - 1; i >= 0; i--)
-        {
-            var itemToDestroy = heartUIElements[i];
-            Destroy(itemToDestroy.gameObject);
-        }
-        
-        heartUIElements?.Clear();
+        _rectTransform = GetComponent<RectTransform>();
 
-        CreateHeartUIElements(totalHealth);
-        
-        UpdateHealthUI(totalHealth);
+        if (!uiCanvas) 
+            uiCanvas = GetComponentInParent<Canvas>();
     }
 
-    private void CreateHeartUIElements(int heartUIElementCount)
+    private void LateUpdate()
     {
-        for (int i = 0; i < heartUIElementCount; i++)
+        if (player == null)
+            return;
+
+        if (mainCamera == null)
         {
-            var instantiatedHeart = Instantiate(heartUIElementPrefab, heartContainer);
-            heartUIElements.Add(instantiatedHeart);
+            mainCamera = Camera.main; 
+            if (mainCamera == null)
+                return; // wait until camera exists
+        }
+
+        Vector3 screenPos = mainCamera.WorldToScreenPoint(player.position + offset);
+
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                uiCanvas.transform as RectTransform,
+                screenPos,
+                uiCanvas.worldCamera, // UI camera
+                out Vector2 localPoint
+            ))
+        {
+            _rectTransform.localPosition = localPoint;
         }
     }
 
-    public void UpdateHealthUI(int remainingPlayerHealth)
+    public void Initialize(float maxHealth)
     {
-        Debug.Log("Remaininng Health: " + remainingPlayerHealth);
-        
-        var totalCount = heartUIElements.Count;
-
-        for (int i = 0; i < totalCount; i++)
+        if (healthSlider != null)
         {
-            if (i < remainingPlayerHealth)
-            {
-                heartUIElements[i].ChangeState(HeartState.Filled);
-            }
-            else
-            {
-                heartUIElements[i].ChangeState(HeartState.Empty);
-            }
+            healthSlider.maxValue = maxHealth;
+            healthSlider.value = maxHealth;
         }
+    }
+
+    public void UpdateHealth(float currentHealth)
+    {
+        if (healthSlider != null)
+            healthSlider.value = currentHealth;
+    }
+
+    protected override void OnShow()
+    {
+        
+    }
+
+    protected override void OnHide()
+    {
+        
     }
 }

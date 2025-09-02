@@ -13,13 +13,17 @@ public class Enemy : MonoBehaviour, IPausable
     [Header("****References****")] public Rigidbody Rigidbody;
     private Transform _target;
     public EnemyType enemyType;
+    public GameObject medPrefab;
 
     public EnemyData enemyData;
     [SerializeField] private Renderer enemyRenderer;
     private Animator _animator;
     
+    private bool _canDropMed;
+    private int _medDropChance = 10;
     private Color originalColor;
-    
+    public float enemyHitDamage = 20f;
+
     public bool IsPaused { get; set; }
     private bool _isActive;
     private float _currentHealth;
@@ -27,6 +31,8 @@ public class Enemy : MonoBehaviour, IPausable
     private float _speed;
     public event Action<Enemy> Died;
     public event Action<Gem> GemSpawned;
+    public event Action<Med> MedSpawned;
+
     [SerializeField] private FloatingDamageText damageTextPrefab;
 
     private float _animatorSpeedBeforePause;
@@ -162,6 +168,7 @@ public class Enemy : MonoBehaviour, IPausable
                 }
             }
         });
+        TryDropMed();
     }
 
     private void DropGem()
@@ -184,6 +191,32 @@ public class Enemy : MonoBehaviour, IPausable
         GemSpawned?.Invoke(gem);
     }
 
+    private void TryDropMed() 
+    {
+        if (MedFactory.Instance == null)
+        {
+            return;
+        }
+
+        var med = MedFactory.Instance.GetMed(MedFactory.Instance.transform);
+        med.transform.position = transform.position + Vector3.up * 1f;
+        med.transform.rotation = Quaternion.identity;
+        
+        _canDropMed = false;
+        
+        var chance = UnityEngine.Random.Range(0, 101);
+        if (chance <= _medDropChance)
+        {
+            _canDropMed = true;    
+        }
+        
+        if (medPrefab != null && _canDropMed)
+        {
+            Vector3 spawnPosition = transform.position + Vector3.up * 1f;
+            Instantiate(medPrefab, spawnPosition, Quaternion.identity);
+        }
+    }
+    
     public void FinishGameplay()
     {
         _isActive = false;

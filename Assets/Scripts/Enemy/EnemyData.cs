@@ -9,7 +9,8 @@ public class EnemyData : ScriptableObject
     public EnemyType enemyType;
     public float maxHealth = 50f;
     public float speed = 5f;
-
+    public float enemyDamage = 20f;
+    
     [Header("Spawn Settings")]
     public float spawnInterval = 2f;
     public float spawnRadiusMin = 40f;

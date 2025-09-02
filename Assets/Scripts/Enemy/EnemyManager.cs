@@ -14,14 +14,18 @@ public class EnemyManager : MonoBehaviour, IPausable
     
     
     private List<Enemy> _enemies;
+
+    public float enemyMngrHitDamage;
     private PlayerManager _playerManager;
     public int killedEnemyCount;
     
     private int _activeSpawnersFinished = 0;
 
     public event Action<int> EnemyDied;
-    public event Action<Gem> GemSpawned;
+    public event Action<Gem> GemSpawned;    
+    public event Action<Med> MedSpawned;
     public event Action<int> WaveCleared;
+    
     private int _wavesCleared = 0;
     public int WavesCleared => _wavesCleared;
 
@@ -40,6 +44,8 @@ public class EnemyManager : MonoBehaviour, IPausable
         ResumeGameplay();
 
         ActivateEnemySpawners();
+
+        enemyMngrHitDamage = 20f;
     }
 
     public void FinishGameplay()
@@ -97,6 +103,7 @@ public class EnemyManager : MonoBehaviour, IPausable
     {
         spawnedEnemy.Died += OnEnemyDied;
         spawnedEnemy.GemSpawned += OnEnemySpawnedGem;
+        spawnedEnemy.MedSpawned += OnEnemySpawnedMed;
         _enemies.Add(spawnedEnemy);
         if (!enemies.Contains(spawnedEnemy.gameObject))
         {
@@ -135,6 +142,11 @@ public class EnemyManager : MonoBehaviour, IPausable
         GemSpawned?.Invoke(spawnedGem);
     }
 
+    private void OnEnemySpawnedMed(Med spawnedMed)
+    {
+        MedSpawned?.Invoke(spawnedMed);
+    }
+
     public int GetKillCount()
     {
         return killedEnemyCount;
@@ -143,6 +155,7 @@ public class EnemyManager : MonoBehaviour, IPausable
     public void OnEnemyCollidedWithPlayer(Enemy enemyCollidedWithPlayer)
     {
         enemyCollidedWithPlayer.Die();
+        _playerManager.playerHealth.TakeDamage(enemyCollidedWithPlayer.enemyHitDamage);
     }
 
     public void PauseGameplay()

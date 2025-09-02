@@ -14,7 +14,11 @@ public class GameplayUI : UIPage, IPausable
     [SerializeField] private Image damageOverlay;
     
     public PlayerLevel playerLevel;
-    public Image fillImage; 
+    public Image fillXpBarImage; 
+    
+    public PlayerHealthUI playerHealthUI;
+    public PlayerHealth playerHealth;
+    public Image fillPlayerHealthImage;
     
     public TextMeshProUGUI killCountTextComponent;
     public TextMeshProUGUI playerCurrentLevelTextComponent;
@@ -26,9 +30,6 @@ public class GameplayUI : UIPage, IPausable
     public TextMeshProUGUI timerTextComponent;
     public TextMeshProUGUI projectileSpeedGainedNoticeTextComponent;
     public TextMeshProUGUI projectileDamageGainNoticeTextComponent;
-    
-    public PlayerHealthUI playerHealthUI;
-    
     
     private Coroutine _levelUpNoticeCoroutine;
     private float _elapsedTime;
@@ -52,8 +53,7 @@ public class GameplayUI : UIPage, IPausable
         GameManager.Instance.GameStateChanged += OnGameStateChanged;
         
         GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied += OnEnemyDied;
-        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerTookDamage += OnPlayerTookDamage;
-        GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerRenewedHealth += OnPlayerRenewedHealth;
+        GameManager.Instance.levelManager.CurrentLevel.playerManager.playerHealth.PlayerHealthChanged += OnPlayerHealthChanged;
         
         GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged +=
             OnPlayerCurrentLevelChanged;
@@ -83,10 +83,12 @@ public class GameplayUI : UIPage, IPausable
         projectileSpeedGainedNoticeTextComponent.SetText("");
         projectileDamageGainNoticeTextComponent.SetText("");
         
-        var initialHp = GameManager.Instance.levelManager.CurrentLevel.playerManager.heartCount;
-        playerHealthUI.Initialize(initialHp);
 
-        fillImage.fillAmount = 0;
+        playerHealth.Initialize();
+        
+        playerHealthUI.healthSlider.maxValue = playerHealth.playerMaxHealth;
+        playerHealthUI.healthSlider.value = playerHealth.playerMaxHealth;
+        fillXpBarImage.fillAmount = 0;
         _elapsedTime = 0f;
     }
     
@@ -126,18 +128,6 @@ public class GameplayUI : UIPage, IPausable
         }
     }
     
-
-    private void OnPlayerRenewedHealth(int remainingPlayerHealth)
-    {
-        playerHealthUI.UpdateHealthUI(3);
-    }
-    
-    private void OnPlayerTookDamage(int remainingPlayerHealth)
-    {
-        playerHealthUI.UpdateHealthUI(remainingPlayerHealth);
-        ShowDamageEffect();
-    }
-    
     private void ShowDamageEffect()
     {
         if (damageOverlay == null) return;
@@ -150,6 +140,7 @@ public class GameplayUI : UIPage, IPausable
         seq.Append(damageOverlay.DOFade(0f, 0.5f));   // fade back out
         seq.OnComplete(() => damageOverlay.gameObject.SetActive(false));
     }
+    
     protected override void OnHide()
     {
         UnsubscribeEvents();
@@ -177,6 +168,11 @@ public class GameplayUI : UIPage, IPausable
         _levelUpNoticeCoroutine = StartCoroutine(LevelUpNoticeRoutine(message, duration));
     }
 
+    private void OnPlayerHealthChanged(float currentHealth)
+    {
+        playerHealthUI.healthSlider.DOValue(currentHealth, 0.5f);
+    }
+    
     private IEnumerator LevelUpNoticeRoutine(string message, float duration)
     {
         var textObj = playerLevelUpNoticeTextComponent.gameObject;
@@ -197,9 +193,9 @@ public class GameplayUI : UIPage, IPausable
     private void OnCurrentPlayerXpChanged(float progress, float gainedXp, bool isLevelUp)
     {
         if (isLevelUp)
-            fillImage.fillAmount = 0;
+            fillXpBarImage.fillAmount = 0;
         
-        fillImage.DOFillAmount(progress, 0.65f);
+        fillXpBarImage.DOFillAmount(progress, 0.65f);
         gainedXpNoticeTextComponent.SetText($"{gainedXp}");
         
         ShowGainedXpNotice(gainedXp);
@@ -299,8 +295,7 @@ public class GameplayUI : UIPage, IPausable
             GameManager.Instance.GameStateChanged -= OnGameStateChanged;
         
             GameManager.Instance.levelManager.CurrentLevel.enemyManager.EnemyDied -= OnEnemyDied;
-            GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerTookDamage -= OnPlayerTookDamage;
-            GameManager.Instance.levelManager.CurrentLevel.playerManager.PlayerRenewedHealth -= OnPlayerRenewedHealth;
+            GameManager.Instance.levelManager.CurrentLevel.playerManager.playerHealth.PlayerHealthChanged -= OnPlayerHealthChanged;
             GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.PlayerCurrentLevelChanged -= OnPlayerCurrentLevelChanged;
             GameManager.Instance.levelManager.CurrentLevel.playerManager.playerLevel.CurrentPlayerXpChanged -=
             OnCurrentPlayerXpChanged;

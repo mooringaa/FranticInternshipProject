@@ -268,6 +268,7 @@ Transform:
   - {fileID: 6394155767921844009}
   - {fileID: 8357393119876013203}
   - {fileID: 4160427628579546755}
+  - {fileID: 4000028047718194335}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6213355806242030166
@@ -284,8 +285,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enemyManager: {fileID: 4453222118763704041}
   playerManager: {fileID: 2063187256145064901}
-  GemFactory: {fileID: 7434894748670132115}
+  gemFactory: {fileID: 7434894748670132115}
   inputManager: {fileID: 1265167308462311432, guid: 18c411302e79b403f9a084648c662283, type: 3}
+  medFactory: {fileID: 7794224970947657726}
 --- !u!1 &5322868301056373968
 GameObject:
   m_ObjectHideFlags: 0
@@ -391,6 +393,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6350285571834954218, guid: 0ba180c141e3e49b5ad1886454150733, type: 3}
   m_PrefabInstance: {fileID: 43951731830021827}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &464898029800752417
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3391252482049602424}
+    m_Modifications:
+    - target: {fileID: 3276104967568795414, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_Name
+      value: MedFactory
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 45.503593
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+--- !u!4 &4000028047718194335 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3598747855190890942, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+  m_PrefabInstance: {fileID: 464898029800752417}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7794224970947657726 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7663156358117456607, guid: fdd2aae490b7e4b88b01fc8f067496f9, type: 3}
+  m_PrefabInstance: {fileID: 464898029800752417}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5e24c33af8464a2ab5aa074280e5a79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1918300926619814620
 PrefabInstance:
   m_ObjectHideFlags: 0
