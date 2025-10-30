@@ -30,6 +30,8 @@ public class Level : MonoBehaviour
     {
         spawnedGem.transform.SetParent(GemFactory.transform);
     }
+    
+    
 
     public void StartGameplay()
     {
